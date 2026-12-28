@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
       !bare && (
         <div class="site-footer__top">
           <div class="site-footer__brand">
-            <Logo variant="mark" />
+            <Logo variant="vertical" />
             <p class="site-footer__tagline">{site.tagline}</p>
             <div class="site-footer__redes">
               <a
@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
                 href={site.instagram}
                 target="_blank"
                 rel="noopener"
-                aria-label="Instagram da Avanthe"
+                aria-label="Instagram da Rimani"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
                 href={`https://wa.me/${site.whatsapp.number}`}
                 target="_blank"
                 rel="noopener"
-                aria-label={`WhatsApp da Avanthe, ${site.whatsapp.display}`}
+                aria-label={`WhatsApp da Rimani, ${site.whatsapp.display}`}
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24Zm-2.6 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.65.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.37-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41-.14 0-.3-.01-.46-.01Z" />
@@ -79,7 +79,7 @@ const year = new Date().getFullYear();
 
     <div class="site-footer__bottom">
       <p>
-        © {year} {site.legalName} · CNPJ {site.cnpj}
+        © {year} {site.name} · CNPJ {site.cnpj}
       </p>
       <p>
         <a href="/politica-de-privacidade">Política de privacidade</a>
@@ -90,9 +90,10 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    background: var(--navy);
+    background: var(--carbono);
     color: var(--paper);
-    padding-block: var(--space-2xl) var(--space-l);
+    padding-block: var(--space-xl) var(--space-l);
+    border-top: 1px solid rgba(244, 244, 244, 0.16);
     margin-top: auto;
   }
 
@@ -104,7 +105,7 @@ const year = new Date().getFullYear();
     grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
     gap: var(--space-xl) var(--space-l);
     padding-bottom: var(--space-xl);
-    border-bottom: 1px solid rgba(245, 245, 243, 0.16);
+    border-bottom: 1px solid rgba(244, 244, 244, 0.16);
   }
 
   .site-footer__tagline {
@@ -123,9 +124,9 @@ const year = new Date().getFullYear();
   .site-footer__social {
     display: inline-flex;
     padding: 0.55rem;
-    color: rgba(245, 245, 243, 0.7);
-    border: 1px solid rgba(245, 245, 243, 0.24);
-    border-radius: 3px;
+    color: rgba(244, 244, 244, 0.7);
+    border: 1px solid rgba(244, 244, 244, 0.24);
+    
     transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
   }
 
@@ -139,7 +140,7 @@ const year = new Date().getFullYear();
     font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: rgba(245, 245, 243, 0.5);
+    color: var(--texto-claro);
     margin-bottom: var(--space-s);
   }
 
@@ -154,9 +155,9 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__group a {
-    font-weight: 300;
+    
     text-decoration: none;
-    color: rgba(245, 245, 243, 0.85);
+    color: rgba(244, 244, 244, 0.85);
     transition: color 0.2s var(--ease);
   }
 
@@ -167,8 +168,8 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__address {
-    font-weight: 300;
-    color: rgba(245, 245, 243, 0.6);
+    
+    color: var(--texto-claro);
     line-height: 1.5;
   }
 
@@ -178,8 +179,8 @@ const year = new Date().getFullYear();
     gap: var(--space-2xs) var(--space-l);
     padding-top: var(--space-l);
     font-size: var(--step--1);
-    font-weight: 300;
-    color: rgba(245, 245, 243, 0.55);
+    
+    color: var(--texto-claro);
   }
 
   .site-footer__bottom p:last-child {

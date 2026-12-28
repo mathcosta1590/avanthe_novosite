@@ -1,175 +1,100 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Stats from '../components/Stats.astro';
 import Steps from '../components/Steps.astro';
-import Planta from '../components/Planta.astro';
-import { METODO } from '../data/metodo.js';
 import MediaPlaceholder from '../components/MediaPlaceholder.astro';
 import CtaSection from '../components/CtaSection.astro';
+import { METODO } from '../data/metodo.js';
 import { site } from '../data/site.js';
 ---
 
 <Base
   title="Sobre"
-  description="A Avanthe nasceu em janeiro de 2026, da recusa em fazer parte de um mercado onde tudo vira commodity. Método, responsabilidade técnica direta e obra que dura."
+  description="A Rimani é uma construtora de Curitiba com responsabilidade técnica direta: um engenheiro acompanha a obra do diagnóstico à entrega."
 >
-  <PageHero
-    eyebrow="Sobre"
-    title="Ou o trabalho é feito de verdade, <strong>ou a obra simplesmente não acontece</strong>."
-  />
+  <PageHero eyebrow="Sobre" title="Solidez que nasce antes da forma." />
 
   <section class="section section--tall">
     <div class="shell sobre">
-      <div class="prose sobre__body">
+      <div class="prose">
         <p>
-          A Avanthe nasceu em janeiro de 2026, da recusa em fazer parte de um mercado onde tudo vira
-          commodity. A construção civil é diferente de praticamente qualquer outro negócio: não
-          existe atalho, não existe terceirizar responsabilidade técnica, não existe entregar menos
-          do que o combinado. Ou o trabalho é feito de verdade, ou a obra simplesmente não acontece.
+          A Rimani constrói, reforma e recupera imóveis em Curitiba. O trabalho começa antes da obra:
+          no diagnóstico em campo, na compatibilização dos projetos, no cronograma que diz o que
+          acontece em cada semana.
         </p>
         <p>
-          É esse rigor que sustenta a empresa. Cada obra da Avanthe carrega uma responsabilidade que
-          vai além do contrato: ela existirá por décadas depois de concluída. Poucos negócios
-          permitem esse tipo de legado, erguer algo que atravessa gerações, com a marca de quem
-          construiu impressa nele. É esse peso que orienta cada decisão técnica, cada cronograma,
-          cada entrega.
+          Uma obra dura décadas depois da entrega. É por isso que a estrutura, a impermeabilização e as
+          instalações recebem a mesma atenção que o acabamento, mesmo ficando fora de vista. O que se vê
+          no fim só é leve porque o que não se vê foi bem resolvido.
         </p>
         <p>
-          Por trás de cada obra está trabalho humano, do primeiro tijolo ao acabamento final. Não
-          existe atalho tecnológico que substitua isso, e a Avanthe não pretende que exista. O que
-          existe é método, responsabilidade técnica direta, e o compromisso de tratar cada obra como
-          algo que vai durar muito além do dia da entrega.
+          A complexidade da obra é assunto nosso. Para você chegam as decisões que importam, no momento
+          certo, com o custo e o prazo de cada uma.
+        </p>
+        <p>
+          A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras
+          do portfólio são os mesmos.
         </p>
       </div>
 
-      <aside class="sobre__aside">
+      <aside>
         <MediaPlaceholder
-          src="/equipe/matheus-costa.jpg"
-          alt="Matheus Costa, responsável técnico da Avanthe, em obra"
-          width={750}
-          height={1000}
-          ratio="3 / 4"
+          src="/obras/dns-04.jpg"
+          alt="Apartamento em obra, com vãos abertos entre os ambientes"
+          ratio="4 / 3"
+          pb={true}
         />
         <div class="sobre__card">
-          <h2 class="sobre__card-title">{site.responsible.title}</h2>
+          <h2>{site.responsible.title}</h2>
           <p class="sobre__name">{site.responsible.name}</p>
-          <p class="sobre__crea">{site.responsible.crea}</p>
-          <p class="sobre__crea">Engenheiro Civil, UFPR</p>
+          <p>Engenheiro Civil, UFPR</p>
+          <p>{site.responsible.crea}</p>
         </div>
       </aside>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section">
     <div class="shell">
-      <Stats />
+      <h2 class="headline sobre__metodo">Toda obra segue a mesma ordem.</h2>
+      <Steps title="Etapas da obra" items={METODO} />
     </div>
   </section>
 
-  <section class="section section--tall">
-    <div class="shell metodo">
-      <div class="metodo__texto">
-        <div class="section-head" data-reveal-item>
-          <span class="eyebrow">Como trabalhamos</span>
-          <h2 class="headline section-head__title" data-subir>
-            Cinco etapas, sempre na mesma ordem.
-          </h2>
-        </div>
-        <Steps title="Como trabalhamos" items={METODO} />
-      </div>
-
-      <!-- Decoração, e assumidamente: não informa nada que o texto não diga. -->
-      <div class="metodo__planta">
-        <Planta />
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tall section--ink">
-    <div class="shell">
-      <p class="headline sobre__pull">
-        Cada obra existirá por <strong>décadas</strong> depois de concluída.
-      </p>
-    </div>
-  </section>
-
-  <CtaSection
-    title="Comece pelo diagnóstico."
-    text="Preencha o formulário e receba um diagnóstico técnico para o seu projeto."
-    tone="navy"
-  />
+  <CtaSection />
 </Base>
 
 <style>
   .sobre {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: var(--space-2xl);
     align-items: start;
   }
 
   .sobre__card {
-    padding-top: var(--space-m);
     margin-top: var(--space-m);
-    border-top: 2px solid var(--navy);
+    color: var(--texto);
   }
 
-  .sobre__card-title {
-    font-size: var(--step--1);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--navy-60);
-  }
-
-  .sobre__name {
-    margin-top: var(--space-2xs);
-    font-size: var(--step-2);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
-
-  .sobre__crea {
+  .sobre__card h2 {
+    font-family: var(--font);
     font-size: var(--step-0);
-    font-weight: 300;
-    color: var(--navy-80);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--legenda);
   }
 
-  .metodo {
-    display: grid;
-    gap: var(--space-xl);
+  .sobre__card .sobre__name {
+    margin-block: var(--space-3xs) var(--space-2xs);
+    font-family: var(--titulo);
+    font-size: var(--step-2);
+    color: var(--carbono);
   }
 
-  /* As réguas que abrem cada etapa precisam de distância do título, senão
-     leem como um sublinhado picotado dele em vez de marcar o começo de cada
-     coluna. */
-  .metodo__texto .section-head {
-    margin-bottom: var(--space-2xl);
-  }
-
-  .metodo__planta {
-    display: none;
-  }
-
-  /* A planta é enfeite, então só entra onde sobra largura: em tela estreita o
-     espaço é todo do conteúdo. Fica abaixo das etapas e não ao lado, para o
-     desenho poder ser grande em vez de espremido numa coluna. */
-  @media (min-width: 900px) {
-    .metodo__planta {
-      display: block;
-      /* justify-self em vez de margin auto: margem automática em item de
-         grade encolhe a caixa até o conteúdo, e o conteúdo é um SVG, que vale
-         300px por padrão quando não tem width. Ficava com 300 de 544. */
-      justify-self: center;
-      width: 100%;
-      max-width: 38rem;
-      padding-top: var(--space-l);
-    }
-  }
-
-  .sobre__pull {
-    max-width: 18ch;
+  .sobre__metodo {
+    max-width: 14ch;
+    margin-bottom: var(--space-xl);
   }
 
   @media (max-width: 860px) {

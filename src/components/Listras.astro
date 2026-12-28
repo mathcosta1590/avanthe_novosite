@@ -1,0 +1,38 @@
+---
+/**
+ * Grafismo da marca: listras diagonais que sangram pela borda.
+ *
+ * As linhas engrossam na direção da obra, como no símbolo. Nunca inteiras no
+ * meio da tela: o contêiner corta. Decoração pura, fora do leitor de tela.
+ */
+const { n = 16, passo = 20, lado = 'direita' } = Astro.props;
+const linhas = Array.from({ length: n }, (_, i) => ({ x: i * passo, w: 1.5 + (i / n) * 8 }));
+const largura = n * passo + 150;
+---
+
+<svg
+  class="listras"
+  data-lado={lado}
+  viewBox={`0 0 ${largura} 300`}
+  aria-hidden="true"
+>
+  {linhas.map((l) => <line x1={l.x - 10} y1="320" x2={l.x + 160} y2="-20" stroke-width={l.w} />)}
+</svg>
+
+<style>
+  .listras {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+    stroke: var(--listra);
+  }
+
+  .listras[data-lado='esquerda'] {
+    right: auto;
+    left: 0;
+  }
+</style>

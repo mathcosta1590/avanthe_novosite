@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /politica-de-privacidade
 
-Sitemap: https://avanthe.com.br/sitemap.xml
+Sitemap: https://construtorarimani.com.br/sitemap.xml

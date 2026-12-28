@@ -18,7 +18,7 @@ export const METODO = [
     text: 'Preço por serviço, com escopo definido, sem administração por percentual.',
   },
   {
-    title: 'Contrato e RT.',
+    title: 'Contrato e ART.',
     text: 'Responsabilidade técnica emitida e seguro de obra contratado antes de começar.',
   },
   {

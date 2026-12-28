@@ -1,48 +1,38 @@
 ---
 /**
- * Assinatura da marca, vetorial e oficial.
+ * Marca oficial, versão para fundo Carbono, arquivo da agência.
  *
- * O lockup completo ("avanthe." sobre "engenharia") foi extraído do PDF
- * original da marca, em Codec Pro. Antes o "engenharia" era texto em Work Sans
- * que não correspondia à marca.
- *
- * `variant="mark"` usa só o "a.", para o rodapé.
- *
- * As letras usam currentColor e herdam a cor do contexto, então um arquivo
- * serve o header claro e o rodapé escuro. O ponto tem cor própria, o verde da
- * marca, ajustável pela variável --logo-dot.
+ * Nunca redigitar RIMANI nem recolorir. Só a versão para fundo escuro entra no
+ * site porque cabeçalho e rodapé são sempre Carbono. Quando a agência entregar
+ * o SVG, trocar os dois arquivos em public/marca/ e nada mais.
  */
-import lockup from '../assets/logo-avanthe.svg?raw';
-import mark from '../assets/logo-mark.svg?raw';
-
-const { label = 'Avanthe Engenharia', variant = 'full' } = Astro.props;
-const isMark = variant === 'mark';
+const { label = 'Construtora Rimani', variant = 'horizontal' } = Astro.props;
+const vertical = variant === 'vertical';
 ---
 
-<span class="logo" data-variant={variant} role="img" aria-label={label}>
-  <Fragment set:html={isMark ? mark : lockup} />
-</span>
+<img
+  class="logo"
+  data-variant={variant}
+  src={vertical ? '/marca/rimani-vertical.webp' : '/marca/rimani-horizontal.webp'}
+  alt={label}
+  width={vertical ? 700 : 900}
+  height={vertical ? 393 : 145}
+/>
 
 <style>
   .logo {
-    display: inline-block;
-    line-height: 0;
-    color: currentColor;
-  }
-
-  .logo :global(svg) {
     display: block;
-    height: 2.75rem;
-    width: auto;
+    width: 13rem;
+    height: auto;
   }
 
-  .logo[data-variant='mark'] :global(svg) {
-    height: 2.6rem;
+  .logo[data-variant='vertical'] {
+    width: 11rem;
   }
 
   @media (max-width: 520px) {
-    .logo :global(svg) {
-      height: 2.2rem;
+    .logo[data-variant='horizontal'] {
+      width: 10.5rem;
     }
   }
 </style>

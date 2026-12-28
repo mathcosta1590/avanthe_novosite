@@ -92,7 +92,7 @@ export const TRIAGEM = [
       'procuro emprego', 'procuro trabalho', 'procuro vaga', 'busco emprego',
       'busco oportunidade', 'em busca de oportunidade', 'a procura de emprego',
       'estou desempregado', 'estou desempregada', 'preciso de um emprego',
-      'trabalhar com voces', 'trabalhar na avanthe', 'trabalhar ai',
+      'trabalhar com voces', 'trabalhar na rimani', 'trabalhar ai',
       'fazer parte da equipe', 'fazer parte do time', 'fazer parte do quadro',
       'me colocar a disposicao', 'a disposicao da empresa', 'me colocando a disposicao',
       'a disposicao para uma oportunidade',

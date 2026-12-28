@@ -1,266 +1,433 @@
 ---
 import Base from '../layouts/Base.astro';
-import Stats from '../components/Stats.astro';
+import Seta from '../components/Seta.astro';
+import Listras from '../components/Listras.astro';
+import AntesDepois from '../components/AntesDepois.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
+import Steps from '../components/Steps.astro';
 import CtaSection from '../components/CtaSection.astro';
-import { whatsapp, alvoDeConversao } from '../data/site.js';
+import { METODO } from '../data/metodo.js';
+import { projects } from '../data/projects.js';
+import { home } from '../data/home.js';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
+const obras = ['the-best-coffee', 'reforma-comercial-ruffino', 'apartamento-centro', 'apartamento-merces'].map(
+  (slug) => projects.find((p) => p.slug === slug)
+);
 ---
 
 <Base
   title={null}
-  description="Construção, reforma e retrofit em Curitiba. 100% das obras entregues no prazo, responsabilidade técnica direta e relatório semanal de andamento."
+  description="Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega, com relatório toda semana."
 >
   <link
     slot="preload"
     rel="preload"
     as="image"
-    href="/home/capa-larga.jpg"
-    imagesrcset="/home/capa-larga-md.jpg 1200w, /home/capa-larga.jpg 2000w"
-    imagesizes="100vw"
-    media="(min-width: 761px)"
-    fetchpriority="high"
-  />
-  <link
-    slot="preload"
-    rel="preload"
-    as="image"
-    href="/home/capa-estreita.jpg"
-    media="(max-width: 760px)"
+    href="/home/abertura.jpg"
+    imagesrcset="/home/abertura-md.jpg 900w, /home/abertura.jpg 1600w"
+    imagesizes="(max-width: 860px) 100vw, 58vw"
     fetchpriority="high"
   />
 
   <!--
-    Abertura.
-
-    A obra é a primeira coisa que o visitante vê, e não há texto em cima dela.
-    Cinco tentativas anteriores colocaram o título sobre a foto e todas
-    morreram no mesmo lugar: ou a foto escurecia até não valer a pena, ou o
-    texto ficava ilegível — a última media 1,49:1 de contraste.
-
-    No celular a faixa tem pouco mais da metade da altura. Lá a tela é curta e
-    quem chega por anúncio precisa alcançar o título e o botão sem rolar.
-
-    São dois recortes da mesma foto, um por formato de tela. Com um arquivo só,
-    a faixa do desktop é bem mais larga que a do celular e o corte automático
-    comia metade da cena num dos dois — aqui cada tela recebe um enquadramento
-    já pensado para ela.
+    A foto entra cortada na diagonal da marca. Ao carregar, ela passa de preto
+    e branco para cor pela mesma diagonal: é a regra da marca (a cor chega na
+    entrega) e o único movimento de abertura do site.
   -->
-  <section class="abertura">
-    <picture>
-      <source
-        media="(max-width: 760px)"
-        srcset="/home/capa-estreita.jpg"
-        width="820"
-        height="410"
-      />
-      <img
-        src="/home/capa-larga.jpg"
-        srcset="/home/capa-larga-md.jpg 1200w, /home/capa-larga.jpg 2000w"
-        sizes="100vw"
-        alt="Sala integrada do Apartamento 301, obra entregue pela Avanthe em Curitiba"
-        width="2000"
-        height="560"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-  </section>
-
-  <!-- Hero -->
-  <section class="hero">
+  <section class="hero section--carbono">
+    <Listras n={10} passo={24} />
     <div class="shell hero__inner">
-      <h1 class="hero__text display" data-subir>
-        Sua obra sai do papel <strong>exatamente como foi planejada</strong>.
-      </h1>
-      <p class="lede hero__lede" data-reveal-item>
-        Na Avanthe, há <strong>metodologia</strong> e <strong>processo</strong>. Vemos beleza
-        nisso, e por isso respeitamos cada etapa. Nossa fundação é feita de tecnologia,
-        compromisso e pessoas.
-      </p>
-      <div class="hero__actions" data-reveal-item>
-        <a
-          class="btn"
-          href={whatsapp('Olá! Vim pelo site da Avanthe e quero um orçamento para a minha obra.')}
-          target="_blank"
-          rel="noopener"
-          data-conversao={alvoDeConversao}
-          data-origem="home"
-        >
-          Falar no WhatsApp
-        </a>
-        <a class="link" href="/portfolio">
-          Ver obras entregues
-          <span class="link__arrow" aria-hidden="true">→</span>
-        </a>
+      <div class="hero__texto">
+        <h1 class="display">{home.titulo}</h1>
+        <p class="lede hero__lede">{home.oferta}</p>
+        <div class="hero__acoes">
+          <a
+            class="btn"
+            href={whatsapp(home.whatsapp)}
+            target="_blank"
+            rel="noopener"
+            data-conversao={alvoDeConversao}
+            data-origem="home"
+          >
+            Solicite um orçamento
+            <Seta />
+          </a>
+          <a class="link" href="/portfolio">Ver obras</a>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- Números -->
-  <section class="section section--tight">
-    <div class="shell">
-      <Stats />
+    <div class="hero__foto">
+      {
+        ['', 'hero__pb'].map((classe) => (
+          <img
+            class={classe}
+            src="/home/abertura.jpg"
+            srcset="/home/abertura-md.jpg 900w, /home/abertura.jpg 1600w"
+            sizes="(max-width: 860px) 100vw, 58vw"
+            alt={classe ? '' : home.abertura.alt}
+            width="1600"
+            height="1067"
+            fetchpriority={classe ? undefined : 'high'}
+          />
+        ))
+      }
     </div>
+    <a class="hero__credito" href={`/portfolio/${home.abertura.obra.slug}`}>
+      {home.abertura.obra.nome}
+      <Seta />
+    </a>
   </section>
 
-  <!-- Manifesto: um dos dois momentos de quase-preto da página. -->
-  <section class="section section--tall section--ink">
-    <div class="shell manifesto">
-      <blockquote class="manifesto__quote" data-reveal-item>
-        <p class="headline">"Todo mundo diz que faz alto padrão."</p>
-        <p class="manifesto__turn subtitle">
-          Mas se você precisa dizer que é alto padrão, <strong>você não é</strong>.
-        </p>
-      </blockquote>
-
-      <div class="manifesto__body prose" data-reveal-item>
-        <p>
-          Alto padrão é ter um engenheiro acompanhando sua obra. É ter cronograma, fluxo financeiro
-          organizado, RT emitida, seguro de obra, contrato sério e nota fiscal de cada serviço.
-          Acabamento bonito é só uma parte disso, a parte que todo mundo mostra e ninguém sustenta.
-        </p>
-        <p>
-          Na Avanthe, você deixa a chave e volta na data combinada. A obra vai estar pronta.{' '}
-          <strong>Você não precisa se preocupar com nada.</strong>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Serviços -->
   <section class="section section--tall">
-    <div class="shell">
-      <div class="section-head" data-reveal-item>
-        <span class="eyebrow">O que fazemos</span>
-        <h2 class="headline section-head__title">Quatro frentes, um mesmo rigor.</h2>
+    <div class="shell entrega">
+      <div class="entrega__texto">
+        <h2 class="headline">{home.entrega.titulo}</h2>
+        <p class="lede">{home.entrega.texto}</p>
+        <a class="link" href={`/portfolio/${home.entrega.slug}`}>
+          Ver esta obra
+          <Seta />
+        </a>
       </div>
+      <AntesDepois
+        antes={home.entrega.antes}
+        depois={home.entrega.depois}
+        altAntes={home.entrega.altAntes}
+        altDepois={home.entrega.altDepois}
+        rotulo="Comparar a sala em obra e entregue"
+      />
+    </div>
+  </section>
+
+  <section class="section servicos">
+    <div class="shell">
+      <h2 class="headline">{home.servicos.titulo}</h2>
       <ServiceGrid />
     </div>
   </section>
 
-  <CtaSection
-    title="Você deixa a chave e volta na data combinada."
-    text="Chame no WhatsApp e receba um diagnóstico técnico para o seu projeto. Respondemos em até um dia útil."
-    tone="navy"
-  />
+  <section class="section--petreo eng">
+    <img class="eng__foto" src={home.engenheiro.foto} alt={home.engenheiro.alt} width="1400" height="1867" loading="lazy" decoding="async" />
+    <div class="eng__texto">
+      <h2 class="headline">{home.engenheiro.titulo}</h2>
+      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+      <p class="eng__assina">
+        <strong>{site.responsible.name}</strong>
+        Engenheiro Civil, {site.responsible.crea}
+      </p>
+      <a class="link" href="/sobre">Conheça a Rimani <Seta /></a>
+    </div>
+  </section>
+
+  <section class="section section--tall">
+    <div class="shell">
+      <div class="metodo__topo">
+        <h2 class="headline">{home.metodo.titulo}</h2>
+        <p class="lede">{home.metodo.texto}</p>
+      </div>
+      <Steps title="Etapas da obra" items={METODO} />
+    </div>
+  </section>
+
+  <section class="section obras-secao">
+    <div class="shell">
+      <div class="obras__topo">
+        <h2 class="headline">{home.obras.titulo}</h2>
+        <a class="link" href="/portfolio">Ver todas <Seta /></a>
+      </div>
+      <ul class="obras">
+        {
+          obras.map((o) => (
+            <li>
+              <a href={`/portfolio/${o.slug}`}>
+                <div class="obras__foto" data-stage={o.stage ?? 'entregue'}>
+                  <img src={o.gallery[0].src} alt={o.gallery[0].alt} loading="lazy" decoding="async" />
+                </div>
+                <h3>{o.name}</h3>
+                <p>{o.stage === 'andamento' ? `${o.type}, em obra` : o.type}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection title={home.cta.titulo} />
 </Base>
 
 <style>
-  /*
-   * Altura em vh, com piso e teto.
-   *
-   * O número saiu de medição, não de gosto: o botão de orçamento precisa caber
-   * acima da dobra num monitor de 1440x900, que é o tamanho mais comum. A
-   * folga para subir de 26 para 32vh veio de encolher o título, não de
-   * empurrar o botão para baixo.
-   */
-  .abertura {
-    display: block;
-  }
-
-  .abertura img {
-    display: block;
-    width: 100%;
-    /*
-     * A faixa renderiza por volta de 6:1 no desktop, bem mais larga que o 21:9
-     * do arquivo, então o cover ainda corta na vertical. Pelo centro ele comia
-     * o letreiro de neon no meio; puxando para cima, o letreiro inteiro entra.
-     * No celular a faixa é quase 2:1 e cabe a altura toda, onde isto não tem
-     * efeito nenhum.
-     */
-    object-position: 50% 24%;
-    /*
-     * A altura acompanha a largura, não só a altura da janela.
-     *
-     * Com um teto fixo em rem, a faixa parava de crescer enquanto a tela
-     * continuava alargando: numa tela de 2560 a faixa renderizava a 6,67:1
-     * contra os 3,57:1 do arquivo, e o cover descartava 46% da foto. O 26vw
-     * mantém a proporção renderizada perto da do arquivo em qualquer largura;
-     * o 50vh impede que a faixa coma a dobra numa tela larga mas baixa.
-     *
-     * Os dois números saíram de medição, não de gosto: com 26vw o botão de
-     * orçamento caía abaixo da dobra num MacBook de 13 e de 14 polegadas. Em
-     * 24vw a proporção renderizada fica em 4,17:1 de 1366 até 2560 de largura,
-     * e o botão volta a caber.
-     */
-    height: clamp(12rem, min(24vw, 50vh), 46rem);
-    object-fit: cover;
-  }
-
-  @media (max-width: 760px) {
-    .abertura img {
-      height: clamp(9rem, 24vh, 14rem);
-    }
-  }
-
   .hero {
-    padding-block: clamp(1.8rem, 4vw, 2.8rem) clamp(3.5rem, 9vw, 7rem);
+    --alto: clamp(34rem, calc(100svh - 5.5rem), 52rem);
+    position: relative;
+    overflow: hidden;
+    min-height: var(--alto);
+    display: flex;
+    align-items: center;
   }
 
-  /* O título da home era o maior tipo do site, em três linhas, e sozinho
-     ocupava mais altura que a faixa de foto. Um passo abaixo na escala e mais
-     caracteres por linha: continua sendo a primeira coisa que se lê, e sobra
-     tela para a obra. */
-  .hero__text {
-    font-size: var(--step-4);
-    max-width: 19ch;
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--space-xl);
+  }
+
+  .hero__texto {
+    width: min(35rem, 46%);
+  }
+
+  .hero__texto h1 {
+    max-width: 12ch;
+    font-size: clamp(2.45rem, 1.2rem + 3.5vw, 4.6rem);
   }
 
   .hero__lede {
-    margin-top: var(--space-l);
-    max-width: 54ch;
+    margin-top: var(--space-m);
+    max-width: 36ch;
   }
 
-  .hero__actions {
+  .hero__acoes {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-m) var(--space-xl);
-    margin-top: clamp(2rem, 5vw, 3rem);
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-l);
   }
 
-  .section-head {
+  .hero__foto {
+    --corte: calc(var(--alto) * 0.5);
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 60%;
+    clip-path: polygon(var(--corte) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 50%;
+  }
+
+  .hero__pb {
+    filter: grayscale(1) contrast(1.05);
+    clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%);
+    animation: cor 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.45s backwards;
+  }
+
+  @keyframes cor {
+    from {
+      clip-path: polygon(0 0, 130% 0, 100% 100%, -40% 100%);
+    }
+  }
+
+  .hero__credito {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.8em 1.2em;
+    font-size: var(--step--1);
+    text-decoration: none;
+    background: var(--carbono);
+  }
+
+  .hero__credito:hover {
+    color: var(--ceramico);
+  }
+
+  .entrega {
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    gap: var(--space-xl);
+    align-items: end;
+  }
+
+  .entrega__texto .lede {
+    margin-block: var(--space-m) var(--space-l);
+  }
+
+  .servicos {
+    padding-top: 0;
+  }
+
+  .servicos .headline {
+    margin-bottom: var(--space-l);
+  }
+
+  .eng {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    align-items: stretch;
+  }
+
+  .eng__foto {
+    width: 100%;
+    height: 100%;
+    min-height: 34rem;
+    max-height: 48rem;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  .eng__texto {
+    align-self: center;
+    max-width: 44rem;
+    padding: var(--space-xl) var(--gutter) var(--space-xl) clamp(2rem, 6vw, 6rem);
+  }
+
+  .eng__texto p {
+    margin-top: var(--space-m);
+    max-width: 56ch;
+    font-size: var(--step-1);
+    color: #ddd7d3;
+  }
+
+  .eng__texto .eng__assina {
+    margin-block: var(--space-l);
+    font-size: var(--step-0);
+  }
+
+  .eng__assina strong {
+    display: block;
+    color: var(--paper);
+    font-size: var(--step-1);
+  }
+
+  .metodo__topo {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-m) var(--space-xl);
+    align-items: end;
     margin-bottom: var(--space-xl);
   }
 
-  .section-head__title {
-    max-width: 16ch;
+  .metodo__topo .headline {
+    max-width: 14ch;
   }
 
-  .manifesto {
+  .obras-secao {
+    padding-top: 0;
+  }
+
+  .obras__topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--space-l);
+  }
+
+  .obras {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: var(--space-xl) var(--space-2xl);
-    align-items: start;
-  }
-
-  .manifesto__quote {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-xl) var(--space-m);
+    list-style: none;
     margin: 0;
+    padding: 0;
   }
 
-  .manifesto__turn {
-    margin-top: var(--space-l);
-    color: rgba(245, 245, 243, 0.62);
-    max-width: 22ch;
+  .obras li:nth-child(1),
+  .obras li:nth-child(4) {
+    grid-column: span 7;
   }
 
-  .manifesto__turn strong {
-    color: var(--paper);
-    font-weight: 600;
+  .obras li:nth-child(2),
+  .obras li:nth-child(3) {
+    grid-column: span 5;
   }
 
-  .manifesto__body {
-    padding-top: var(--space-2xs);
+  .obras a {
+    display: block;
+    text-decoration: none;
   }
 
+  .obras__foto {
+    overflow: hidden;
+    height: clamp(15rem, 32vw, 27rem);
+  }
 
+  .obras__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
+  /* Obra em execução: preto e branco até a entrega. */
+  .obras__foto[data-stage='andamento'] img {
+    filter: grayscale(1);
+  }
 
+  .obras a:hover img {
+    transform: scale(1.03);
+  }
+
+  .obras h3 {
+    margin-top: var(--space-s);
+    font-size: var(--step-2);
+  }
+
+  .obras p {
+    color: var(--legenda);
+  }
 
   @media (max-width: 860px) {
-    .manifesto {
+    .hero {
+      display: block;
+      min-height: 0;
+    }
+
+    .hero__inner {
+      padding-block: var(--space-xl) var(--space-l);
+    }
+
+    .hero__texto {
+      width: auto;
+    }
+
+    .hero__foto {
+      --corte: 36vw;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 72vw;
+    }
+
+    .entrega,
+    .eng,
+    .metodo__topo {
       grid-template-columns: 1fr;
+    }
+
+    .entrega {
+      gap: var(--space-l);
+    }
+
+    .eng__foto {
+      min-height: 0;
+      height: 90vw;
+    }
+
+    .eng__texto {
+      padding-inline: var(--gutter);
+    }
+
+    .obras {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    .obras li:nth-child(n) {
+      grid-column: 1 / -1;
+    }
+
+    .obras__foto {
+      height: 62vw;
     }
   }
 </style>

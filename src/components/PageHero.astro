@@ -1,8 +1,10 @@
 ---
-const { eyebrow, title, lede, align = 'start' } = Astro.props;
+import Listras from './Listras.astro';
+const { eyebrow, title, lede } = Astro.props;
 ---
 
-<section class="page-hero" data-align={align}>
+<section class="page-hero section--carbono">
+  <Listras n={14} />
   <div class="shell">
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
     <h1 class="headline page-hero__title" data-subir set:html={title} />
@@ -13,24 +15,21 @@ const { eyebrow, title, lede, align = 'start' } = Astro.props;
 
 <style>
   .page-hero {
-    padding-block: clamp(3.5rem, 9vw, 7rem) var(--space-2xl);
-    border-bottom: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .page-hero .shell {
+    position: relative;
   }
 
   .page-hero__title {
-    max-width: 18ch;
+    max-width: 20ch;
   }
 
   .page-hero__lede {
-    margin-top: var(--space-l);
-  }
-
-  .page-hero[data-align='center'] .shell {
-    text-align: center;
-  }
-
-  .page-hero[data-align='center'] .page-hero__title,
-  .page-hero[data-align='center'] .page-hero__lede {
-    margin-inline: auto;
+    margin-top: var(--space-m);
+    max-width: 56ch;
   }
 </style>

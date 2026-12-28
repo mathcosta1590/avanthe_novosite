@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Stats from '../components/Stats.astro';
 import Steps from '../components/Steps.astro';
 import Cronograma from '../components/Cronograma.astro';
 import { serviceContent } from '../data/services-content.js';
@@ -10,7 +9,7 @@ import { whatsapp, alvoDeConversao, site } from '../data/site.js';
 /* Mensagem própria da landing: quem chega aqui veio de anúncio de reforma
    comercial, então a conversa já começa no assunto certo. */
 const MENSAGEM =
-  'Olá! Vim pelo anúncio da Avanthe e quero um orçamento de reforma comercial.';
+  'Olá! Vim pelo anúncio da Rimani e quero um orçamento de reforma comercial.';
 
 /**
  * Landing de campanha — Reforma e Retrofit Comercial.
@@ -29,7 +28,7 @@ const steps = [
     text: 'Verificamos o estado real da estrutura antes de qualquer proposta, não à distância.',
   },
   {
-    title: 'Contrato, RT e seguro de obra.',
+    title: 'Contrato, ART e seguro de obra.',
     text: 'Tudo formalizado antes do início da execução, sem letra miúda.',
   },
   {
@@ -41,19 +40,19 @@ const steps = [
 
 <Base
   title="Reforma e retrofit comercial em Curitiba"
-  description="Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso. Diagnóstico técnico antes da obra, contrato com RT e seguro, 100% de entregas no prazo."
+  description="Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso. Diagnóstico técnico antes da obra, contrato com ART e seguro de obra."
   bare={true}
 >
   <!-- Hero: repete a intenção do anúncio na headline -->
-  <section class="lp-hero">
+  <section class="lp-hero section--carbono">
     <div class="shell lp-hero__inner">
       <div class="lp-hero__text">
         <h1 class="headline">
           Reforma e retrofit comercial em Curitiba, <strong>sem imprevisto virar atraso</strong>.
         </h1>
         <p class="lede lp-hero__lede">
-          Diagnóstico técnico antes de qualquer obra, contrato com RT e seguro emitidos desde o
-          início, e um histórico de <strong>100% de obras entregues no prazo combinado</strong>.
+          Diagnóstico técnico antes de qualquer obra, contrato com ART e seguro de
+          obra antes do início, e relatório de andamento toda semana.
         </p>
         <a
           class="btn lp-hero__cta"
@@ -63,7 +62,7 @@ const steps = [
           data-conversao={alvoDeConversao}
           data-origem="lp-topo"
         >
-          Falar no WhatsApp
+          Solicite um orçamento
         </a>
       </div>
 
@@ -81,7 +80,7 @@ const steps = [
           data-conversao={alvoDeConversao}
           data-origem="lp-caixa"
         >
-          Falar no WhatsApp
+          Solicite um orçamento
         </a>
         <p class="lp-form__tel">
           ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a>
@@ -90,21 +89,14 @@ const steps = [
     </div>
   </section>
 
-  <!-- Prova rápida -->
-  <section class="section section--tight lp-proof">
-    <div class="shell">
-      <Stats compact={true} />
-    </div>
-  </section>
-
   <!-- Case único, em profundidade -->
   <section class="section section--tall">
     <div class="shell lp-case">
       <div class="lp-case__media">
-        <MediaPlaceholder caption="Comercial Ruffino" ratio="4 / 3" />
+        <MediaPlaceholder src="/obras/ruffino-01.jpg" alt="Centro administrativo da Ruffino depois do retrofit" ratio="4 / 3" />
       </div>
       <div class="lp-case__body">
-        <span class="eyebrow">Case</span>
+        <span class="eyebrow">Obra entregue</span>
         <h2 class="title">Comercial Ruffino</h2>
         <div class="prose lp-case__text">
           <p>
@@ -112,11 +104,7 @@ const steps = [
             <strong>sete semanas</strong>. Mais de 300 m² completamente refeitos: elétrica nova do
             zero, hidráulica revisada, infraestrutura de TI com cabeamento CAT6, forro acústico e
             acabamento completo. Um espaço pronto para mais de 20 colaboradores trabalharem todos os
-            dias, num prazo que não deixava margem para erro.
-          </p>
-          <p>
-            Sua obra comercial pode ter o mesmo resultado: pronta na data combinada, sem surpresa no
-            meio do caminho.
+            dias.
           </p>
         </div>
       </div>
@@ -143,10 +131,9 @@ const steps = [
   </section>
 
   <!-- Como funciona -->
-  <section class="section section--tall section--ink">
+  <section class="section section--tall section--petreo">
     <div class="shell">
-      <span class="eyebrow">Como funciona</span>
-      <h2 class="headline lp-steps__title">Três passos, nenhuma surpresa.</h2>
+      <h2 class="headline lp-steps__title">Três passos, nesta ordem.</h2>
       <div class="lp-steps">
         <Steps items={steps} title="Como funciona" />
       </div>
@@ -157,7 +144,7 @@ const steps = [
   <section class="section section--tall" id="orcamento">
     <div class="shell lp-final">
       <div class="lp-final__text">
-        <h2 class="headline">Sua obra comercial, pronta na data combinada.</h2>
+        <h2 class="headline">Sua obra comercial começa pelo diagnóstico.</h2>
         <p class="lede lp-final__lede">
           Chame no WhatsApp e receba um diagnóstico técnico para o seu projeto de reforma ou
           retrofit.
@@ -172,7 +159,7 @@ const steps = [
           data-conversao={alvoDeConversao}
           data-origem="lp-final"
         >
-          Falar no WhatsApp
+          Solicite um orçamento
         </a>
         <p class="lp-form__tel">
           ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a>
@@ -194,11 +181,11 @@ const steps = [
   .lp-form__tel {
     margin: var(--space-s) 0 0;
     font-size: var(--step-0);
-    color: var(--navy-80);
+    color: var(--texto);
   }
 
   .lp-form__tel a {
-    color: var(--navy);
+    color: var(--carbono);
     font-weight: 600;
   }
 
@@ -228,8 +215,8 @@ const steps = [
   .lp-hero__form {
     padding: var(--space-l);
     background: var(--paper-pure);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
+    color: var(--carbono);
+    
   }
 
   .lp-form__title {
@@ -242,12 +229,7 @@ const steps = [
     margin-top: var(--space-2xs);
     margin-bottom: var(--space-l);
     font-size: var(--step--1);
-    font-weight: 300;
-    color: var(--navy-60);
-  }
-
-  .lp-proof {
-    border-block: 1px solid var(--rule);
+    color: var(--legenda);
   }
 
   .lp-case {

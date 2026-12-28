@@ -1,0 +1,583 @@
+---
+/**
+ * COMPARATIVO, não publicar: página inicial feita com as regras da Taste Skill
+ * 2.6 (viewpoint "threshold", seed 112380264), com o mesmo conteúdo de
+ * src/data/home.js usado na página inicial. Sai do projeto após a escolha.
+ */
+import '../styles/global.css';
+import { home } from '../data/home.js';
+import { METODO } from '../data/metodo.js';
+import { projects } from '../data/projects.js';
+import { site, services, whatsapp } from '../data/site.js';
+const wa = whatsapp(home.whatsapp);
+const obra = (slug) => projects.find((p) => p.slug === slug);
+const cafe = obra('the-best-coffee');
+const centro = obra('apartamento-centro');
+const ruffino = obra('reforma-comercial-ruffino');
+const merces = obra('apartamento-merces');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Construtora Rimani, versão Taste Skill</title>
+  </head>
+  <body>
+    <main class="t">
+      <section class="abre escuro">
+        <h1>{home.titulo}</h1>
+        <p class="abre__oferta">{home.oferta}</p>
+        <a class="botao abre__acao" href={wa} target="_blank" rel="noopener">Solicite um orçamento</a>
+        <a class="abre__foto" href="/portfolio/apartamento-301" aria-label="Ver o Apartamento 301">
+          <img src="/home/abertura.jpg" alt={home.abertura.alt} width="1600" height="1067" fetchpriority="high" />
+        </a>
+        <nav class="abre__menu" aria-label="Navegação principal">
+          <a href="/" rel="home"><img src="/marca/rimani-horizontal.webp" alt="Construtora Rimani" width="900" height="145" /></a>
+          <a href="#servicos">Serviços</a>
+          <a href="#obras">Obras</a>
+          <a href="#metodo">Método</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </section>
+
+      <section class="servicos" id="servicos">
+        <h2>{home.servicos.titulo}</h2>
+        <dl>
+          {services.map((s) => (
+            <div>
+              <dt><a href={`/${s.slug}`}>{s.title}</a></dt>
+              <dd>{s.short}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="par">
+        <h2>{home.entrega.titulo}</h2>
+        <figure>
+          <img class="pb" src={home.entrega.antes} alt={home.entrega.altAntes} width="1500" height="1000" loading="lazy" />
+          <figcaption>Durante a obra</figcaption>
+        </figure>
+        <figure>
+          <img src={home.entrega.depois} alt={home.entrega.altDepois} width="1500" height="1000" loading="lazy" />
+          <figcaption>{home.entrega.texto}</figcaption>
+        </figure>
+      </section>
+
+      <section class="galpao">
+        <h2>Um galpão dos anos 70 virou centro administrativo.</h2>
+        <img class="galpao__depois" src={ruffino.gallery[0].src} alt={ruffino.gallery[0].alt} width="2000" height="1500" loading="lazy" />
+        <figure class="galpao__antes">
+          <img class="pb" src="/obras/ruffino-antes.jpg" alt="O galpão da Ruffino antes do retrofit, com telhado aparente e fiação solta" width="1400" height="1050" loading="lazy" />
+          <figcaption>O mesmo galpão antes do retrofit. <a href={`/portfolio/${ruffino.slug}`}>Ver a obra da Ruffino</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="eng escuro">
+        <img src={home.engenheiro.foto} alt={home.engenheiro.alt} width="1400" height="1867" loading="lazy" />
+        <div>
+          <h2>{home.engenheiro.titulo}</h2>
+          <p>{home.engenheiro.texto[0]}</p>
+          <p>
+            <strong>{site.responsible.name}</strong><br />
+            Engenheiro Civil, {site.responsible.crea}
+          </p>
+        </div>
+      </section>
+
+      <section class="relatorio">
+        <p>{home.engenheiro.texto[1]}</p>
+        <h2>Toda semana, você sabe onde a obra está.</h2>
+      </section>
+
+      <section class="metodo" id="metodo">
+        <h2>{home.metodo.titulo}</h2>
+        <ol>
+          {METODO.map((m) => (
+            <li>
+              <h3>{m.title.replace(/\.$/, '')}</h3>
+              <p>{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="obras" id="obras">
+        <h2>{home.obras.titulo}</h2>
+        <a class="obras__a" href={`/portfolio/${cafe.slug}`}>
+          <img src={cafe.gallery[0].src} alt={cafe.gallery[0].alt} width="2000" height="1333" loading="lazy" />
+          <span>{cafe.name}</span>
+        </a>
+        <a class="obras__b" href={`/portfolio/${centro.slug}`}>
+          <img src={centro.gallery[0].src} alt={centro.gallery[0].alt} width="1280" height="720" loading="lazy" />
+          <span>{centro.name}</span>
+        </a>
+      </section>
+
+      <section class="agora escuro">
+        <img class="pb" src={merces.gallery[1].src} alt={merces.gallery[1].alt} width="1400" height="1050" loading="lazy" />
+        <p>
+          <a href={`/portfolio/${merces.slug}`}>{merces.name}</a>, em obra agora.
+        </p>
+      </section>
+
+      <section class="contato" id="contato">
+        <h2>{home.cta.titulo}</h2>
+        <div>
+          <p>Conte o que você precisa construir ou reformar. Um engenheiro responde em até um dia útil.</p>
+          <a class="botao" href={wa} target="_blank" rel="noopener">Solicite um orçamento</a>
+          <address>
+            <a href={wa} target="_blank" rel="noopener">{site.whatsapp.display}</a><br />
+            <a href={`mailto:${site.email}`}>{site.email}</a><br />
+            {site.address.street}, {site.address.district}, {site.address.city} - {site.address.state}
+          </address>
+        </div>
+      </section>
+    </main>
+    <footer class="t rodape escuro">
+      <span>© {new Date().getFullYear()} {site.name}, CNPJ {site.cnpj}</span>
+      <a href="/politica-de-privacidade">Política de privacidade</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .t {
+    --lado: clamp(1.25rem, 4vw, 6rem);
+    --vao: clamp(1rem, 1.8vw, 2.25rem);
+    --ar: clamp(5rem, 11vw, 12rem);
+    display: block;
+    width: 100%;
+    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
+    line-height: 1.5;
+  }
+
+  .t img {
+    width: 100%;
+    height: auto;
+  }
+
+  .t h2 {
+    font-size: clamp(1.9rem, 3.9vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+  }
+
+  .pb {
+    filter: grayscale(1);
+  }
+
+  .escuro {
+    color: var(--paper);
+    background: var(--carbono);
+  }
+
+  .t :focus-visible {
+    outline: 3px solid var(--ceramico);
+  }
+
+  .botao {
+    display: inline-block;
+    padding: 0.95em 1.6em;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--carbono);
+    text-decoration: none;
+    background: var(--ceramico);
+    border-radius: 2em;
+    transition: box-shadow 0.18s ease-out;
+  }
+
+  .botao:hover {
+    box-shadow: inset 0 0 0 2px var(--ceramico), inset 0 0 0 4px var(--carbono);
+  }
+
+  /* Abertura: a foto é a porta, o menu corre pela soleira. */
+  .abre {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) 2.35fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: 'titulo titulo' '. foto' 'oferta foto' 'acao foto' 'menu menu';
+    gap: 1.25rem var(--vao);
+    min-height: 100svh;
+    padding: var(--lado) 0 0 var(--lado);
+  }
+
+  .abre h1 {
+    grid-area: titulo;
+    max-width: 24ch;
+    padding-right: var(--lado);
+    font-size: clamp(2.3rem, 5.3vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .abre__oferta {
+    grid-area: oferta;
+  }
+
+  .abre__acao {
+    grid-area: acao;
+    justify-self: start;
+    align-self: end;
+  }
+
+  .abre__foto {
+    grid-area: foto;
+    margin-top: 1rem;
+  }
+
+  .abre__foto img {
+    height: clamp(22rem, 58svh, 46rem);
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  .abre__menu {
+    grid-area: menu;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding: 1.1rem var(--lado) 1.5rem 0;
+  }
+
+  .abre__menu a {
+    text-decoration: none;
+  }
+
+  .abre__menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .abre__menu [rel='home'] {
+    width: 11.5rem;
+    margin-right: auto;
+  }
+
+  .servicos,
+  .par,
+  .galpao,
+  .relatorio,
+  .metodo,
+  .obras,
+  .contato {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--vao);
+    padding: var(--ar) var(--lado) 0;
+  }
+
+  .servicos h2 {
+    grid-column: 1 / 3;
+  }
+
+  .servicos dl {
+    grid-column: 3 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 4.5rem) var(--vao);
+    margin: 0;
+  }
+
+  .servicos dt a {
+    font-family: var(--titulo);
+    font-size: clamp(1.4rem, 2.1vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--concreto);
+  }
+
+  .servicos dt a:hover {
+    text-decoration-color: var(--ceramico);
+  }
+
+  .servicos dd {
+    margin: 0.6em 0 0;
+    max-width: 38ch;
+  }
+
+  .par h2 {
+    grid-column: 2 / 6;
+    margin-bottom: var(--vao);
+  }
+
+  .par figure {
+    grid-column: span 3;
+    margin: 0;
+  }
+
+  .par figcaption {
+    margin-top: 0.9rem;
+    max-width: 44ch;
+  }
+
+  .galpao {
+    align-items: end;
+  }
+
+  .galpao h2 {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  .galpao__antes {
+    grid-column: 5 / -1;
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+
+  .galpao__antes figcaption {
+    margin-top: 0.8rem;
+  }
+
+  .galpao__depois {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    margin-left: calc(var(--lado) * -1);
+    width: calc(100% + var(--lado)) !important;
+  }
+
+  .eng {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: end;
+    margin-top: var(--ar);
+  }
+
+  .eng img {
+    height: min(100svh, 62rem);
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+
+  .eng div {
+    display: grid;
+    gap: var(--vao);
+    padding: var(--lado);
+  }
+
+  .eng p {
+    max-width: 42ch;
+  }
+
+  .relatorio {
+    align-items: center;
+  }
+
+  .relatorio p {
+    grid-column: 1 / 3;
+  }
+
+  .relatorio h2 {
+    grid-column: 4 / -1;
+  }
+
+  .metodo ol {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    display: grid;
+    gap: 2.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .metodo h2 {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+
+  .metodo h3 {
+    font-size: clamp(1.3rem, 1.8vw, 1.9rem);
+    font-weight: 700;
+  }
+
+  .metodo li p {
+    margin-top: 0.25em;
+    max-width: 46ch;
+  }
+
+  .obras {
+    align-items: end;
+  }
+
+  .obras h2 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .obras__a {
+    grid-column: 3 / -1;
+    grid-row: 1 / 3;
+    margin-right: calc(var(--lado) * -1);
+  }
+
+  .obras__b {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .obras span {
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  .agora {
+    margin-top: var(--ar);
+  }
+
+  .agora img {
+    height: min(88svh, 60vw);
+    object-fit: cover;
+  }
+
+  .agora p {
+    padding: 1.2rem var(--lado) 1.6rem;
+  }
+
+  .contato {
+    padding-bottom: var(--ar);
+  }
+
+  .contato h2 {
+    grid-column: 1 / 4;
+  }
+
+  .contato div {
+    grid-column: 4 / -1;
+    display: grid;
+    gap: var(--vao);
+    justify-items: start;
+  }
+
+  .contato address {
+    font-style: normal;
+    line-height: 1.8;
+  }
+
+  .rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 1.5rem var(--lado);
+    font-size: 1rem;
+  }
+
+  /* A foto da obra abre até tomar a tela enquanto entra. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .agora img {
+        animation: abre-foto linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+
+      @keyframes abre-foto {
+        from {
+          clip-path: inset(12% 22%);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 800px) {
+    .abre {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-template-areas: 'menu' 'titulo' 'oferta' 'acao' 'foto';
+      padding-top: 0;
+    }
+
+    .abre__oferta {
+      padding-right: var(--lado);
+    }
+
+    .abre__foto img {
+      height: 96vw;
+      object-position: 38% 50%;
+    }
+
+    .abre__menu {
+      justify-content: flex-start;
+      gap: 0.5rem 1.4rem;
+      padding-block: 1.1rem 0.75rem;
+    }
+
+    .abre__menu [rel='home'] {
+      width: 100%;
+    }
+
+    .abre__menu [rel='home'] img {
+      width: 10.5rem;
+    }
+
+    .t section:not(.abre) > * {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+    }
+
+    .servicos dl {
+      grid-template-columns: 1fr;
+    }
+
+    .par figure:nth-of-type(1) {
+      margin-right: 18%;
+    }
+
+    .par figure:nth-of-type(2) {
+      margin-left: 18%;
+    }
+
+    .galpao__antes {
+      margin-left: 25%;
+    }
+
+    .eng {
+      grid-template-columns: 1fr;
+    }
+
+    .eng img {
+      height: 115vw;
+    }
+
+    .relatorio h2 {
+      order: -1;
+    }
+
+    .metodo h2 {
+      order: -1;
+      position: static;
+    }
+
+    .obras__a {
+      margin-right: calc(var(--lado) * -1);
+    }
+
+    .obras__b {
+      margin-right: 25%;
+    }
+
+    .agora img {
+      height: 105vw;
+    }
+  }
+</style>

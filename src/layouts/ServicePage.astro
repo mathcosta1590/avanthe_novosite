@@ -1,4 +1,5 @@
 ---
+import Seta from '../components/Seta.astro';
 import Base from './Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
@@ -41,6 +42,7 @@ const others = services.filter((s) => s.slug !== slug);
           <figure class="obra-prova">
             <img
               class="obra-prova__foto"
+              data-pb={content.foto.obra.emObra ? 'sim' : undefined}
               src={content.foto.src}
               alt={content.foto.alt}
               width="1600"
@@ -49,12 +51,10 @@ const others = services.filter((s) => s.slug !== slug);
               decoding="async"
             />
             <figcaption class="obra-prova__legenda">
-              <span class="obra-prova__rotulo">Obra entregue</span>
+              <span class="obra-prova__rotulo">{content.foto.obra.emObra ? 'Obra em andamento' : 'Obra entregue'}</span>
               <a class="obra-prova__link" href={`/portfolio/${content.foto.obra.slug}`}>
                 {content.foto.obra.nome}
-                <span class="obra-prova__seta" aria-hidden="true">
-                  &rarr;
-                </span>
+                <Seta class="obra-prova__seta" />
               </a>
               <span class="obra-prova__tipo">{content.foto.obra.tipo}</span>
             </figcaption>
@@ -88,9 +88,7 @@ const others = services.filter((s) => s.slug !== slug);
             <li>
               <a class="others__link" href={`/${other.slug}`}>
                 <span class="others__name">{other.title}</span>
-                <span class="others__arrow" aria-hidden="true">
-                  →
-                </span>
+                <Seta class="others__arrow" />
               </a>
             </li>
           ))
@@ -100,8 +98,6 @@ const others = services.filter((s) => s.slug !== slug);
   </section>
 
   <CtaSection
-    title="Vamos olhar a sua obra de perto."
-    text="Preencha o formulário e receba um diagnóstico técnico para o seu projeto. Respondemos em até um dia útil."
   />
 </Base>
 
@@ -140,7 +136,7 @@ const others = services.filter((s) => s.slug !== slug);
    * imagem. Nomeada e ligada ao case, ela passa a sustentar o texto ao lado —
    * é uma obra que existe, com página própria e fotos de antes e depois.
    *
-   * A legenda repete a régua do bloco abaixo (filete navy de 2px) para a
+   * A legenda repete a régua do bloco abaixo (filete Carbono de 2px) para a
    * coluna inteira ler como um sistema, e não como peças empilhadas.
    */
   .obra-prova__foto {
@@ -154,12 +150,16 @@ const others = services.filter((s) => s.slug !== slug);
     object-fit: cover;
   }
 
+  .obra-prova__foto[data-pb] {
+    filter: grayscale(1);
+  }
+
   .obra-prova__legenda {
     display: grid;
     gap: var(--space-3xs);
     margin-top: var(--space-s);
     padding-top: var(--space-xs);
-    border-top: 2px solid var(--navy);
+    border-top: 2px solid var(--carbono);
   }
 
   .obra-prova__rotulo {
@@ -167,7 +167,7 @@ const others = services.filter((s) => s.slug !== slug);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--navy-60);
+    color: var(--legenda);
   }
 
   .obra-prova__link {
@@ -176,7 +176,7 @@ const others = services.filter((s) => s.slug !== slug);
     gap: var(--space-2xs);
     font-size: var(--step-0);
     font-weight: 600;
-    color: var(--navy);
+    color: var(--carbono);
     text-decoration: none;
   }
 
@@ -196,13 +196,12 @@ const others = services.filter((s) => s.slug !== slug);
 
   .obra-prova__tipo {
     font-size: var(--step--1);
-    font-weight: 300;
-    color: var(--navy-80);
+    color: var(--texto);
   }
 
   .service__aside-bloco {
     padding-top: var(--space-s);
-    border-top: 2px solid var(--navy);
+    border-top: 2px solid var(--carbono);
   }
 
   .service__aside-title {
@@ -220,8 +219,7 @@ const others = services.filter((s) => s.slug !== slug);
   .service__list li {
     padding: var(--space-xs) 0;
     font-size: var(--step-0);
-    font-weight: 300;
-    color: var(--navy-80);
+    color: var(--texto);
     border-bottom: 1px solid var(--rule);
   }
 
@@ -257,7 +255,7 @@ const others = services.filter((s) => s.slug !== slug);
   }
 
   .others__arrow {
-    color: var(--navy-60);
+    color: var(--legenda);
   }
 
   @media (max-width: 860px) {

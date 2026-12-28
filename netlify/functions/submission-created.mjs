@@ -42,7 +42,7 @@ function montarTexto(dados, formulario) {
   // os campos ausentes, então o que não existe vira null, não string vazia.
   const se = (valor, texto) => (valor ? texto : null);
   const linhas = [
-    `*${rotulo}* — avanthe.com.br`,
+    `*${rotulo}* — construtorarimani.com.br`,
     '',
     se(campo('nome'), `Nome: ${campo('nome')}`),
     se(campo('empresa'), `Empresa: ${campo('empresa')}`),

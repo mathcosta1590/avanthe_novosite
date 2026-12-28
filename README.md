@@ -1,6 +1,6 @@
-# Site da Avanthe Engenharia
+# Site da Construtora Rimani
 
-Site institucional e de captação da Avanthe Engenharia, construído em
+Site institucional e de captação da Construtora Rimani (antes Avanthe Engenharia), construído em
 [Astro](https://astro.build): HTML estático, zero JavaScript por padrão, e o
 mínimo de JS onde ele é realmente necessário (menu mobile e formulários).
 
@@ -113,22 +113,9 @@ existe para tráfego pago, e indexá-la concorreria com `/reforma-retrofit`.
 
 ## Direção visual
 
-- **Paleta.** Navy `#12213D` é a base (header, texto, títulos, botões).
-  Quase-preto `#16151A` aparece em no máximo um ou dois momentos de contraste por
-  página, nunca como cor de base. Fundo branco levemente acinzentado `#F5F5F3`.
-  Não há terceira cor de acento.
-- **Tipografia.** Work Sans em todo o site, auto-hospedada como fonte variável
-  (`public/fonts/`, um arquivo cobre os pesos 300 a 700). A hierarquia é feita
-  por peso e escala, não por troca de fonte. Negrito é usado com intenção em
-  palavras-chave dentro de frases, não em frases inteiras.
-- **Header** sólido e não fixo no scroll.
-- **Fotografia.** As fotos de obra saem **em cor**. O briefing previa preto e
-  branco para unificar material de celular com material profissional, mas em
-  obra de reforma o acabamento é o argumento de venda — o tom da madeira, o
-  mármore, o revestimento — e dessaturar joga fora justamente o que convence.
-  Decisão revista com o cliente. Onde ainda falta foto, entra um bloco de cor
-  sólida com legenda `[ foto — nome da obra ]`, em vez de banco de imagens
-  genérico.
+Ver [DESIGN.md](DESIGN.md), resumo do guia de marca da Rimani. O plano de lançamento
+e de redirecionamento do domínio antigo está em
+[docs/lancamento-rimani.md](docs/lancamento-rimani.md).
 
 ### Publicar uma foto real
 
@@ -153,15 +140,10 @@ Estes pontos ficaram em aberto no briefing e estão marcados no código:
 - **Modelo de administração** em linguagem de benefício: ainda não escrito, e
   por decisão de briefing não entra na página Sobre. Destino provável: página
   própria ("Como trabalhamos") ou FAQ.
-- ~~Foto do responsável técnico~~ — feita, em `public/equipe/`.
-- **Logotipo em vetor.** O componente `src/components/Logo.astro` reproduz o
-  lockup da marca ("avanthe." com o ponto, "engenharia" embaixo) desenhado em
-  Work Sans. O logotipo original usa um sans geométrico, de "a" circular, então
-  as letras ainda não batem. Com o arquivo vetorial em mãos, troque o
-  componente por um `<svg>` inline com `fill="currentColor"`: assim ele herda a
-  cor do contexto e serve fundo claro e escuro com um arquivo só, sem precisar
-  de uma versão branca e outra escura. Mesma coisa para o favicon, hoje um
-  desenho provisório em `public/favicon.svg`.
+- **Retrato do responsável técnico.** As fotos que existem mostram a marca Avanthe no
+  capacete e na camiseta. Falta uma foto nova.
+- **Logotipo em vetor.** O site usa os PNG da agência convertidos em WebP, em
+  `public/marca/`. Trocar pelos SVG quando chegarem.
 - **Fotos das obras já publicadas** (Ruffino e as do portfólio do site antigo),
   para substituir os blocos de cor.
 

@@ -1,4 +1,5 @@
 ---
+import Seta from '../../components/Seta.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -16,14 +17,14 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
 
 <Base
   title="Portfólio"
-  description="Obras entregues pela Avanthe Engenharia em Curitiba: reforma, retrofit e construção, com prazo cumprido e responsabilidade técnica direta."
+  description="Obras entregues pela Construtora Rimani em Curitiba: reforma e retrofit residencial e comercial, com responsabilidade técnica direta."
 
   ogImage="/og/portfolio.jpg"
 >
   <PageHero
     eyebrow="Portfólio"
-    title="Cada obra, um problema técnico específico resolvido."
-    lede="O registro de cada obra: o que foi encontrado, o que foi executado e como ficou entregue. Todas no prazo combinado."
+    title="Cada obra resolve um problema técnico diferente."
+    lede="O registro de cada obra: o que foi encontrado, o que foi executado e como ficou entregue."
   />
 
   {
@@ -55,9 +56,7 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
             </dl>
             <a class="link lead__link" href={`/portfolio/${lead.slug}`}>
               Ver a obra completa
-              <span class="link__arrow" aria-hidden="true">
-                →
-              </span>
+              <Seta class="link__arrow" />
             </a>
           </div>
         </div>
@@ -106,7 +105,6 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
 
   <CtaSection
     title="A próxima pode ser a sua."
-    text="Preencha o formulário e receba um diagnóstico técnico para o seu projeto."
   />
 </Base>
 
@@ -154,7 +152,7 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--navy-60);
+    color: var(--legenda);
   }
 
   .lead__facts dd {

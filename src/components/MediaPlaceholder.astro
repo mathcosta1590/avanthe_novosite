@@ -4,17 +4,15 @@
  * existe — a legenda diz exatamente qual imagem vai entrar ali, em vez de
  * banco de imagens genérico.
  *
- * As fotos saem em cor. O briefing previa preto e branco para unificar
- * material de celular com material profissional, mas em obra de reforma o
- * acabamento é o argumento de venda: o tom da madeira, o mármore, o
- * revestimento. Dessaturar joga fora justamente o que convence.
+ * Obra entregue sai em cor, porque o acabamento é o argumento. Obra em
+ * execução sai em preto e branco, pela regra da marca (prop `pb`).
  */
 const {
   caption,
   src,
   alt = '',
   ratio = '4 / 3',
-  tone = 'navy',
+  tone = 'carbono',
   width,
   height,
   /**
@@ -22,10 +20,12 @@ const {
    * costuma ser o LCP da página — e LCP ruim pesa no Quality Score do Ads.
    */
   priority = false,
+  /** Obra em execução aparece em preto e branco: a cor chega na entrega. */
+  pb = false,
 } = Astro.props;
 ---
 
-<figure class="media" data-tone={tone} style={`--ratio: ${ratio}`}>
+<figure class="media" data-tone={tone} data-pb={pb ? 'sim' : undefined} style={`--ratio: ${ratio}`}>
   {
     src ? (
       <img
@@ -58,16 +58,20 @@ const {
     object-fit: cover;
   }
 
-  .media[data-tone='navy'] .media__block {
-    background: var(--navy);
+  .media[data-tone='carbono'] .media__block {
+    background: var(--carbono);
   }
 
-  .media[data-tone='ink'] .media__block {
-    background: var(--ink);
+  .media[data-tone='petreo'] .media__block {
+    background: var(--petreo);
+  }
+
+  .media[data-pb] .media__img {
+    filter: grayscale(1);
   }
 
   .media__img {
-    background: var(--navy-12);
+    background: var(--concreto-claro);
   }
 
   .media__caption {
@@ -77,6 +81,6 @@ const {
     font-size: var(--step--1);
     font-weight: 400;
     letter-spacing: 0.06em;
-    color: rgba(245, 245, 243, 0.55);
+    color: rgba(244, 244, 244, 0.55);
   }
 </style>

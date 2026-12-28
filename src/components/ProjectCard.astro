@@ -11,7 +11,7 @@ const emAndamento = project.stage === 'andamento';
   isDraft ? (
     <article class="project-card project-card--draft" data-reveal-item>
       <div class="project-card__media">
-        <MediaPlaceholder caption={project.name} ratio="3 / 2" tone="ink" />
+        <MediaPlaceholder caption={project.name} ratio="3 / 2" tone="petreo" />
         <span class="project-card__badge">Em levantamento</span>
       </div>
       <div class="project-card__body">
@@ -31,6 +31,7 @@ const emAndamento = project.stage === 'andamento';
           src={cover?.src}
           alt={cover?.alt}
           ratio="3 / 2"
+          pb={emAndamento}
         />
         {emAndamento && <span class="project-card__badge project-card__badge--live">Em andamento</span>}
         </div>
@@ -77,21 +78,19 @@ const emAndamento = project.stage === 'andamento';
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--navy-60);
+    color: var(--legenda);
   }
 
   .project-card__line {
     margin-top: var(--space-s);
-    font-weight: 300;
-    color: var(--navy-80);
+    color: var(--texto);
     max-width: 42ch;
   }
 
   .project-card__pending {
     margin-top: var(--space-s);
-    font-weight: 300;
     font-style: italic;
-    color: var(--navy-60);
+    color: var(--legenda);
   }
 
   /* Sem afordância de clique: nada aqui abre ainda. */
@@ -104,8 +103,7 @@ const emAndamento = project.stage === 'andamento';
   }
 
   .project-card__badge--live {
-    background: rgba(18, 33, 61, 0.82);
-    border-color: transparent;
+    background: var(--carbono);
   }
 
   .project-card__badge {
@@ -118,17 +116,17 @@ const emAndamento = project.stage === 'andamento';
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--paper);
-    background: rgba(245, 245, 243, 0.14);
-    border: 1px solid rgba(245, 245, 243, 0.3);
-    border-radius: 2px;
+    background: rgba(244, 244, 244, 0.14);
+    border: 1px solid rgba(244, 244, 244, 0.3);
+    
   }
 
   .project-card--draft .project-card__name {
-    color: var(--navy-60);
+    color: var(--legenda);
     font-weight: 500;
   }
 
   .project-card--draft .project-card__meta {
-    color: var(--navy-30);
+    color: var(--apagado);
   }
 </style>

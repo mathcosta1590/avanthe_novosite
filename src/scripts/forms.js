@@ -25,7 +25,7 @@ const UTM_KEYS = [
   'wbraid',
 ];
 
-const STORAGE_KEY = 'avanthe:campanha';
+const STORAGE_KEY = 'rimani:campanha';
 
 /* -------------------------------------------------------------------------
    Origem de campanha
@@ -304,12 +304,12 @@ const RETORNO = {
   recrutamento: {
     titulo: 'Recebemos sua mensagem.',
     texto:
-      'Ela foi para quem cuida das contratações na Avanthe. Se o perfil encaixar em alguma frente, entramos em contato.',
+      'Ela foi para quem cuida das contratações na Rimani. Se o perfil encaixar em alguma frente, entramos em contato.',
   },
   fornecedores: {
     titulo: 'Recebemos sua mensagem.',
     texto:
-      'Ela foi para quem cuida de compras e fornecedores na Avanthe. Se fizer sentido para alguma obra, entramos em contato.',
+      'Ela foi para quem cuida de compras e fornecedores na Rimani. Se fizer sentido para alguma obra, entramos em contato.',
   },
 };
 
@@ -342,7 +342,7 @@ function showSuccess(form, data, desviado) {
   if (whatsapp && !destino) {
     const nome = (data.get('nome') || '').toString().trim().split(' ')[0];
     const tipo = (data.get('tipo_servico') || '').toString().trim();
-    const parts = ['Olá! Acabei de enviar o formulário no site da Avanthe.'];
+    const parts = ['Olá! Acabei de enviar o formulário no site da Rimani.'];
     if (nome) parts.push(`Meu nome é ${nome}.`);
     if (tipo) parts.push(`Meu projeto é de ${tipo.toLowerCase()}.`);
     const base = whatsapp.dataset.whatsapp;
@@ -409,7 +409,7 @@ async function submit(form) {
   } catch (error) {
     if (status) {
       status.textContent =
-        'Não foi possível enviar agora. Tente novamente ou escreva para contato@avanthe.com.br.';
+        'Não foi possível enviar agora. Tente novamente ou escreva para contato@construtorarimani.com.br.';
       status.classList.add('form__status--error');
     }
   } finally {
@@ -427,7 +427,7 @@ async function submit(form) {
 export function initForms() {
   wireSuccessOverlay();
 
-  document.querySelectorAll('form[data-avanthe-form]').forEach((form) => {
+  document.querySelectorAll('form[data-rimani-form]').forEach((form) => {
     form.abertoEm = Date.now();
     fillContext(form);
     wireFileInput(form);

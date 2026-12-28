@@ -237,7 +237,7 @@ export const projects = [
       { src: '/obras/dns-03.jpg', alt: 'Ambiente com parede em azul profundo' },
       { src: '/obras/dns-04.jpg', alt: 'Circulação entre os ambientes' },
       { src: '/obras/dns-05.jpg', alt: 'Piso de madeira já assentado' },
-      { src: '/obras/dns-06.jpg', alt: 'Equipe da Avanthe em campo' },
+      { src: '/obras/dns-06.jpg', alt: 'Pessoa em movimento dentro do apartamento em obra' },
     ],
   },
 ];

@@ -1,9 +1,10 @@
 @import './fonts.css';
 
 /* ==========================================================================
-   Avanthe Engenharia — sistema visual
-   Tipografia-driven: Work Sans, hierarquia por peso e escala.
-   Paleta: navy (base), quase-preto (contraste pontual), off-white (fundo).
+   Construtora Rimani: sistema visual
+   Fonte da verdade: guia de marca, resumido em DESIGN.md.
+   Mozilla Text nos títulos, Epilogue no corpo. Carbono e Caulim dominam,
+   Cerâmico só na ação principal e no grafismo.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -11,36 +12,42 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Cor */
-  /* Navy oficial da marca, conferido em dois arquivos: o ícone do app e o PDF
-     do logotipo. O briefing registrava #12213D, que é próximo mas não é o tom
-     dos arquivos de marca. */
-  --navy: #102449;
-  --navy-80: #3e4e6b;
-  --navy-60: #6c788d;
-  --navy-30: #b0b6c0;
-  --navy-12: #dadcdf;
-  --ink: #16151a;
-  --paper: #f5f5f3;
+  /* Cor da marca */
+  --carbono: #09252b;
+  --ceramico: #f1572b;
+  --petreo: #413834;
+  --monolito: #7b7d79;
+  --concreto: #bdbcbc;
+  --paper: #f4f4f4;
   --paper-pure: #ffffff;
-  --rule: rgba(16, 36, 73, 0.14);
-  --rule-strong: rgba(16, 36, 73, 0.28);
+
+  /* Derivadas. Monolito não passa em contraste para texto pequeno sobre
+     Caulim, então as legendas usam um tom mais fundo dele. */
+  --texto: #2e3b3e;
+  --legenda: #5c625f;
+  --apagado: #686e6b;
+  --texto-claro: #b9c3c4;
+  --concreto-claro: #e2e1e0;
+  --listra: #11353d;
+  --rule: #d6d5d4;
+  --rule-strong: #bdbcbc;
 
   /* Tipografia */
-  --font: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --titulo: 'Mozilla Text', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Epilogue', 'Segoe UI', system-ui, sans-serif;
 
   --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
   --step-0: clamp(0.95rem, 0.92rem + 0.16vw, 1.06rem);
   --step-1: clamp(1.1rem, 1.03rem + 0.34vw, 1.32rem);
   --step-2: clamp(1.35rem, 1.2rem + 0.72vw, 1.85rem);
   --step-3: clamp(1.7rem, 1.4rem + 1.45vw, 2.7rem);
-  --step-4: clamp(2.1rem, 1.55rem + 2.7vw, 4rem);
-  --step-5: clamp(2.5rem, 1.5rem + 4.9vw, 5.6rem);
+  --step-4: clamp(2rem, 1.55rem + 2.1vw, 3.5rem);
+  --step-5: clamp(2.45rem, 1.7rem + 3.3vw, 4.9rem);
 
   /* Ritmo */
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
   --measure: 62ch;
-  --shell: 1240px;
+  --shell: 1280px;
   --shell-narrow: 880px;
 
   --space-3xs: 0.25rem;
@@ -51,7 +58,7 @@
   --space-l: 2.25rem;
   --space-xl: 3.5rem;
   --space-2xl: clamp(3.5rem, 8vw, 6.5rem);
-  --space-3xl: clamp(5rem, 12vw, 10rem);
+  --space-3xl: clamp(4.5rem, 9vw, 8rem);
 
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
@@ -78,11 +85,11 @@ html {
    *
    * Sem isto o html é transparente e quem pinta a área além do conteúdo é o
    * body, que é off-white. No iPhone, o elástico do fim da rolagem revela essa
-   * área: aparecia uma faixa clara colada no rodapé navy, lida como quebra de
-   * layout. O navy também é o theme-color, então a barra do Safari, o topo e o
+   * área: aparecia uma faixa clara colada no rodapé Carbono, lida como quebra de
+   * layout. O Carbono também é o theme-color, então a barra do Safari, o topo e o
    * fim passam a ser a mesma cor.
    */
-  background: var(--navy);
+  background: var(--carbono);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,11 +111,10 @@ body {
   font-size: var(--step-0);
   font-weight: 400;
   line-height: 1.6;
-  color: var(--navy);
+  color: var(--carbono);
   background: var(--paper);
   /* O body precisa cobrir a tela inteira mesmo numa página curta, senão o
-     navy do html aparece por baixo do conteúdo em vez de só no elástico. */
-  min-height: 100vh;
+     Carbono do html aparece por baixo do conteúdo em vez de só no elástico. */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
@@ -140,9 +146,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-family: var(--titulo);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -154,15 +161,20 @@ a {
   color: inherit;
 }
 
+::selection {
+  color: var(--carbono);
+  background: var(--ceramico);
+}
+
 :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--carbono);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 [data-theme='dark'] :focus-visible,
-.section--ink :focus-visible,
-.section--navy :focus-visible {
+.section--petreo :focus-visible,
+.section--carbono :focus-visible {
   outline-color: var(--paper);
 }
 
@@ -194,19 +206,19 @@ a {
 }
 
 /* Momentos de contraste real — no máximo 1-2 por página. */
-.section--ink {
-  background: var(--ink);
+.section--petreo {
+  background: var(--petreo);
   color: var(--paper);
 }
 
-.section--navy {
-  background: var(--navy);
+.section--carbono {
+  background: var(--carbono);
   color: var(--paper);
 }
 
-.section--ink .lede,
-.section--navy .lede {
-  color: rgba(245, 245, 243, 0.78);
+.section--petreo .lede,
+.section--carbono .lede {
+  color: rgba(244, 244, 244, 0.78);
 }
 
 main {
@@ -224,38 +236,56 @@ main {
    -------------------------------------------------------------------------- */
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: var(--space-m);
+  font-family: var(--font);
   font-size: var(--step--1);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--navy-60);
-  margin-bottom: var(--space-m);
-  display: block;
+  color: var(--legenda);
 }
 
-.section--ink .eyebrow,
-.section--navy .eyebrow {
-  color: rgba(245, 245, 243, 0.55);
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 2rem;
+  height: 2px;
+  background: var(--ceramico);
+}
+
+.section--petreo .eyebrow,
+.section--carbono .eyebrow {
+  color: var(--texto-claro);
+}
+
+.display,
+.headline,
+.title,
+.subtitle {
+  font-family: var(--titulo);
 }
 
 .display {
   font-size: var(--step-5);
-  font-weight: 300;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1.02;
 }
 
 .display strong,
 .headline strong,
 .lede strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .headline {
   font-size: var(--step-4);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .title {
@@ -273,9 +303,9 @@ main {
 
 .lede {
   font-size: var(--step-1);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.52;
-  color: var(--navy-80);
+  color: var(--texto);
   max-width: var(--measure);
 }
 
@@ -288,24 +318,24 @@ main {
 }
 
 .prose p {
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--step-1);
   line-height: 1.68;
-  color: var(--navy-80);
+  color: var(--texto);
 }
 
 .prose strong {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--carbono);
 }
 
-.section--ink .prose p,
-.section--navy .prose p {
-  color: rgba(245, 245, 243, 0.8);
+.section--petreo .prose p,
+.section--carbono .prose p {
+  color: rgba(244, 244, 244, 0.8);
 }
 
-.section--ink .prose strong,
-.section--navy .prose strong {
+.section--petreo .prose strong,
+.section--carbono .prose strong {
   color: var(--paper);
 }
 
@@ -316,66 +346,58 @@ main {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
-  padding: 0.95em 1.7em;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 3.25rem;
+  padding: 0.85em 1.6em;
   font-size: var(--step-0);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  border: 1px solid var(--navy);
-  background: var(--navy);
-  color: var(--paper);
-  border-radius: 2px;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease),
-    border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  /* Texto Carbono, não branco: branco sobre Cerâmico dá 3,4:1. */
+  color: var(--carbono);
+  background: var(--ceramico);
+  border: 0;
+  border-radius: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  transform: translateY(-1px);
+  color: var(--paper);
+  background: var(--carbono);
+}
+
+.section--petreo .btn:hover,
+.section--carbono .btn:hover {
+  color: var(--carbono);
+  background: var(--paper);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  transform: none;
 }
 
 .btn--ghost {
+  color: var(--carbono);
   background: transparent;
-  color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--carbono);
 }
 
-.btn--ghost:hover {
-  background: var(--navy);
-  color: var(--paper);
+.seta {
+  display: inline-block;
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  transition: transform 0.3s var(--ease);
 }
 
-.section--ink .btn,
-.section--navy .btn {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--navy);
-}
-
-.section--ink .btn:hover,
-.section--navy .btn:hover {
-  background: transparent;
-  color: var(--paper);
-}
-
-.section--ink .btn--ghost,
-.section--navy .btn--ghost {
-  background: transparent;
-  color: var(--paper);
-  border-color: rgba(245, 245, 243, 0.4);
-}
-
-.section--ink .btn--ghost:hover,
-.section--navy .btn--ghost:hover {
-  background: var(--paper);
-  color: var(--navy);
+a:hover > .seta {
+  transform: translate(2px, -2px);
 }
 
 /* Link editorial com sublinhado que cresce */
@@ -392,20 +414,11 @@ main {
 
 .link:hover {
   border-color: currentColor;
-  gap: 0.8em;
 }
 
-.link__arrow {
-  transition: transform 0.25s var(--ease);
-}
-
-.link:hover .link__arrow {
-  transform: translateX(2px);
-}
-
-.section--ink .link,
-.section--navy .link {
-  border-color: rgba(245, 245, 243, 0.35);
+.section--petreo .link,
+.section--carbono .link {
+  border-color: rgba(244, 244, 244, 0.35);
 }
 
 /* --------------------------------------------------------------------------
@@ -441,7 +454,7 @@ main {
   left: var(--gutter);
   top: -100%;
   z-index: 100;
-  background: var(--navy);
+  background: var(--carbono);
   color: var(--paper);
   padding: 0.75rem 1.25rem;
   text-decoration: none;
@@ -521,7 +534,7 @@ main {
 }
 
 .site-header[data-compacto] {
-  box-shadow: 0 6px 20px rgba(16, 36, 73, 0.07);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 .site-header[data-oculto] {

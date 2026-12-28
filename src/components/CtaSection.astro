@@ -1,51 +1,75 @@
 ---
-import { whatsapp, alvoDeConversao } from '../data/site.js';
+import Seta from './Seta.astro';
+import Listras from './Listras.astro';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
 const {
-  title = 'Sua obra, pronta na data combinada.',
-  text = 'Chame no WhatsApp e receba um diagnóstico técnico para o seu projeto.',
-  cta = 'Falar no WhatsApp',
-  href = whatsapp('Olá! Vim pelo site da Avanthe e quero um orçamento para a minha obra.'),
-  tone = 'ink',
+  title = 'Vamos olhar a sua obra de perto.',
+  text = 'Conte o que você precisa construir ou reformar. Um engenheiro responde em até um dia útil.',
+  cta = 'Solicite um orçamento',
+  href = whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.'),
 } = Astro.props;
 ---
 
-<section class={`section section--tall cta section--${tone}`}>
-  <div class="shell cta__inner" data-reveal-item>
+<section class="section section--tall section--carbono cta">
+  <Listras n={18} />
+  <div class="shell cta__inner">
     <h2 class="headline cta__title" set:html={title} />
     <p class="lede cta__text">{text}</p>
-    <a
-      class="btn cta__btn"
-      href={href}
-      target="_blank"
-      rel="noopener"
-      data-conversao={alvoDeConversao}
-      data-origem="cta"
-    >
-      {cta}
-      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-        <path d="M9 1L13 5L9 9M13 5H0" stroke="currentColor" stroke-width="1.3"></path>
-      </svg>
-    </a>
+    <div class="cta__acoes">
+      <a
+        class="btn"
+        href={href}
+        target="_blank"
+        rel="noopener"
+        data-conversao={alvoDeConversao}
+        data-origem="cta"
+      >
+        {cta}
+        <Seta />
+      </a>
+      <p class="cta__nota">
+        A conversa abre no WhatsApp, <span>{site.whatsapp.display}</span>. Se preferir,{' '}
+        <a href="/contato">use o formulário</a>.
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+  }
+
   .cta__inner {
-    display: grid;
-    gap: var(--space-l);
-    justify-items: start;
+    position: relative;
   }
 
   .cta__title {
-    max-width: 16ch;
+    max-width: 18ch;
   }
 
   .cta__text {
-    max-width: 52ch;
+    margin-top: var(--space-m);
+    max-width: 48ch;
   }
 
-  .cta__btn {
-    margin-top: var(--space-s);
+  .cta__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-l);
+  }
+
+  .cta__nota span {
+    white-space: nowrap;
+  }
+
+  .cta__nota {
+    max-width: 38ch;
+    font-size: var(--step--1);
+    color: var(--texto-claro);
   }
 </style>
