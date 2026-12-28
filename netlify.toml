@@ -1,0 +1,10 @@
+# Página provisória do construtorarimani.com.br. Sem build.
+[build]
+  command = ""
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
