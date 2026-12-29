@@ -2,10 +2,8 @@
 /** Página de obra: fotos primeiro, pouco texto, crédito de quem projetou e fotografou. */
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
-import Abertura from '../../components/Abertura.astro';
-import Fixo from '../../components/Fixo.astro';
 import Seta from '../../components/Seta.astro';
-import { site } from '../../data/site.js';
+import { site, whatsapp, alvoDeConversao } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
 
 export function getStaticPaths() {
@@ -17,21 +15,24 @@ export function getStaticPaths() {
 }
 
 const { project, proxima } = Astro.props;
-const [capa, ...resto] = project.gallery;
-const fotos = await Promise.all(
-  resto.map(async (f) => {
+const medidas = await Promise.all(
+  project.gallery.map(async (f) => {
     const { width, height } = await sharp(`public${f.src}`).metadata();
     return { ...f, width, height };
   })
 );
-// De duas em duas, na mesma altura e sem corte. A que sobra fecha sozinha.
+// Todas na mesma largura e sem corte. As verticais entram em par, lado a lado.
+const verticais = medidas.filter((f) => f.height > f.width);
 const linhas = [];
-for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
+for (const f of medidas) {
+  if (f.width > f.height) linhas.push([f]);
+  else if (verticais.indexOf(f) % 2 === 0) linhas.push(verticais.slice(verticais.indexOf(f), verticais.indexOf(f) + 2));
+}
+const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um orçamento.`;
 ---
 
 <Base
   title={project.name}
-  capa={true}
   description={project.positioning}
   ogType="article"
   ogImage={`/og/obra-${project.slug}.jpg`}
@@ -47,28 +48,33 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
   }}
 >
   <div class="pagina">
-    <Abertura src={capa.src} alt={capa.alt} title={project.name} ficha={Object.entries(project.ficha)} />
+    <section class="par obra">
+      <div class="par__lado">
+        <div class="obra__nome">
+          <h1>{project.name}</h1>
+          <p>{project.texto}</p>
+        </div>
+        <dl class="fatos">{Object.entries(project.ficha).map(([r, v]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
 
-    <section class="tese">
-      <h2 data-reveal-item>{project.positioning}</h2>
-      <div data-reveal-item><p>{project.texto}</p></div>
-    </section>
-
-    <section class="fotos">
-      {
-        linhas.map((linha) => (
-          <div>
-            {linha.map((f) => (
-              <img src={f.src} alt={f.alt} width={f.width} height={f.height} style={`--r:${(f.width / f.height).toFixed(4)}`} loading="lazy" />
-            ))}
-          </div>
-        ))
-      }
-    </section>
-
-    <section class="escopo">
-      <h2>O que foi feito</h2>
-      <ul class="linhas">{project.scope.map((item) => <li>{item}</li>)}</ul>
+      <div class="par__conteudo">
+        <div class="obra__fotos">
+          {
+            linhas.map((linha, i) => (
+              <div>
+                {linha.map((f) => (
+                  <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading={i ? 'lazy' : 'eager'} />
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h3>O que foi feito</h3>
+          <ul class="linhas">{project.scope.map((item) => <li>{item}</li>)}</ul>
+          <a class="par__pedir" href={whatsapp(mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="obra">Solicite um orçamento <Seta /></a>
+        </div>
+      </div>
     </section>
 
     <a class="proxima" href={`/portfolio/${proxima.slug}`}>
@@ -76,41 +82,37 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
       <strong>{proxima.name} <Seta /></strong>
     </a>
   </div>
-  <Fixo />
 </Base>
 
 <style>
-  .fotos {
+  .obra p {
+    max-width: 44ch;
+    margin-top: 1.5rem;
+    color: var(--texto);
+  }
+
+  .obra .fatos {
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .obra__fotos,
+  .obra__fotos > div {
     display: grid;
     gap: var(--vao);
-    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
-  .fotos > div {
-    display: flex;
-    gap: var(--vao);
+  .obra__fotos > div:has(img + img) {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .fotos img {
-    flex: var(--r) 1 0;
-    min-width: 0;
+  .obra__fotos img {
+    width: 100%;
     height: auto;
-    align-self: start;
   }
 
-  .escopo {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
-  }
-
-  .escopo h2 {
-    grid-column: 1 / span 5;
-  }
-
-  .escopo ul {
-    grid-column: 7 / -1;
+  .obra .par__pedir {
+    margin-top: 2.5rem;
   }
 
   .proxima {
@@ -125,12 +127,12 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
   }
 
   .proxima span {
-    grid-column: 1 / span 5;
+    grid-column: 1 / span 4;
     color: var(--legenda);
   }
 
   .proxima strong {
-    grid-column: 7 / -1;
+    grid-column: 6 / -1;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -159,21 +161,34 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
       margin-top: 0.5rem;
     }
 
-    .escopo,
-    .fotos > div {
-      display: block;
+    /* No celular: nome, primeira foto, texto e ficha, e o resto das fotos. */
+    .par__conteudo,
+    .obra__nome,
+    .obra__fotos {
+      display: contents;
     }
 
-    .escopo ul {
-      margin-top: 1.75rem;
-    }
-
-    .fotos img + img {
+    .obra__fotos > div {
+      order: 3;
       margin-top: var(--vao);
     }
 
-    .fotos img {
-      width: 100%;
+    .obra__fotos > div:first-child {
+      order: 1;
+      margin-top: 1.25rem;
+    }
+
+    .obra p,
+    .obra .fatos {
+      order: 2;
+    }
+
+    .obra .fatos {
+      margin-bottom: 1.5rem;
+    }
+
+    .par__conteudo > div:last-child {
+      order: 4;
     }
   }
 </style>

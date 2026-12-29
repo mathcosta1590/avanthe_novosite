@@ -42,6 +42,7 @@ const todas = [
       { src: '/ensaio/cafe-frente.jpg', alt: 'Salão da cafeteria com painel verde, letreiro luminoso e mesas de madeira' },
       { src: '/ensaio/cafe-mural.jpg', alt: 'Parede com ilustração de ramos de café e iluminação em trilho' },
       { src: '/ensaio/cafe-canto.jpg', alt: 'Mesa junto ao painel verde e ao balcão refrigerado' },
+      { src: '/ensaio/cafe-parede.jpg', alt: 'Painel verde com letreiro luminoso e estante de produtos' },
       { src: '/ensaio/cafe-cozinha.jpg', alt: 'Cozinha com marcenaria, bancada preta e revestimento em azulejo' },
       { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada da cafeteria sob os arcos do edifício' },
       { src: '/ensaio/cafe-salao.jpg', alt: 'Vista do salão a partir da entrada, com balcão e marcenaria sob medida' },

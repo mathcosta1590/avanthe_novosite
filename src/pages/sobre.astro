@@ -1,10 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Abertura from '../components/Abertura.astro';
-import Etapas from '../components/Etapas.astro';
-import Fixo from '../components/Fixo.astro';
-import { METODO } from '../data/metodo.js';
-import { site } from '../data/site.js';
+import Seta from '../components/Seta.astro';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
 // Retrato do Matheus: quando a foto chegar, preencher src e alt em site.responsible.retrato.
 const { name, title, crea, retrato } = site.responsible;
@@ -12,87 +9,123 @@ const { name, title, crea, retrato } = site.responsible;
 
 <Base
   title="Sobre"
-  capa={true}
   description="A Rimani é uma construtora de Curitiba com responsabilidade técnica direta: um engenheiro acompanha a obra do diagnóstico à entrega."
 >
   <div class="pagina">
-    <Abertura
-      src="/ensaio/apto-jantar.jpg"
-      alt="Apartamento 301, com sala de jantar, estar e cozinha integrados"
-      title="Sobre a Rimani"
-      linha="Construímos e reformamos em Curitiba, com um engenheiro do diagnóstico à entrega."
-    />
-
-    <section class="tese">
-      <h2 data-reveal-item>O que você não vê<br />sustenta o que você vê.</h2>
-      <div data-reveal-item>
-        <p>O trabalho começa antes da obra: no diagnóstico em campo, na compatibilização dos projetos, no cronograma que diz o que acontece em cada semana.</p>
-        <p>Estrutura, impermeabilização e instalações recebem a mesma atenção que o acabamento, mesmo ficando fora de vista. A complexidade é assunto nosso. Para você chegam as decisões que importam, com o custo e o prazo de cada uma.</p>
+    <section class="par">
+      <div class="par__lado">
+        <div>
+          <h1>Sobre a Rimani</h1>
+          <p>Construímos e reformamos em Curitiba, com um engenheiro do diagnóstico à entrega.</p>
+        </div>
+        <a class="par__pedir" href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="sobre">Solicite um orçamento <Seta /></a>
       </div>
-    </section>
 
-    <Etapas titulo="Toda obra segue a mesma ordem." itens={METODO} />
+      <div class="par__conteudo">
+        <figure>
+          <img src="/ensaio/apto-jantar.jpg" alt="Apartamento 301, com sala de jantar, estar e cozinha integrados" width="1800" height="1200" fetchpriority="high" />
+          <figcaption><a href="/portfolio/apartamento-301">Apartamento 301</a></figcaption>
+        </figure>
 
-    <section class="quem">
-      <div>
-        <h2>{name}</h2>
-        <p>{title}<br />Engenheiro Civil, UFPR<br />{crea}</p>
-        <p>A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras do portfólio são os mesmos.</p>
+        <h2>O que você não vê<br />sustenta o que você vê.</h2>
+        <dl class="fatos sobre">
+          <div>
+            <dt>Antes da obra</dt>
+            <dd>Diagnóstico em campo, projetos compatibilizados e um cronograma que diz o que acontece em cada semana.</dd>
+          </div>
+          <div>
+            <dt>Durante</dt>
+            <dd>Estrutura, impermeabilização e instalações recebem a mesma atenção que o acabamento, mesmo ficando fora de vista.</dd>
+          </div>
+          <div>
+            <dt>Para você</dt>
+            <dd>A complexidade é assunto nosso. Chegam até você as decisões que importam, com o custo e o prazo de cada uma.</dd>
+          </div>
+          <div>
+            <dt>A empresa</dt>
+            <dd>A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras do portfólio são os mesmos.</dd>
+          </div>
+        </dl>
+
+        <h3>Quem responde pela obra</h3>
+        <div class="quem">
+          {retrato ? <img src={retrato.src} alt={retrato.alt} loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
+          <div>
+            <strong>{name}</strong>
+            <p>{title}<br />Engenheiro Civil, UFPR<br />{crea}</p>
+          </div>
+        </div>
       </div>
-      {retrato ? <img src={retrato.src} alt={retrato.alt} loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
     </section>
   </div>
-
-  <Fixo />
 </Base>
 
 <style>
-  .quem {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    align-items: center;
-    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
-  }
-
-  .quem > div:first-child {
-    grid-column: 1 / span 4;
-  }
-
-  .quem h2 {
-    font-size: clamp(2.1rem, 3.6vw, 4rem);
-    letter-spacing: -0.035em;
-  }
-
-  .quem p {
-    max-width: 40ch;
-    margin-top: 1.25rem;
-    color: var(--texto);
+  .par__lado p {
+    max-width: 34ch;
+    margin-top: 1.5rem;
     text-wrap: balance;
   }
 
-  .quem > img,
+  .sobre {
+    margin-top: clamp(2rem, 3vw, 3rem);
+  }
+
+  .sobre > div {
+    grid-template-columns: 9rem 1fr;
+    padding-block: 1.25rem;
+  }
+
+  .sobre dd {
+    max-width: 52ch;
+  }
+
+  .quem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(2 * var(--vao));
+    align-items: center;
+  }
+
+  .quem img,
   .quem__vago {
-    grid-column: 7 / span 4;
     width: 100%;
+    aspect-ratio: 4 / 5;
   }
 
   .quem__vago {
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 5;
     color: var(--legenda);
     background: var(--concreto-claro);
   }
 
+  .quem strong {
+    font-size: clamp(1.75rem, 2.45vw, 2.6rem);
+    font-weight: var(--peso);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .quem p {
+    margin-top: 1rem;
+    color: var(--texto);
+  }
+
   @media (max-width: 900px) {
+    .par__lado p {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .sobre > div,
     .quem {
-      display: block;
+      grid-template-columns: 1fr;
     }
 
-    .quem > img,
-    .quem__vago {
-      margin-top: 2.5rem;
+    .sobre > div {
+      gap: 0.35rem;
     }
   }
 </style>

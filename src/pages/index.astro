@@ -76,16 +76,14 @@ const palavras = home.titulo.split(' ');
     <Etapas titulo={home.metodo.titulo} itens={METODO} />
   </div>
 
-  <section class="faz" data-indice>
-    <div class="faz__fotos" data-fotos aria-hidden="true">
-      {services.map((s, i) => <img src={servicos[s.slug].foto.src} alt="" width="1800" height="1200" loading="lazy" data-ativo={i === 0 ? '' : undefined} />)}
-    </div>
+  <section class="faz">
+    <img src={home.servicos.foto.src} alt={home.servicos.foto.alt} width="1800" height="1200" loading="lazy" />
     <div>
       <h2>{home.servicos.titulo}</h2>
       <ul>
         {
-          services.map((s, i) => (
-            <li data-ativo={i === 0 ? '' : undefined}>
+          services.map((s) => (
+            <li>
               <a href={`/${s.slug}`}>
                 <h3>{s.title}</h3>
                 <p>{servicos[s.slug].linha}</p>
@@ -273,27 +271,23 @@ const palavras = home.titulo.split(' ');
   }
 
   /* ---------- quem responde ---------- */
-  .rimani,
-  .faz {
+  .rimani {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--vao);
     padding: clamp(5rem, 8vw, 8rem) var(--lado) 0;
   }
 
-  .rimani h2,
-  .faz h2 {
+  .rimani h2 {
     text-box: trim-start cap alphabetic;
   }
 
-  .rimani__texto p:last-child,
-  .faz li:last-child p {
+  .rimani__texto p:last-child {
     text-box: trim-end cap alphabetic;
   }
 
   /* Foto inteira, na proporção em que foi feita. */
-  .rimani > img,
-  .faz > img {
+  .rimani > img {
     display: block;
     width: 100%;
     height: auto;
@@ -332,76 +326,6 @@ const palavras = home.titulo.split(' ');
     }
   }
 
-  /* ---------- o que faz ---------- */
-  .faz {
-    align-items: start;
-    padding-bottom: clamp(5rem, 8vw, 8rem);
-  }
-
-  .faz > img {
-    position: sticky;
-    top: 5.5rem;
-    grid-column: 1 / span 7;
-  }
-
-  /* Em tela larga a foto fica mais alta que a lista: a lista se abre até a base dela. */
-  .faz > div {
-    grid-column: 9 / -1;
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .faz ul {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .faz h2 {
-    margin-bottom: 2.5rem;
-  }
-
-  .faz ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .faz li {
-    border-top: 1px solid var(--rule);
-  }
-
-  .faz a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem var(--vao);
-    padding-block: 1.25rem 1.5rem;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* A lista acaba na última linha do texto, e a foto que acompanha para ali. */
-  .faz li:last-child a {
-    padding-bottom: 0;
-  }
-
-  .faz li p {
-    grid-row: 2;
-    max-width: 44ch;
-    color: var(--texto);
-  }
-
-  .faz a :global(svg) {
-    margin-top: 0.3rem;
-    transition: transform 0.4s var(--ease);
-  }
-
-  .faz a:hover :global(svg) {
-    transform: translate(4px, -4px);
-  }
-
   @media (max-width: 900px) {
     .capa__texto {
       display: flex;
@@ -429,8 +353,7 @@ const palavras = home.titulo.split(' ');
       background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.42) 55%, rgb(0 0 0 / 0.5));
     }
 
-    .rimani,
-    .faz {
+    .rimani {
       display: block;
     }
 
@@ -440,19 +363,6 @@ const palavras = home.titulo.split(' ');
 
     .rimani__texto {
       margin: 1.25rem 0 2.5rem;
-    }
-
-    .faz {
-      padding-top: 5rem;
-    }
-
-    .faz > img {
-      position: static;
-      margin-bottom: 2.5rem;
-    }
-
-    .faz h2 {
-      margin-bottom: 1.5rem;
     }
   }
 
@@ -477,32 +387,6 @@ const palavras = home.titulo.split(' ');
 
   .indice-obras {
     padding-bottom: 0;
-  }
-
-  .faz > .faz__fotos {
-    display: block;
-    align-self: start;
-    position: relative;
-    grid-column: 1 / span 7;
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-  }
-
-  .faz__fotos img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .faz h3 {
-    font-size: clamp(1.4rem, 2vw, 2.15rem);
-    letter-spacing: -0.03em;
-  }
-
-  .faz li:last-child {
-    border-bottom: 1px solid var(--rule);
   }
 
   @media (min-width: 901px) {
@@ -545,49 +429,86 @@ const palavras = home.titulo.split(' ');
     .indice-obras {
       margin-top: clamp(5rem, 9vw, 10rem);
     }
-
-    .faz > div:last-child {
-      grid-column: 9 / -1;
-    }
-
-    .faz h2 {
-      margin-bottom: clamp(1.25rem, 2vw, 2.5rem);
-    }
-
-    .faz ul {
-      display: grid;
-      justify-content: stretch;
-      grid-auto-rows: 1fr;
-    }
-
-    .faz li a,
-    .faz li:last-child a {
-      height: 100%;
-      padding-block: 0.5rem;
-    }
-
-    .faz li a {
-      display: grid;
-      align-content: center;
-    }
-
-    .faz li h3,
-    .faz li p {
-      opacity: 0.7;
-      transition: opacity 0.35s var(--ease);
-    }
-
-    .faz li[data-ativo] :is(h3, p) {
-      opacity: 1;
-    }
   }
 
   @media (max-width: 900px) {
     .indice-obras {
       margin-top: 4rem;
     }
+  }
 
-    .faz > .faz__fotos {
+  /* ---------- o que faz: uma foto só, centralizada com a lista ---------- */
+  .faz {
+    padding: clamp(5rem, 9vw, 10rem) var(--lado);
+  }
+
+  .faz > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .faz ul {
+    margin: clamp(1.25rem, 2vw, 2.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faz li {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .faz li:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .faz a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem var(--vao);
+    align-items: center;
+    padding-block: clamp(1rem, 1.5vw, 1.6rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .faz h3 {
+    font-size: clamp(1.4rem, 2vw, 2.15rem);
+    letter-spacing: -0.03em;
+  }
+
+  .faz li p {
+    grid-row: 2;
+    color: var(--texto);
+  }
+
+  .faz a :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faz a:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+
+  @media (min-width: 901px) {
+    .faz {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--vao);
+      align-items: center;
+    }
+
+    .faz > img {
+      grid-column: 1 / span 6;
+    }
+
+    .faz > div {
+      grid-column: 8 / -1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .faz > img {
       margin-bottom: 2.5rem;
     }
   }

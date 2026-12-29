@@ -2,7 +2,7 @@
 /**
  * Página de serviço. As quatro usam exatamente esta estrutura; só o conteúdo muda.
  *
- * Funciona como um índice: os quatro serviços ficam à esquerda, sempre à vista, e o
+ * Usa a estrutura .par (global.css), a mesma de obra e Sobre. Os quatro serviços ficam à esquerda, sempre à vista, e o
  * conteúdo do atual corre à direita. Trocar de serviço troca a foto na diagonal da marca.
  */
 import Base from './Base.astro';
@@ -19,8 +19,8 @@ const obra = projects.find((p) => p.slug === c.foto.obra);
 
 <Base title={meta.title} description={meta.metaDescription}>
   <div class="pagina">
-    <section class="servico">
-      <div class="indice">
+    <section class="par">
+      <div class="par__lado">
         <ul>
           {
             services.map((s) =>
@@ -32,17 +32,17 @@ const obra = projects.find((p) => p.slug === c.foto.obra);
             )
           }
         </ul>
-        <a class="pedir" href={whatsapp(c.mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="servico">Solicite um orçamento <Seta /></a>
+        <a class="par__pedir" href={whatsapp(c.mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="servico">Solicite um orçamento <Seta /></a>
       </div>
 
-      <div class="conteudo">
+      <div class="par__conteudo">
         <figure>
           <img src={c.foto.src} alt={c.foto.alt} width="1800" height="1200" fetchpriority="high" />
           <figcaption><a href={`/portfolio/${obra.slug}`}>{obra.name}</a></figcaption>
         </figure>
 
         <h2>{c.titulo[0]}<br />{c.titulo[1]}</h2>
-        <div class="texto">{c.texto.map((t) => <p>{t}</p>)}</div>
+        <div class="par__texto">{c.texto.map((t) => <p>{t}</p>)}</div>
 
         <h3>{c.lista.titulo}</h3>
         <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
@@ -56,153 +56,33 @@ const obra = projects.find((p) => p.slug === c.foto.obra);
     navigation: auto;
   }
 
-  .servico {
-    padding: clamp(1.5rem, 3.4vw, 4rem) var(--gutter) 0;
-  }
-
-  .indice ul {
-    margin: 0;
+  ul:not(.linhas) {
+    margin: -0.25em 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .indice :is(h1, li a) {
+  .par__lado li a {
     display: block;
     width: fit-content;
     font-size: clamp(1.9rem, 2.9vw, 3.4rem);
-    font-weight: var(--peso);
     letter-spacing: -0.035em;
     line-height: 1.2;
     text-decoration: none;
-  }
-
-  .indice li a {
     color: color-mix(in srgb, var(--carbono) 58%, var(--paper));
     transition: color 0.3s var(--ease);
   }
 
-  .indice li a:hover {
+  .par__lado li h1 {
+    margin-top: 0;
+  }
+
+  .par__lado li a:hover {
     color: var(--carbono);
   }
 
-  .pedir {
-    display: inline-flex;
-    gap: 0.9em;
-    align-items: center;
-    padding: 0.95rem 1.15rem;
-    line-height: 1;
-    text-decoration: none;
-    color: var(--fixo-texto);
-    background: var(--fixo);
-  }
-
-  figure {
-    margin: 0;
-  }
-
   figure img {
-    width: 100%;
     view-transition-name: foto-do-servico;
-  }
-
-  figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    color: var(--legenda);
-  }
-
-  figcaption a {
-    text-decoration: none;
-  }
-
-  figcaption a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  h2 {
-    margin-top: clamp(3rem, 5vw, 5.5rem);
-    font-size: clamp(2rem, 3.4vw, 4rem);
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-  }
-
-  .texto {
-    margin-top: clamp(1.5rem, 2.2vw, 2.5rem);
-    color: var(--texto);
-  }
-
-  .texto p {
-    max-width: 62ch;
-  }
-
-  h3 {
-    margin-top: clamp(3rem, 5vw, 5.5rem);
-    margin-bottom: 1rem;
-    font-size: 1rem;
-    letter-spacing: 0;
-    color: var(--legenda);
-  }
-
-  @media (min-width: 901px) {
-    .servico {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--vao);
-      align-items: start;
-    }
-
-    /* O índice tem a altura da foto: começa e termina com ela. */
-    .indice {
-      --foto: calc((100vw - 2 * var(--gutter) - 11 * var(--vao)) / 12 * 7 + 6 * var(--vao));
-      position: sticky;
-      top: 6rem;
-      grid-column: 1 / span 5;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      height: min(calc(var(--foto) / 1.5), 100svh - 8rem);
-    }
-
-    .indice ul {
-      margin-top: -0.25em;
-    }
-
-    .conteudo {
-      grid-column: 6 / -1;
-    }
-
-    .texto {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--vao) calc(2 * var(--vao));
-    }
-  }
-
-  @media (max-width: 900px) {
-    .indice {
-      display: contents;
-    }
-
-    .servico {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .conteudo {
-      margin-top: 2rem;
-    }
-
-    .texto p + p {
-      margin-top: 1.25rem;
-    }
-
-    .pedir {
-      order: 3;
-      align-self: flex-start;
-      margin-top: 2.5rem;
-    }
   }
 </style>
 

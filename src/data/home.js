@@ -1,7 +1,7 @@
 /** Conteúdo da página inicial. Só fatos já publicados ou do guia de marca. */
 export const home = {
   titulo: 'A leveza que só existe quando tudo está bem estruturado.',
-  servicos: { titulo: 'O que a Rimani faz' },
+  servicos: { titulo: 'O que a Rimani faz', foto: { src: '/ensaio/apto-cozinha.jpg', alt: 'Cozinha do Apartamento 301, com ilha e marcenaria clara' } },
   engenheiro: {
     titulo: 'Responsabilidade não se terceiriza.',
     texto: [
