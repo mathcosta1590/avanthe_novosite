@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaFormulario from '../components/form/PaginaFormulario.astro';
+import QuoteForm from '../components/form/QuoteForm.astro';
+import FormRuntime from '../components/form/FormRuntime.astro';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
+---
+
+<Base
+  title="Contato e orçamento de obra em Curitiba"
+  description="Peça um orçamento para construir, reformar ou regularizar em Curitiba. Quem responde é um engenheiro, em até um dia útil."
+  ogImage="/og/contato.jpg"
+  capa={true}
+>
+  <div class="pagina pagina--metade">
+    <PaginaFormulario foto="/ensaio/cafe-parede.jpg" alt="Mesas da The Best Coffee ao lado do painel verde" title="Contato" lede="Conte o que você quer fazer. Quem responde é um engenheiro.">
+      <QuoteForm />
+
+      <dl slot="apoio">
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="contato">{site.whatsapp.display}</a></dd>
+        </div>
+        <div><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div>
+          <dt>Endereço</dt>
+          <dd>{site.address.street}<br />{site.address.district}, {site.address.city} - {site.address.state}</dd>
+        </div>
+        <div><dt>Resposta</dt><dd>Em até um dia útil</dd></div>
+      </dl>
+    </PaginaFormulario>
+  </div>
+
+  <FormRuntime />
+</Base>

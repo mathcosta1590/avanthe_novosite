@@ -1,0 +1,78 @@
+---
+import Field from './Field.astro';
+import Honeypot from './Honeypot.astro';
+import SuccessOverlay from './SuccessOverlay.astro';
+
+/** Isolado do funil de Ads: não dispara evento de conversão. */
+---
+
+<form
+  class="form"
+  id="form-fornecedores"
+  name="fornecedores"
+  method="POST"
+  action="/fornecedores"
+  data-rimani-form
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-success="sucesso-fornecedores"
+>
+  <input type="hidden" name="form-name" value="fornecedores" />
+  <Honeypot />
+
+  <Field name="empresa" label="Empresa" required autocomplete="organization" />
+
+  <Field name="nome" validate="name" label="Responsável" required autocomplete="name" />
+
+  <Field
+    name="contato"
+    label="Telefone ou e-mail"
+    required
+    validate="contact"
+  />
+
+  <Field
+    name="categoria"
+    label="Categoria"
+    type="select"
+    required
+    options={[
+      'Material elétrico',
+      'Material hidráulico',
+      'Material de acabamento',
+      'Estrutura e alvenaria',
+      'Impermeabilização',
+      'Esquadrias e vidros',
+      'Mão de obra terceirizada',
+      'Locação de equipamentos',
+      'Serviços técnicos e projetos',
+      'Outra',
+    ]}
+  />
+
+  <Field name="cnpj" label="CNPJ" />
+
+  <Field
+    name="mensagem"
+    label="O que fornece"
+    type="textarea"
+    cliente={true}
+    placeholder="Linha de produtos ou serviços, região de atendimento, prazo médio de entrega."
+  />
+
+  <div class="notice notice--suave" hidden data-cliente-notice>
+    <p>
+      Isso parece um pedido de obra, não uma oferta de fornecimento.
+      <a href="/contato">Solicitar orçamento</a> chega mais rápido ao engenheiro.
+    </p>
+  </div>
+
+  <button type="submit" class="btn form__submit">Enviar cadastro</button>
+  <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<SuccessOverlay
+  id="sucesso-fornecedores"
+  title="Cadastro recebido."
+  text="Sua empresa entrou na nossa base. Quando cotarmos a sua categoria, chamamos você."
+/>

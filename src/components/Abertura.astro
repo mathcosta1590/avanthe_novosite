@@ -1,0 +1,170 @@
+---
+/**
+ * Abertura das páginas internas: foto na tela inteira, nome grande por cima e a
+ * ficha no pé, na mesma composição do Portfólio.
+ *
+ * linha: frase de apoio. ficha: [[rótulo, valor, link?]]. O slot entra embaixo do título.
+ */
+const { src, alt, title, linha, ficha = [], foco = '50% 50%', frase = false } = Astro.props;
+---
+
+<section class="abertura topo" data-frase={frase ? '' : undefined}>
+  <img class="entra-na-faixa" src={src} alt={alt} width="1800" height="1200" fetchpriority="high" style={`object-position:${foco}`} />
+  <div class="topo__texto">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <div class="topo__pe">
+    {linha && <p>{linha}</p>}
+    {
+      ficha.length > 0 && (
+        <dl>{ficha.map(([k, v, href]) => <div><dt>{k}</dt><dd>{href ? <a href={href}>{v}</a> : v}</dd></div>)}</dl>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .topo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100svh;
+    min-height: 34rem;
+    padding-inline: var(--gutter);
+    color: #ffffff;
+    background: #0b0b0b;
+    overflow: hidden;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* O menu em cima, o título e a ficha embaixo precisam de sombra. */
+  .topo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 10rem),
+      linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.42) 30%, transparent 62%);
+    pointer-events: none;
+  }
+
+  .topo__texto,
+  .topo__pe {
+    position: relative;
+    z-index: 1;
+  }
+
+  .topo__texto {
+    padding-bottom: clamp(1.25rem, 2vw, 2.25rem);
+  }
+
+  h1 {
+    font-size: min(6.6vw, 13svh, 6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+  }
+
+  [data-frase] h1 {
+    max-width: 20ch;
+    font-size: min(4.7vw, 9.5svh, 5rem);
+  }
+
+  .topo__pe {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-content: start;
+    min-height: 7.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  /* As três últimas colunas são do botão de orçamento. */
+  .topo__pe p {
+    grid-column: 1 / span 5;
+    max-width: 34ch;
+    font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  dl {
+    grid-column: 1 / span 9;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--vao);
+    margin: 0;
+  }
+
+  p + dl {
+    grid-column: 7 / span 3;
+  }
+
+  dt {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd a {
+    text-decoration: none;
+  }
+
+  dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .topo :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (max-width: 900px) {
+    .topo {
+      height: auto;
+      min-height: min(82svh, 40rem);
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 11.2vw, 3.2rem);
+    }
+
+    .topo[data-frase]::after {
+      background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.55));
+    }
+
+    [data-frase] h1 {
+      font-size: clamp(2.1rem, 9.4vw, 2.8rem);
+    }
+
+    .topo__pe {
+      display: block;
+      min-height: 0;
+    }
+
+    dl {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: row;
+      gap: 1rem var(--vao);
+    }
+
+    p + dl {
+      grid-template-columns: 1fr;
+      margin-top: 1.25rem;
+    }
+  }
+</style>

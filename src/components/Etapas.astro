@@ -1,0 +1,205 @@
+---
+/** Etapas da obra. Um traço contínuo desce a seção na inclinação da marca e revela cada etapa. */
+const { titulo, itens } = Astro.props;
+---
+
+<section class="etapas" data-traco>
+  <h2 data-reveal-item>{titulo}</h2>
+  <div class="escada">
+    <svg aria-hidden="true"><path class="trilho"></path><path class="tinta"></path></svg>
+    <ol>
+      {itens.map((m, i) => (
+        <li style={`--i:${i}`}>
+          <h3>{m.title.replace(/\.$/, '')}</h3>
+          <p>{m.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { aoRolar, semMovimento } from '../scripts/etapas.js';
+  const s = document.querySelector<HTMLElement>('[data-traco]');
+  if (s) {
+    const escada = s.querySelector<HTMLElement>('.escada')!;
+    const svg = s.querySelector('svg')!;
+    const [trilho, tinta] = [...s.querySelectorAll('path')];
+    const itens = [...s.querySelectorAll<HTMLElement>('li')];
+    let total = 0;
+    let marcos: number[] = [];
+
+    /* O traço parte da borda da tela, corre sobre cada etapa e cai na diagonal até a próxima. */
+    const riscar = () => {
+      const base = escada.getBoundingClientRect();
+      const L = base.width;
+      const c = itens.map((li) => {
+        const r = li.getBoundingClientRect();
+        return { x: r.left - base.left, y: r.top - base.top + 0.5, b: r.bottom - base.top };
+      });
+      const pontos: number[][] = [];
+      const pecas: number[] = [];
+      if (window.matchMedia('(min-width: 901px)').matches) {
+        pontos.push([0, c[0].y]);
+        c.forEach((p, i) => {
+          if (i) {
+            const h = p.y - c[i - 1].y;
+            pontos.push([p.x - 0.53 * h, c[i - 1].y], [p.x, p.y]);
+          }
+          pecas.push(pontos.length - 1);
+        });
+        pontos.push([L, c[c.length - 1].y]);
+      } else {
+        /* No celular: a mesma queda na primeira etapa e depois o traço desce pela margem. */
+        const d = 40;
+        const e = c[0].x - 0.53 * d - 18;
+        pontos.push([0, c[0].y], [e, c[0].y], [e + 0.53 * d, c[0].y + d]);
+        c.forEach((p) => {
+          if (p !== c[0]) pontos.push([e + 0.53 * d, p.y]);
+          pecas.push(p === c[0] ? 1 : pontos.length - 1);
+        });
+        pontos.push([e + 0.53 * d, c[c.length - 1].b], [L, c[c.length - 1].b]);
+      }
+      const d = 'M' + pontos.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L');
+      svg.setAttribute('viewBox', `0 0 ${L} ${base.height}`);
+      trilho.setAttribute('d', d);
+      tinta.setAttribute('d', d);
+      const ate = [0];
+      for (let i = 1; i < pontos.length; i++) ate[i] = ate[i - 1] + Math.hypot(pontos[i][0] - pontos[i - 1][0], pontos[i][1] - pontos[i - 1][1]);
+      total = ate[ate.length - 1];
+      marcos = pecas.map((i) => ate[i] / total);
+      tinta.style.strokeDasharray = `${total}`;
+    };
+
+    if (semMovimento()) {
+      riscar();
+      window.addEventListener('resize', riscar);
+    } else {
+      s.setAttribute('data-viva', '');
+      new ResizeObserver(riscar).observe(escada);
+      riscar();
+      const medir = () => {
+        const r = escada.getBoundingClientRect();
+        const h = window.innerHeight;
+        /* Começa quando a primeira etapa entra e termina com a última inteira na tela. */
+        const inicio = h * 0.78;
+        const fim = Math.max(h * 0.12, Math.min(h * 0.4, h * 0.86 - r.height));
+        const curto = r.height < h;
+        return curto ? (inicio - r.top) / (inicio - fim) : (h * 0.72 - r.top) / (r.height);
+      };
+      aoRolar(s, medir, (p) => {
+        tinta.style.strokeDashoffset = `${total * (1 - p)}`;
+        itens.forEach((li, i) => li.toggleAttribute('data-aceso', p > 0 && p >= marcos[i] - 0.004));
+      });
+    }
+  }
+</script>
+
+<style>
+  .etapas {
+    padding: clamp(5rem, 9vw, 10rem) 0 0;
+    overflow-x: clip;
+  }
+
+  h2 {
+    padding-inline: var(--gutter);
+    font-size: clamp(2.1rem, 3.3vw, 3.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .escada {
+    position: relative;
+    margin-top: clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--carbono);
+    stroke-width: 1.25;
+    stroke-linejoin: miter;
+  }
+
+  .trilho {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  ol {
+    position: relative;
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 1.95vw, 2.3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  p {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.08vw, 1.15rem);
+    line-height: 1.45;
+    color: var(--texto);
+  }
+
+  @media (min-width: 901px) {
+    ol {
+      --degrau: clamp(4.5rem, 6.4vw, 7rem);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: var(--vao);
+      align-items: start;
+    }
+
+    li {
+      margin-top: calc(var(--i) * var(--degrau));
+      padding: 1.25rem calc(var(--degrau) * 0.4) 0 0;
+    }
+
+    li:last-child {
+      padding-right: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    ol {
+      padding-left: 3.75rem;
+    }
+
+    li {
+      padding-bottom: 2.75rem;
+    }
+
+    h3 {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+  }
+
+  [data-viva] li > * {
+    opacity: 0;
+    transform: translateY(0.9rem);
+    transition: opacity 0.7s var(--ease), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-viva] li p {
+    transition-delay: 0.12s;
+  }
+
+  [data-viva] li[data-aceso] > * {
+    opacity: 1;
+    transform: none;
+  }
+</style>

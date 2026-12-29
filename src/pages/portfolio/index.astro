@@ -1,0 +1,28 @@
+---
+/** Portfólio: as obras no índice em tela cheia. */
+import Base from '../../layouts/Base.astro';
+import Palco from '../../components/Palco.astro';
+import Fixo from '../../components/Fixo.astro';
+import { projects } from '../../data/projects.js';
+
+const ordem = ['apartamento-301', 'reforma-comercial-ruffino', 'the-best-coffee', 'apartamento-centro'];
+const obras = ordem.map((slug) => {
+  const o = projects.find((p) => p.slug === slug);
+  const f = o.ficha;
+  const ficha = [['Obra', o.type], ['Local', f.Local], ['Arquitetura', f.Arquitetura]].filter(([, v]) => v);
+  return { href: `/portfolio/${slug}`, nome: o.name, foto: o.gallery[0].src, ficha, resumo: [o.type, f.Arquitetura].filter(Boolean).join(' · ') };
+});
+---
+
+<Base
+  title="Portfólio de obras em Curitiba"
+  description="Obras da Construtora Rimani em Curitiba: apartamentos, escritório e cafeteria, com fotos e créditos de arquitetura."
+  ogImage="/og/portfolio.jpg"
+  capa={true}
+>
+  <div class="pagina">
+    <Palco titulo="Portfólio" nivel="h1" abre itens={obras} />
+  </div>
+
+  <Fixo />
+</Base>

@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { site } from '../data/site.js';
+
+const {
+  title,
+  description = site.description,
+  /** Landing de campanha: header reduzido, sem navegação, sem footer de links. */
+  bare = false,
+  /** Cabeçalho transparente sobre a foto de abertura. */
+  capa = false,
+  noindex = false,
+  ogType = 'website',
+  /** Imagem de compartilhamento. Cada obra tem a sua; o resto cai na padrão. */
+  ogImage = '/og/default.jpg',
+  /** Dados estruturados extras desta página, somados aos da empresa. */
+  schema = null,
+  /** Caminho até a página, [[nome, endereço]], para o Google mostrar no resultado. */
+  caminho = null,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Construção, reforma e retrofit em Curitiba`;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site.url).href;
+const ogImageUrl = new URL(ogImage, site.url).href;
+
+/*
+ * Dados estruturados.
+ *
+ * Sem isto o Google lê o site como "um site" e não como uma construtora em
+ * Curitiba com responsável técnico registrado. É o que alimenta a busca local
+ * — "engenheiro civil Curitiba", "reforma Batel" — e o painel lateral do
+ * resultado. Invisível para quem visita, decisivo para o robô.
+ */
+const empresa = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${site.url}/#empresa`,
+  name: site.name,
+  alternateName: ['Rimani', 'Avanthe Engenharia'],
+  legalName: site.legalName,
+  url: site.url,
+  description: site.description,
+  image: new URL('/og/default.jpg', site.url).href,
+  logo: new URL('/icon-512.png', site.url).href,
+  email: site.email,
+  telephone: `+${site.whatsapp.number}`,
+  taxID: site.cnpj,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    addressCountry: 'BR',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Curitiba' },
+    { '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' },
+  ],
+  knowsAbout: [
+    'construção civil',
+    'reforma residencial',
+    'reforma comercial',
+    'retrofit',
+    'regularização de obra',
+    'gestão de obras',
+  ],
+  founder: {
+    '@type': 'Person',
+    name: site.responsible.name,
+    jobTitle: site.responsible.title,
+    identifier: site.responsible.crea,
+  },
+  sameAs: [site.instagram].filter(Boolean),
+};
+
+const absoluto = (rota) => `${site.url}${rota.replace(/\/?$/, '/')}`;
+const dados = [
+  empresa,
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: 'Rimani', url: absoluto('/'), inLanguage: 'pt-BR' },
+  schema,
+  caminho && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Início', '/'], ...caminho].map(([name, rota], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluto(rota) })),
+  },
+].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="theme-color" content="#09252B" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />
+
+    <Analytics />
+
+    <slot name="head" />
+    <slot name="preload" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header bare={bare} capa={capa} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer bare={bare} />
+
+    <script>
+      import '../scripts/reveal.js';
+      import { initMovimento } from '../scripts/movimento.js';
+      initMovimento();
+
+      import { initWhatsapp } from '../scripts/whatsapp.js';
+      initWhatsapp();
+    </script>
+  </body>
+</html>

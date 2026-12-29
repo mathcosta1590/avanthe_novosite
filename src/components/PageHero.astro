@@ -1,0 +1,57 @@
+---
+/** Abertura das páginas sem foto: título à esquerda, linha de apoio à direita. */
+const { title, lede } = Astro.props;
+---
+
+<section class="topo">
+  <h1>{title}</h1>
+  <div>
+    {lede && <p>{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .topo {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: baseline;
+    padding: clamp(4rem, 8vw, 8rem) var(--gutter) 0;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    max-width: 14ch;
+    font-size: clamp(2.35rem, 6.6vw, 6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+  }
+
+  div {
+    grid-column: 1 / -1;
+    margin-top: 1.75rem;
+  }
+
+  p {
+    max-width: 34ch;
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  p + :global(.chamada) {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .topo {
+      display: block;
+      padding-top: 2.5rem;
+    }
+
+    div {
+      margin-top: 1rem;
+    }
+  }
+</style>

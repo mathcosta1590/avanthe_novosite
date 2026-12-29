@@ -1,0 +1,155 @@
+{
+  "/ensaio/apto-cozinha.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/apto-jantar.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/apto-sala.jpg": [
+    640,
+    960,
+    1440,
+    2400
+  ],
+  "/ensaio/apto-varanda.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/cafe-canto.jpg": [
+    640,
+    960,
+    1200
+  ],
+  "/ensaio/cafe-cozinha.jpg": [
+    640,
+    960,
+    1600
+  ],
+  "/ensaio/cafe-fachada.jpg": [
+    640,
+    960,
+    1440,
+    2000
+  ],
+  "/ensaio/cafe-frente.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/cafe-mural.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/cafe-parede.jpg": [
+    640,
+    960,
+    1200
+  ],
+  "/ensaio/cafe-salao.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/centro-aparador.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/centro-banheiro.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/centro-estar.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/centro-quarto-janela.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/centro-quarto.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/centro-sala.jpg": [
+    640,
+    960,
+    1280
+  ],
+  "/ensaio/ruffino-copa.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/ruffino-deposito.jpg": [
+    640,
+    960,
+    1600
+  ],
+  "/ensaio/ruffino-entrada.jpg": [
+    640,
+    960,
+    1200
+  ],
+  "/ensaio/ruffino-mesa.jpg": [
+    640,
+    960,
+    1200
+  ],
+  "/ensaio/ruffino-recepcao.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/ruffino-refeitorio.jpg": [
+    640,
+    960,
+    1440,
+    2000
+  ],
+  "/ensaio/ruffino-reuniao.jpg": [
+    640,
+    960,
+    1600
+  ],
+  "/ensaio/ruffino-salao.jpg": [
+    640,
+    960,
+    1440,
+    1800
+  ],
+  "/ensaio/ruffino-vestiario.jpg": [
+    640,
+    960,
+    1200
+  ],
+  "/home/ruffino-capa-celular.jpg": [
+    640,
+    960,
+    1440
+  ],
+  "/home/ruffino-capa.jpg": [
+    640,
+    960,
+    1440,
+    2560
+  ]
+}

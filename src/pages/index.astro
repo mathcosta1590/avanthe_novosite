@@ -1,0 +1,540 @@
+---
+/** Página inicial. Referências: Bauzeit, Suna e Overlap. Fotos só dos ensaios em /ensaio. */
+import Base from '../layouts/Base.astro';
+import Palco from '../components/Palco.astro';
+import Etapas from '../components/Etapas.astro';
+import { servicos } from '../data/services-content.js';
+import Seta from '../components/Seta.astro';
+import Fixo from '../components/Fixo.astro';
+import { METODO } from '../data/metodo.js';
+import { versoes } from '../data/fotos.js';
+import { home } from '../data/home.js';
+import { projects } from '../data/projects.js';
+import { services } from '../data/site.js';
+
+const porSlug = (slug) => projects.find((p) => p.slug === slug);
+/** Fotos em 3:2, o formato original dos ensaios. */
+/* Mesma ordem do portfólio. */
+const ORDEM = ['apartamento-301', 'reforma-comercial-ruffino', 'the-best-coffee', 'apartamento-centro'];
+const palavras = home.titulo.split(' ');
+---
+
+<Base
+  title={null}
+  capa={true}
+  description="Construtora em Curitiba para obras novas, reformas e regularização. Um engenheiro responde pela sua obra do planejamento à entrega."
+>
+  <section class="capa">
+    <picture>
+      {/* No celular entra uma foto vertical do mesmo escritório. */}
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset={versoes('/home/ruffino-capa-celular.jpg')} sizes="max(100vw, 67vh)" width="1440" height="2160" />
+      <img
+      class="capa__foto"
+      src="/home/ruffino-capa.jpg"
+      srcset={versoes('/home/ruffino-capa.jpg')}
+      sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+      alt="Escritório da Ruffino em uso, com piso de madeira, parede vermelha e forro novo"
+      width="2560"
+      height="1707"
+      fetchpriority="high"
+      />
+    </picture>
+    <div class="faixas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+    <span class="capa__fio" aria-hidden="true"></span>
+    <svg class="capa__diagonal" viewBox="0 0 53 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="0" x2="53" y2="100" vector-effect="non-scaling-stroke"></line>
+    </svg>
+    <div class="capa__texto">
+      <div>
+        <h1>{palavras.map((p, i) => <><span style={`--i:${i}`}>{p}</span>{' '}</>)}</h1>
+        <a class="chamada" href="#rimani">Conheça a Rimani <Seta /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rimani" id="rimani">
+    <h2 data-reveal-item>Responsabilidade <br />não se terceiriza.</h2>
+    <div class="rimani__texto" data-reveal-item>
+      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+    </div>
+    <img src="/ensaio/ruffino-recepcao.jpg" alt="Escritório da Ruffino com piso de madeira, painel ripado e janela para o depósito" width="1800" height="1200" loading="lazy" />
+  </section>
+
+  <div class="pagina indice-obras">
+    <Palco
+      titulo="Obras"
+      itens={ORDEM.map((slug) => {
+        const o = projects.find((p) => p.slug === slug);
+        const f = o.ficha;
+        return {
+          href: `/portfolio/${slug}`,
+          nome: o.name,
+          foto: o.gallery[0].src,
+          resumo: [o.type, f.Arquitetura].filter(Boolean).join(' · '),
+          ficha: [['Obra', o.type], ['Local', f.Local], ['Arquitetura', f.Arquitetura]].filter(([, v]) => v),
+        };
+      })}
+    />
+    <Etapas titulo={home.metodo.titulo} itens={METODO} />
+  </div>
+
+  <section class="faz">
+    <img src={home.servicos.foto.src} alt={home.servicos.foto.alt} width="1800" height="1200" loading="lazy" />
+    <div>
+      <h2>{home.servicos.titulo}</h2>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={`/${s.slug}`}>
+                <h3>{s.title}</h3>
+                <p>{servicos[s.slug].linha}</p>
+                <Seta />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <Fixo />
+</Base>
+
+<style>
+  section {
+    --lado: var(--gutter);
+    --vao: clamp(1rem, 1.6vw, 1.75rem);
+    color: var(--carbono);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--titulo);
+    font-weight: var(--peso);
+    letter-spacing: var(--aperto);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.45vw, 2.6rem);
+  }
+
+  h3 {
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .chamada {
+    display: inline-flex;
+    gap: 0.7em;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .chamada :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .chamada:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+
+  /* ---------- abertura ---------- */
+  .capa {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  .capa__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    animation: chega 2.4s var(--ease) both;
+  }
+
+  .capa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 22%),
+      rgb(var(--veu) / 0.5);
+  }
+
+  /* O fio na horizontal e a queda na inclinação do símbolo. */
+  .capa__fio,
+  .capa__diagonal {
+    --linha: 17.5rem;
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .capa__fio {
+    right: 0;
+    bottom: var(--linha);
+    left: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.4);
+    transform-origin: left;
+    animation: risca 1.6s 0.4s var(--ease) both;
+  }
+
+  .capa__diagonal {
+    bottom: 0;
+    left: 55%;
+    height: var(--linha);
+    width: calc(var(--linha) * 0.53);
+    stroke: rgb(255 255 255 / 0.4);
+    animation: surge 1.2s 1.2s both;
+  }
+
+  .capa__texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    width: 100%;
+    height: 17.5rem;
+    padding: 2rem var(--lado);
+  }
+
+  .capa__texto > div {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .capa h1 {
+    max-width: 17ch;
+    font-size: clamp(1.9rem, 2.7vw, 3rem);
+  }
+
+  .capa h1 span {
+    display: inline-block;
+    animation: palavra 0.9s calc(0.3s + var(--i) * 45ms) var(--ease) both;
+  }
+
+  .capa .chamada {
+    animation: surge 1.2s 1.3s both;
+  }
+
+  .capa :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* A foto abre em 14 faixas, o número de linhas do símbolo, na mesma inclinação. */
+  .faixas {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 0 -53svh;
+    display: flex;
+    transform: skewX(27.92deg);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .faixas i {
+    flex: 1;
+    margin-right: -1px;
+    background: #0b0b0b;
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: abre 0.8s calc(0.05s + var(--i) * 35ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes abre {
+    from {
+      transform: none;
+    }
+  }
+
+  @keyframes chega {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes risca {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes surge {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes palavra {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(0.35em);
+    }
+  }
+
+  /* ---------- quem responde ---------- */
+  .rimani {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(5rem, 8vw, 8rem) var(--lado) 0;
+  }
+
+  .rimani h2 {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .rimani__texto p:last-child {
+    text-box: trim-end cap alphabetic;
+  }
+
+  /* Foto inteira, na proporção em que foi feita. */
+  .rimani > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rimani__texto {
+    color: var(--texto);
+  }
+
+  .rimani__texto p {
+    max-width: 40ch;
+  }
+
+  .rimani__texto p + p {
+    margin-top: 1.25rem;
+  }
+
+  /* Título e texto num bloco só, centralizado na altura da foto. */
+  @media (min-width: 901px) {
+    .rimani {
+      grid-template-rows: 1fr auto auto 1fr;
+    }
+
+    .rimani h2 {
+      grid-area: 2 / 1 / auto / span 4;
+    }
+
+    .rimani__texto {
+      grid-area: 3 / 1 / auto / span 4;
+      margin-top: 2rem;
+    }
+
+    .rimani > img {
+      grid-area: 1 / 6 / -1 / -1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .capa__texto {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      height: auto;
+      padding-bottom: 6.5rem;
+    }
+
+    .capa__texto > div {
+      gap: 0;
+    }
+
+    .capa .chamada,
+    .capa__fio,
+    .capa__diagonal {
+      display: none;
+    }
+
+    .capa__foto {
+      object-position: 47% 50%;
+    }
+
+    .capa::after {
+      background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.42) 55%, rgb(0 0 0 / 0.5));
+    }
+
+    .rimani {
+      display: block;
+    }
+
+    .rimani {
+      padding-top: 5rem;
+    }
+
+    .rimani__texto {
+      margin: 1.25rem 0 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capa * {
+      animation: none !important;
+    }
+  }
+
+  /* ---------- escala e troca de fotos ---------- */
+  section {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .capa::after {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 10rem),
+      linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.45) 34%, rgb(0 0 0 / 0.12) 70%);
+  }
+
+  .indice-obras {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 901px) {
+    .capa__fio,
+    .capa__diagonal,
+    .capa__texto {
+      --letra: min(4.7vw, 9.5svh, 5rem);
+      --linha: calc(3 * 1.04 * var(--letra) + 8.5rem);
+    }
+
+    .capa__texto {
+      height: var(--linha);
+    }
+
+    .capa__texto > div {
+      grid-column: 1 / span 9;
+    }
+
+    .capa__diagonal {
+      left: 68%;
+    }
+
+    .capa h1 {
+      max-width: 19ch;
+      font-size: var(--letra);
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .rimani h2 {
+      font-size: clamp(2.1rem, 3.3vw, 3.75rem);
+      letter-spacing: -0.035em;
+    }
+
+    .rimani__texto p {
+      font-size: clamp(1.05rem, 1.2vw, 1.25rem);
+      max-width: 38ch;
+    }
+
+    .indice-obras {
+      margin-top: clamp(5rem, 9vw, 10rem);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .indice-obras {
+      margin-top: 4rem;
+    }
+  }
+
+  /* ---------- o que faz: uma foto só, centralizada com a lista ---------- */
+  .faz {
+    padding: clamp(5rem, 9vw, 10rem) var(--lado);
+  }
+
+  .faz > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .faz ul {
+    margin: clamp(1.25rem, 2vw, 2.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faz li {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .faz li:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .faz a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem var(--vao);
+    align-items: center;
+    padding-block: clamp(1rem, 1.5vw, 1.6rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .faz h3 {
+    font-size: clamp(1.4rem, 2vw, 2.15rem);
+    letter-spacing: -0.03em;
+  }
+
+  .faz li p {
+    grid-row: 2;
+    color: var(--texto);
+  }
+
+  .faz a :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faz a:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+
+  @media (min-width: 901px) {
+    .faz {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--vao);
+      align-items: center;
+    }
+
+    .faz > img {
+      grid-column: 1 / span 6;
+    }
+
+    .faz > div {
+      grid-column: 8 / -1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .faz > img {
+      margin-bottom: 2.5rem;
+    }
+  }
+</style>

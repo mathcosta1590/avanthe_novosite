@@ -1,0 +1,8 @@
+---
+/** Seta diagonal da marca. Herda cor e tamanho do texto. */
+const { class: classe = '' } = Astro.props;
+---
+
+<svg class={`seta ${classe}`} viewBox="0 0 12 12" fill="none" aria-hidden="true">
+  <path d="M2 10L10 2M3.2 2H10V8.8" stroke="currentColor" stroke-width="1.5"></path>
+</svg>

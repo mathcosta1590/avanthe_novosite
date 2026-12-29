@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import Simbolo from '../components/Simbolo.astro';
+import Seta from '../components/Seta.astro';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
+
+// O retrato fica em site.responsible.retrato.
+const { name, title, crea, retrato } = site.responsible;
+
+/* História e princípios vêm do guia de marca, do briefing e da sequência de transição do Instagram. */
+const FICA = ['A mesma equipe', 'A mesma responsabilidade técnica', 'O mesmo compromisso com o prazo', 'As obras em andamento seguem normalmente'];
+const PRINCIPIOS = [
+  ['Engenharia antes da improvisação', 'Visita ao imóvel, projetos compatibilizados e orçamento discriminado antes de começar.'],
+  ['Prazo é uma forma de respeito', 'O cronograma é combinado com você antes do início e acompanhado até a entrega.'],
+  ['O detalhe é parte da estrutura', 'Impermeabilização e instalações são conferidas antes de ficarem escondidas pelo acabamento.'],
+  ['Retrofit é enxergar valor onde já existe', 'Aproveitamos o que está bom e modernizamos o que precisa.'],
+  ['Complexidade não precisa chegar ao cliente', 'Você recebe um relatório com fotos e decide o que importa, já com o custo e o prazo.'],
+];
+---
+
+<Base
+  title="Sobre a empresa, antes Avanthe Engenharia"
+  description="A Rimani é uma construtora de Curitiba. Antes Avanthe Engenharia, mudou de nome e manteve a equipe, os princípios e a responsabilidade técnica."
+>
+  <div class="pagina">
+    <section class="par">
+      <div class="par__lado">
+        <div>
+          <h1>Sobre a Rimani</h1>
+          <p>Construímos e reformamos em Curitiba. Antes, Avanthe Engenharia.</p>
+        </div>
+        <a class="par__pedir" href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="sobre">Solicite um orçamento <Seta /></a>
+      </div>
+
+      <div class="par__conteudo">
+        <figure>
+          <img src="/ensaio/apto-jantar.jpg" alt="Apartamento 301, com sala de jantar, estar e cozinha integrados" width="1800" height="1200" fetchpriority="high" />
+          <figcaption><a href="/portfolio/apartamento-301">Apartamento 301</a></figcaption>
+        </figure>
+
+        <h2>Rimani vem de <span lang="it">rimanere</span>,<br />permanecer em italiano.</h2>
+        <div class="par__texto">
+          <p>Começamos em 2026 como Avanthe Engenharia, com foco em reformas e retrofit e um engenheiro à frente de cada obra, da primeira visita à entrega das chaves. Escolhemos a construção civil porque a obra fica: daqui a cinquenta anos, ela ainda vai estar de pé.</p>
+          <p>A empresa cresceu, e o nome precisava crescer junto. “Engenharia” ficou pequeno para quem reforma, faz retrofit e constrói do zero. Rimani diz o que queremos de cada obra: durar uma vida inteira.</p>
+        </div>
+
+        <h3>Mudou o nome. O resto fica.</h3>
+        <ul class="linhas">{FICA.map((f) => <li>{f}</li>)}</ul>
+
+        <div class="simbolo">
+          <Simbolo alt="Símbolo da Rimani, formado por linhas diagonais paralelas" />
+          <p>O símbolo repete linhas, uma ao lado da outra. Uma obra bem feita também é assim: uma camada de cada vez.</p>
+        </div>
+
+        <h2>Nossos princípios</h2>
+        <dl class="fatos sobre">
+          {PRINCIPIOS.map(([p, x]) => <div><dt>{p}</dt><dd>{x}</dd></div>)}
+        </dl>
+
+        <h3>Quem responde pela obra</h3>
+        <div class="quem">
+          {retrato ? <img src={retrato.src} alt={retrato.alt} width="750" height="1000" loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
+          <div>
+            <strong>{name}</strong>
+            <p>{title}<br />Engenheiro Civil, UFPR<br />{crea}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .par__lado p {
+    max-width: 34ch;
+    margin-top: 1.5rem;
+  }
+
+  .sobre {
+    margin-top: clamp(2rem, 3vw, 3rem);
+  }
+
+  .sobre > div {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding-block: 1.4rem;
+  }
+
+  .sobre dt {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: inherit;
+  }
+
+  .sobre dd {
+    color: var(--texto);
+  }
+
+  .simbolo {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: calc(2 * var(--vao));
+    align-items: center;
+    margin-top: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .simbolo img {
+    width: min(100%, 11rem);
+    height: auto;
+  }
+
+  .simbolo p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--texto);
+  }
+
+  .quem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(2 * var(--vao));
+    align-items: center;
+  }
+
+  .quem img,
+  .quem__vago {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .quem img {
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .quem__vago {
+    display: grid;
+    place-items: center;
+    color: var(--legenda);
+    background: var(--concreto-claro);
+  }
+
+  .quem strong {
+    font-size: clamp(1.75rem, 2.45vw, 2.6rem);
+    font-weight: var(--peso);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .quem p {
+    margin-top: 1rem;
+    color: var(--texto);
+  }
+
+  @media (min-width: 901px) {
+    .simbolo p {
+      font-size: clamp(1rem, 2.72cqi, 1.4rem);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .par__lado p {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .simbolo,
+    .quem {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+/**
+ * Marca oficial, versão para fundo Carbono, arquivo da agência.
+ *
+ * Nunca redigitar RIMANI nem recolorir. Só a versão para fundo escuro entra no
+ * site porque cabeçalho e rodapé são sempre Carbono. Quando a agência entregar
+ * o SVG, trocar os dois arquivos em public/marca/ e nada mais.
+ */
+const { label = 'Construtora Rimani', variant = 'horizontal' } = Astro.props;
+const simbolo = variant === 'simbolo';
+---
+
+{
+  ['', '-claro'].map((fundo) => (
+    <img
+      class="logo"
+      data-variant={variant}
+      data-para={fundo ? 'claro' : 'escuro'}
+      src={`/marca/rimani-${variant}${fundo}.webp`}
+      alt={label}
+      width={simbolo ? 246 : 900}
+      height={simbolo ? 163 : 145}
+    />
+  ))
+}
+
+<style>
+  .logo {
+    display: block;
+    width: 13rem;
+    height: auto;
+  }
+
+  :global(:root) .logo[data-para='escuro'] {
+    display: none;
+  }
+
+  :global(:root) .logo[data-para='claro'] {
+    display: block;
+  }
+
+  /* Sobre foto ou faixa escura vale a versão para fundo escuro. */
+  :global(:root) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
+    display: block;
+  }
+
+  :global(:root) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
+    display: none;
+  }
+
+  /* Rodapé escuro. */
+  :global(:root .site-footer) .logo[data-para='escuro'] {
+    display: block;
+  }
+
+  :global(:root .site-footer) .logo[data-para='claro'] {
+    display: none;
+  }
+
+  .logo[data-variant='simbolo'] {
+    width: 6rem;
+  }
+
+  @media (max-width: 520px) {
+    .logo[data-variant='horizontal'] {
+      width: 10.5rem;
+    }
+  }
+</style>

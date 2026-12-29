@@ -1,0 +1,114 @@
+---
+/** Foto explicada, como numa prancha: um fio liga cada parte da foto ao serviço feito ali.
+    Pontos em % da foto. Só entra o que está no escopo da obra e aparece na imagem. */
+const { foto, pontos } = Astro.props;
+---
+
+<figure class="leitura" data-visto-uma-vez>
+  <img src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} loading="eager" fetchpriority="high" />
+  <ul>
+    {pontos.map(([x, y, nome], i) => (
+      <li style={`--i:${i};--x:${x};--y:${y};--p:${(foto.height / foto.width) * 100}`}>
+        <i class="fio" aria-hidden="true"></i>
+        <i class="ponto" aria-hidden="true"></i>
+        <span>{nome}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .leitura {
+    position: relative;
+    container-type: inline-size;
+    margin: 0 0 clamp(0.5rem, 1.6vw, 1.75rem);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 3cqi;
+    margin: 0;
+    padding: 1.75rem 0 0;
+    list-style: none;
+  }
+
+  li {
+    --t: calc(0.15s + var(--i) * 0.15s);
+    padding-top: 0.7rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+    line-height: 1.25;
+    text-wrap: balance;
+    border-top: 1px solid var(--ceramico);
+  }
+
+  .fio,
+  .ponto {
+    position: absolute;
+    top: calc(var(--y) * var(--p) * 0.01cqi);
+    left: calc(var(--x) * 1cqi);
+    background: var(--ceramico);
+  }
+
+  /* Do ponto até a linha do nome, que fica 1,75rem abaixo da foto. */
+  .fio {
+    width: 1px;
+    height: calc((100 - var(--y)) * var(--p) * 0.01cqi + 1.75rem);
+  }
+
+  .ponto {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: -0.35rem 0 0 -0.35rem;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--ceramico);
+  }
+
+  :global([data-vivo]) .leitura .fio {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  :global([data-vivo]) .leitura .ponto {
+    transform: scale(0);
+  }
+
+  :global([data-vivo]) .leitura li {
+    border-color: transparent;
+  }
+
+  :global([data-vivo]) .leitura span {
+    display: block;
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  :global([data-vivo]) .leitura[data-visto] :is(.fio, .ponto, span) {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global([data-vivo]) .leitura[data-visto] li {
+    border-color: var(--ceramico);
+    transition: border-color 0.3s calc(var(--t) + 0.4s);
+  }
+
+  .leitura[data-visto] .ponto {
+    transition: transform 0.35s var(--t) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .leitura[data-visto] .fio {
+    transition: transform 0.5s calc(var(--t) + 0.05s) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .leitura[data-visto] span {
+    transition: opacity 0.4s calc(var(--t) + 0.35s), transform 0.5s calc(var(--t) + 0.35s) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+</style>

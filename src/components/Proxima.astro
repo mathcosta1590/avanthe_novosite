@@ -1,0 +1,107 @@
+---
+/** Fim da obra: a próxima chega na diagonal da marca, já com a foto e o nome. */
+import Seta from './Seta.astro';
+import { TELA_CHEIA } from '../data/fotos.js';
+const { obra } = Astro.props;
+---
+
+<section class="abertura proxima" data-chega>
+  <a href={`/portfolio/${obra.slug}`}>
+    <img src={obra.gallery[0].src} alt="" width="1800" height="1200" sizes={TELA_CHEIA} loading="lazy" />
+    <div>
+      <strong>{obra.name} <Seta /></strong>
+      <span>Próxima obra</span>
+    </div>
+  </a>
+</section>
+
+<script>
+  import { aoRolar, semMovimento } from '../scripts/etapas.js';
+  const s = document.querySelector<HTMLElement>('[data-chega]');
+  if (s && !semMovimento()) {
+    aoRolar(s, (r) => ((innerHeight - r.top) / r.height - 0.12) / 0.78, (p) => {
+      const queda = 0.53 * s.offsetHeight;
+      const x = -queda + (s.offsetWidth + queda) * p;
+      s.style.clipPath = p >= 1 ? 'none' : `polygon(0 0, ${x}px 0, ${x + queda}px 100%, 0 100%)`;
+    });
+  }
+</script>
+
+<style>
+  .proxima {
+    margin-top: clamp(5rem, 9vw, 10rem);
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100svh;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* O contorno de foco fica para dentro: a seção é recortada. */
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible strong {
+    width: fit-content;
+    outline: 2px solid #ffffff;
+    outline-offset: 0.12em;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  a:hover img {
+    transform: scale(1.025);
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 10rem),
+      linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.35) 34%, transparent 66%);
+  }
+
+  div {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 0 var(--gutter) clamp(2rem, 4vw, 4rem);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: clamp(2.35rem, min(7vw, 14svh), 6rem);
+    font-weight: var(--peso);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+  }
+
+  strong :global(svg) {
+    width: 0.42em;
+    height: 0.42em;
+    margin-left: 0.15em;
+  }
+
+  @media (max-width: 900px) {
+    a {
+      height: 82svh;
+    }
+  }
+</style>

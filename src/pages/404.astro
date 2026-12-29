@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Seta from '../components/Seta.astro';
+---
+
+<Base title="Página não encontrada" noindex={true} capa={true}>
+  <div class="pagina pagina--metade">
+    <Abertura
+      src="/ensaio/ruffino-deposito.jpg"
+      alt="Depósito da Ruffino, com paletes empilhados"
+      title="Esta página não existe."
+      linha="O endereço pode ter mudado. Pelo início você chega às obras e aos serviços."
+    >
+      <a class="chamada" href="/">Voltar para o início <Seta /></a>
+    </Abertura>
+  </div>
+</Base>
+
+<style>
+  .chamada {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    color: inherit;
+  }
+</style>

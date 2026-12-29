@@ -1,0 +1,160 @@
+---
+/** Página de obra: fotos primeiro, pouco texto, crédito de quem projetou e fotografou. */
+import sharp from 'sharp';
+import Base from '../../layouts/Base.astro';
+import Leitura from '../../components/Leitura.astro';
+import Proxima from '../../components/Proxima.astro';
+import Seta from '../../components/Seta.astro';
+import { site, whatsapp, alvoDeConversao } from '../../data/site.js';
+import { projects } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  const lista = projects.filter((p) => p.status === 'complete');
+  return lista.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, proxima: lista[(i + 1) % lista.length] },
+  }));
+}
+
+const { project, proxima } = Astro.props;
+const medidas = await Promise.all(
+  project.gallery.map(async (f) => {
+    const { width, height } = await sharp(`public${f.src}`).metadata();
+    return { ...f, width, height };
+  })
+);
+// Todas na mesma largura e sem corte. As verticais entram em par, lado a lado.
+const verticais = medidas.filter((f) => f.height > f.width);
+const linhas = [];
+for (const f of medidas) {
+  if (f.width > f.height) linhas.push([f]);
+  else if (verticais.indexOf(f) % 2 === 0) linhas.push(verticais.slice(verticais.indexOf(f), verticais.indexOf(f) + 2));
+}
+/* Onde cada serviço aparece na foto de abertura, em % da largura e da altura. */
+const PONTOS = {
+  'reforma-comercial-ruffino': [[20, 82, 'Contrapiso e piso'], [55, 25, 'Forro mineral acústico'], [87, 14, 'Instalação elétrica nova']],
+  'apartamento-301': [[22, 81, 'Marcenaria sob medida'], [58, 66, 'Sala e varanda integradas'], [71, 6.5, 'Forro com luz embutida']],
+  'the-best-coffee': [[25, 92, 'Pisos e revestimentos'], [62.5, 13, 'Iluminação em trilho'], [90, 91, 'Marcenaria sob medida']],
+  'apartamento-centro': [[24, 89, 'Piso novo em toda a área'], [46, 12, 'Iluminação embutida'], [74, 8, 'Pintura geral']],
+};
+const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um orçamento.`;
+---
+
+<Base
+  title={`${project.name}, ${project.type.toLowerCase()} em Curitiba`}
+  description={project.positioning}
+  caminho={[['Portfólio', '/portfolio'], [project.name, `/portfolio/${project.slug}`]]}
+  ogType="article"
+  ogImage={`/og/obra-${project.slug}.jpg`}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.name,
+    description: project.positioning,
+    about: project.type,
+    creator: { '@id': `${site.url}/#empresa` },
+    locationCreated: { '@type': 'Place', name: 'Curitiba, PR' },
+    image: new URL(`/og/obra-${project.slug}.jpg`, site.url).href,
+  }}
+>
+  <div class="pagina">
+    <section class="par obra">
+      <div class="par__lado">
+        <div class="obra__nome">
+          <h1>{project.name}</h1>
+          <p>{project.texto}</p>
+        </div>
+        <dl class="fatos">{Object.entries(project.ficha).map(([r, v]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+
+      <div class="par__conteudo">
+        <div class="obra__fotos">
+          {
+            linhas.map((linha, i) => (
+              <div>
+                {i === 0 && PONTOS[project.slug] ? <Leitura foto={linha[0]} pontos={PONTOS[project.slug]} /> : linha.map((f) => (
+                  <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} sizes={linha.length > 1 ? '(min-width: 901px) 29vw, 50vw' : undefined} />
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h2 class="rotulo">O que foi feito</h2>
+          <ul class="linhas">{project.scope.map((item) => <li>{item}</li>)}</ul>
+          <a class="par__pedir" href={whatsapp(mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="obra">Solicite um orçamento <Seta /></a>
+        </div>
+      </div>
+    </section>
+
+    <Proxima obra={proxima} />
+  </div>
+</Base>
+
+<style>
+  .obra p {
+    max-width: 44ch;
+    margin-top: 1.5rem;
+    color: var(--texto);
+  }
+
+  .obra .fatos {
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .obra__fotos,
+  .obra__fotos > div {
+    display: grid;
+    gap: var(--vao);
+  }
+
+  .obra__fotos > div:has(img + img) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .obra__fotos img {
+    width: 100%;
+    height: auto;
+  }
+
+  .obra .par__pedir {
+    margin-top: 2.5rem;
+  }
+
+  .pagina {
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 900px) {
+    /* No celular: nome, primeira foto, texto e ficha, e o resto das fotos. */
+    .par__conteudo,
+    .obra__nome,
+    .obra__fotos {
+      display: contents;
+    }
+
+    .obra__fotos > div {
+      order: 3;
+      margin-top: var(--vao);
+    }
+
+    .obra__fotos > div:first-child {
+      order: 1;
+      margin-top: 1.25rem;
+    }
+
+    .obra p,
+    .obra .fatos {
+      order: 2;
+    }
+
+    .obra .fatos {
+      margin-bottom: 1.5rem;
+    }
+
+    .par__conteudo > div:last-child {
+      order: 4;
+    }
+  }
+</style>

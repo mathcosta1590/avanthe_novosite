@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaFormulario from '../components/form/PaginaFormulario.astro';
+import SupplierForm from '../components/form/SupplierForm.astro';
+import FormRuntime from '../components/form/FormRuntime.astro';
+---
+
+<Base
+  title="Fornecedor parceiro"
+  description="Cadastre sua empresa para receber pedidos de cotação das obras da Construtora Rimani em Curitiba."
+  capa={true}
+>
+  <div class="pagina pagina--metade">
+    <PaginaFormulario foto="/ensaio/cafe-canto.jpg" alt="Canto da The Best Coffee, com marcenaria e balcão" title="Fornecedor parceiro" lede="Cadastre sua empresa para receber os pedidos de cotação das nossas obras.">
+      <SupplierForm />
+
+      <ul slot="apoio">
+        <li>Nas compras maiores, comparamos pelo menos três cotações.</li>
+        <li>Nas obras por administração, a nota sai em nome do cliente.</li>
+        <li>Todo material e serviço precisa de nota fiscal.</li>
+      </ul>
+    </PaginaFormulario>
+  </div>
+
+  <FormRuntime />
+</Base>

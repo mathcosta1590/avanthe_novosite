@@ -1,0 +1,102 @@
+---
+import Field from './Field.astro';
+import Honeypot from './Honeypot.astro';
+import SuccessOverlay from './SuccessOverlay.astro';
+
+/**
+ * Isolado do funil de Ads: não dispara evento de conversão. Misturar candidatura
+ * na métrica de conversão mascara o CPA real das campanhas.
+ */
+---
+
+<form
+  class="form"
+  id="form-recrutamento"
+  name="recrutamento"
+  method="POST"
+  action="/recrutamento"
+  enctype="multipart/form-data"
+  data-rimani-form
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-success="sucesso-recrutamento"
+>
+  <input type="hidden" name="form-name" value="recrutamento" />
+  <Honeypot />
+
+  <Field name="nome" validate="name" label="Nome" required autocomplete="name" />
+
+  <Field
+    name="contato"
+    label="Telefone ou e-mail"
+    required
+    validate="contact"
+    autocomplete="tel"
+  />
+
+  <Field
+    name="area"
+    label="Área de interesse"
+    type="select"
+    required
+    options={[
+      'Obra (mão de obra e produção)',
+      'Engenharia',
+      'Administrativo',
+      'Estágio',
+      'Outra',
+    ]}
+  />
+
+  <Field
+    name="linkedin"
+    label="LinkedIn"
+    type="url"
+    placeholder="https://linkedin.com/in/..."
+  />
+
+  <div class="field">
+    <span class="field__label">
+      Currículo<span class="field__optional"> (opcional)</span>
+    </span>
+    <div class="file">
+      <button type="button" class="file__button" data-file-trigger>Escolher arquivo</button>
+      <span class="file__name" data-file-name>Nenhum arquivo selecionado</span>
+      <input
+        class="file__input"
+        type="file"
+        id="campo-curriculo"
+        name="curriculo"
+        accept=".pdf,application/pdf"
+        tabindex="-1"
+        aria-label="Currículo em PDF, opcional"
+      />
+    </div>
+    <p class="field__hint">PDF, até 8 MB.</p>
+    <p class="field__error" role="alert" aria-live="polite"></p>
+  </div>
+
+  <Field
+    name="mensagem"
+    label="Sobre você"
+    type="textarea"
+    cliente={true}
+    placeholder="Onde trabalhou, o que sabe fazer, quando pode começar."
+  />
+
+  <div class="notice notice--suave" hidden data-cliente-notice>
+    <p>
+      Isso parece um pedido de obra, não uma candidatura.
+      <a href="/contato">Solicitar orçamento</a> chega mais rápido ao engenheiro.
+    </p>
+  </div>
+
+  <button type="submit" class="btn form__submit">Enviar candidatura</button>
+  <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<SuccessOverlay
+  id="sucesso-recrutamento"
+  title="Candidatura recebida."
+  text="Guardamos seu contato. Quando abrir uma vaga compatível com seu perfil, a Rimani procura você."
+/>

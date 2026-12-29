@@ -1,0 +1,128 @@
+---
+/**
+ * Página de serviço. As quatro usam exatamente esta estrutura; só o conteúdo muda.
+ *
+ * Usa a estrutura .par (global.css), a mesma de obra e Sobre. Os quatro serviços ficam à esquerda, sempre à vista, e o
+ * conteúdo do atual corre à direita. Trocar de serviço troca a foto na diagonal da marca.
+ */
+import Base from './Base.astro';
+import Seta from '../components/Seta.astro';
+import { site, services, whatsapp, alvoDeConversao } from '../data/site.js';
+import { servicos } from '../data/services-content.js';
+import { projects } from '../data/projects.js';
+
+const { slug } = Astro.props;
+const c = servicos[slug];
+const meta = services.find((s) => s.slug === slug);
+const obra = projects.find((p) => p.slug === c.foto.obra);
+---
+
+<Base
+  title={meta.metaTitle}
+  description={meta.metaDescription}
+  ogImage={`/og/${slug}.jpg`}
+  caminho={[[meta.title, `/${slug}`]]}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: meta.title,
+    description: meta.metaDescription,
+    provider: { '@id': `${site.url}/#empresa` },
+    areaServed: { '@type': 'City', name: 'Curitiba' },
+  }}
+>
+  <div class="pagina">
+    <section class="par">
+      <div class="par__lado">
+        <ul>
+          {
+            services.map((s) =>
+              s.slug === slug ? (
+                <li><h1>{s.title}</h1></li>
+              ) : (
+                <li><a href={`/${s.slug}`}>{s.title}</a></li>
+              )
+            )
+          }
+        </ul>
+        <a class="par__pedir" href={whatsapp(c.mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="servico">Solicite um orçamento <Seta /></a>
+      </div>
+
+      <div class="par__conteudo">
+        <figure>
+          <img src={c.foto.src} alt={c.foto.alt} width="1800" height="1200" fetchpriority="high" />
+          <figcaption><a href={`/portfolio/${obra.slug}`}>{obra.name}</a></figcaption>
+        </figure>
+
+        <h2>{c.titulo[0]}<br />{c.titulo[1]}</h2>
+        <div class="par__texto">{c.texto.map((t) => <p>{t}</p>)}</div>
+
+        <h3>{c.lista.titulo}</h3>
+        <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  @view-transition {
+    navigation: auto;
+  }
+
+  ul:not(.linhas) {
+    margin: -0.25em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .par__lado li a {
+    display: block;
+    width: fit-content;
+    font-size: clamp(1.9rem, 2.9vw, 3.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    text-decoration: none;
+    color: color-mix(in srgb, var(--carbono) 58%, var(--paper));
+    transition: color 0.3s var(--ease);
+  }
+
+  .par__lado li h1 {
+    margin-top: 0;
+  }
+
+  .par__lado li a:hover {
+    color: var(--carbono);
+  }
+
+  figure img {
+    view-transition-name: foto-do-servico;
+  }
+</style>
+
+<style is:global>
+  /* Entre um serviço e outro só a foto se move, na inclinação do símbolo. */
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+
+  ::view-transition-group(foto-do-servico) {
+    overflow: hidden;
+  }
+
+  ::view-transition-old(foto-do-servico) {
+    animation: none;
+  }
+
+  ::view-transition-new(foto-do-servico) {
+    animation: faixa 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(foto-do-servico) {
+      animation: none;
+    }
+  }
+</style>

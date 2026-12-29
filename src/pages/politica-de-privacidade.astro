@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const updated = '29 de dezembro de 2026';
+---
+
+<Base
+  title="Política de privacidade"
+  description="Como a Construtora Rimani coleta, usa e protege os dados enviados pelos formulários do site."
+  noindex={true}
+>
+  <div class="pagina">
+  <PageHero
+    title="Como tratamos os seus dados."
+    lede={`Última atualização: ${updated}.`}
+  />
+
+  <section>
+    <div class="legal">
+      <h2>Quem somos</h2>
+      <p>
+        A {site.name} (razão social {site.legalName}), CNPJ {site.cnpj}, com endereço em {site.address.street}, {site.address.district},{' '}
+        {site.address.city} - {site.address.state}, é a controladora dos dados pessoais coletados
+        neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).
+      </p>
+
+      <h2>Quais dados coletamos</h2>
+      <p>
+        Coletamos apenas os dados que você mesmo informa nos formulários do site, e dados técnicos
+        de navegação necessários para medir o resultado das nossas campanhas.
+      </p>
+      <ul>
+        <li>
+          <strong>Formulário de orçamento:</strong> nome, WhatsApp, e-mail, serviço e
+          mensagem.
+        </li>
+        <li>
+          <strong>Formulário de trabalhe conosco:</strong> nome, telefone ou e-mail, área de
+          interesse, currículo ou link de perfil profissional.
+        </li>
+        <li>
+          <strong>Formulário de fornecedor parceiro:</strong> nome da empresa, contato responsável,
+          telefone ou e-mail, categoria de fornecimento e CNPJ, quando informado.
+        </li>
+        <li>
+          <strong>Dados de origem:</strong> parâmetros de campanha (UTM e identificadores de clique
+          do Google Ads) e a página do site de onde o formulário foi enviado.
+        </li>
+      </ul>
+
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Responder ao seu contato e elaborar propostas comerciais.</li>
+        <li>Avaliar candidaturas e cadastros de fornecedores.</li>
+        <li>
+          Medir o desempenho das nossas campanhas de anúncios, entendendo quais origens geram
+          contatos reais.
+        </li>
+        <li>Cumprir obrigações legais e regulatórias aplicáveis à atividade de engenharia.</li>
+      </ul>
+      <p>
+        Não vendemos, alugamos ou cedemos seus dados a terceiros para fins de marketing próprio
+        deles.
+      </p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>
+        Os dados trafegam por prestadores de serviço que sustentam o site e a comunicação:
+        hospedagem e processamento de formulários (Netlify), medição de campanhas (Google) e
+        provedor de e-mail. Cada um trata os dados apenas para a finalidade contratada.
+      </p>
+
+      <h2>Cookies e medição</h2>
+      <p>
+        Usamos cookies e identificadores do Google Ads e do Google Analytics para medir conversões e
+        entender a origem das visitas. Você pode bloquear cookies nas configurações do seu
+        navegador; o site continua funcionando, mas a medição deixa de ser precisa.
+      </p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>
+        Pedidos de orçamento ficam retidos pelo tempo necessário ao relacionamento comercial e, uma
+        vez fechado contrato, pelo prazo legal aplicável aos documentos da obra. Currículos e
+        cadastros de fornecedores ficam retidos por até dois anos, salvo pedido de exclusão.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, portabilidade
+        ou exclusão dos seus dados, além de revogar consentimento a qualquer momento. Basta escrever
+        para <a href={`mailto:${site.email}`}>{site.email}</a>. Respondemos em até 15 dias.
+      </p>
+
+      <h2>Segurança</h2>
+      <p>
+        O site trafega integralmente sob HTTPS e os dados dos formulários ficam restritos às pessoas
+        da Rimani que precisam deles para atender o seu pedido.
+      </p>
+
+      <h2>Alterações</h2>
+      <p>
+        Esta política pode ser atualizada. Mudanças relevantes passam a valer a partir da publicação
+        nesta página, com a data de atualização revista no topo.
+      </p>
+    </div>
+  </section>
+  </div>
+
+</Base>
+
+<style>
+  /* Assunto à esquerda, texto à direita. */
+  .legal {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(4rem, 6vw, 6rem) var(--gutter) 0;
+  }
+
+  .legal h2 {
+    grid-column: 1 / span 5;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .legal h2 + p,
+  .legal h2 + ul {
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .legal p,
+  .legal ul {
+    grid-column: 6 / -1;
+    margin: 0;
+    padding: 0 0 1.25rem 8.333%;
+    color: var(--texto);
+    list-style: none;
+  }
+
+  .legal p:has(+ h2),
+  .legal ul:has(+ h2),
+  .legal > :last-child {
+    padding-bottom: 3.5rem;
+  }
+
+  .legal p > *,
+  .legal li {
+    max-width: 68ch;
+  }
+
+  .legal li + li {
+    margin-top: 0.75rem;
+  }
+
+  .legal strong {
+    font-weight: 500;
+    color: var(--carbono);
+  }
+
+  @media (max-width: 900px) {
+    .legal {
+      display: block;
+    }
+
+    .legal h2 + p,
+    .legal h2 + ul {
+      padding-top: 1rem;
+      border-top: 0;
+    }
+
+    .legal p,
+    .legal ul {
+      padding-left: 0;
+    }
+  }
+</style>

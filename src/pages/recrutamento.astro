@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaFormulario from '../components/form/PaginaFormulario.astro';
+import RecruitmentForm from '../components/form/RecruitmentForm.astro';
+import FormRuntime from '../components/form/FormRuntime.astro';
+---
+
+<Base
+  title="Trabalhe conosco"
+  description="Envie seu currículo para a Construtora Rimani, em Curitiba: obra, engenharia, administrativo e estágio."
+  capa={true}
+>
+  <div class="pagina pagina--metade">
+    <PaginaFormulario foto="/ensaio/ruffino-entrada.jpg" alt="Entrada do salão administrativo da Ruffino" title="Trabalhe conosco" lede="Deixe seu contato. Quando abrir uma vaga compatível, a Rimani procura você.">
+      <RecruitmentForm />
+
+      <ul slot="apoio">
+        <li>Prazo combinado vale para todo mundo.</li>
+        <li>Trabalho formalizado e com equipamento de segurança.</li>
+        <li>Serviço bem feito vem antes de serviço rápido.</li>
+      </ul>
+    </PaginaFormulario>
+  </div>
+
+  <FormRuntime />
+</Base>

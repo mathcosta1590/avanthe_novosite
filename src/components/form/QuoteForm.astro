@@ -1,0 +1,86 @@
+---
+import Field from './Field.astro';
+import HiddenContext from './HiddenContext.astro';
+import Honeypot from './Honeypot.astro';
+import SuccessOverlay from './SuccessOverlay.astro';
+import { site, serviceOptions } from '../../data/site.js';
+
+const {
+  /**
+   * Gate de triagem: pergunta o que a pessoa precisa antes de exibir os campos.
+   * Ligado em /contato. Desligado na landing de campanha, onde a regra de página
+   * proíbe qualquer link de saída para outras páginas do site.
+   */
+  id = 'form-orcamento',
+  successId = 'sucesso-orcamento',
+  /** Prefixo de id dos campos: permite o mesmo formulário duas vezes na página. */
+  idPrefix = 'campo',
+  /**
+   * Na landing de campanha não pode haver link de saída, então o aviso de
+   * triagem aparece só como texto, sem o atalho para o outro formulário.
+   */
+  allowExitLinks = true,
+} = Astro.props;
+
+const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
+---
+
+<form
+  class="form"
+  id={id}
+  name="orcamento"
+  method="POST"
+  action="/contato"
+  data-rimani-form
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-conversion="true"
+  data-conversion-target={sendTo}
+  data-success={successId}
+>
+  <input type="hidden" name="form-name" value="orcamento" />
+  <Honeypot />
+  <HiddenContext />
+
+  <Field idPrefix={idPrefix} name="nome" validate="name" label="Nome" required autocomplete="name" />
+
+  <Field
+    idPrefix={idPrefix}
+    name="telefone"
+    label="WhatsApp"
+    type="tel"
+    required
+    validate="phone"
+    autocomplete="tel"
+  />
+
+  <Field
+    idPrefix={idPrefix}
+    name="email"
+    label="E-mail"
+    type="email"
+    required
+    autocomplete="email"
+  />
+
+  <Field idPrefix={idPrefix} name="tipo_servico" label="Serviço" type="select" required options={serviceOptions} />
+
+  <Field
+    idPrefix={idPrefix}
+    name="mensagem"
+    label="Mensagem"
+    type="textarea"
+    placeholder="O imóvel, o bairro e o que você quer fazer."
+    misroute={true}
+  />
+
+  <button type="submit" class="btn form__submit">Solicitar orçamento</button>
+  <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<SuccessOverlay
+  id={successId}
+  title="Recebemos seu pedido."
+  text="Um engenheiro da Rimani responde em até um dia útil. Se quiser adiantar a conversa, continue no WhatsApp."
+  whatsapp={true}
+/>
