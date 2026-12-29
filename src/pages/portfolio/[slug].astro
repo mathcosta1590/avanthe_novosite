@@ -246,6 +246,22 @@ const others = projects.filter((p) => p.slug !== project.slug && p.status === 'c
     gap: var(--space-m);
   }
 
+  /* Três por linha. Com cinco fotos, as duas primeiras abrem maiores. */
+  @media (min-width: 861px) {
+    .galeria {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .galeria > :global(*) {
+      grid-column: span 2;
+    }
+
+    .galeria > :global(:first-child:nth-last-child(5)),
+    .galeria > :global(:first-child:nth-last-child(5) + *) {
+      grid-column: span 3;
+    }
+  }
+
   @media (max-width: 860px) {
     .obra {
       grid-template-columns: 1fr;
