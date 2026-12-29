@@ -51,27 +51,27 @@
 
 [[redirects]]
   from = "/servicos"
-  to = "/construcao-do-zero"
+  to = "/construcao-do-zero/"
   status = 301
 
 [[redirects]]
   from = "/obras"
-  to = "/portfolio"
+  to = "/portfolio/"
   status = 301
 
 # Página de campanha retirada. O 302 evita anúncio apontando para erro.
 [[redirects]]
   from = "/reforma-comercial"
-  to = "/reforma-retrofit"
+  to = "/reforma-retrofit/"
   status = 302
 
 # Obras arquivadas até terem fotos novas. Provisório, por isso 302.
 [[redirects]]
   from = "/portfolio/apartamento-bigorrilho"
-  to = "/portfolio"
+  to = "/portfolio/"
   status = 302
 
 [[redirects]]
   from = "/portfolio/apartamento-merces"
-  to = "/portfolio"
+  to = "/portfolio/"
   status = 302
