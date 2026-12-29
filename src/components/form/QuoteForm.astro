@@ -63,7 +63,7 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
     autocomplete="email"
   />
 
-  <Field idPrefix={idPrefix} name="tipo_servico" label="Tipo de obra" type="select" required options={serviceOptions} />
+  <Field idPrefix={idPrefix} name="tipo_servico" label="Serviço" type="select" required options={serviceOptions} />
 
   <Field
     idPrefix={idPrefix}
@@ -74,13 +74,13 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
     misroute={true}
   />
 
-  <button type="submit" class="btn form__submit">Enviar</button>
+  <button type="submit" class="btn form__submit">Solicitar orçamento</button>
   <p class="form__status" role="status" aria-live="polite" data-form-status></p>
 </form>
 
 <SuccessOverlay
   id={successId}
   title="Recebemos seu pedido."
-  text="Um engenheiro da Rimani vai analisar as informações e retornar em até um dia útil. Se preferir adiantar a conversa, continue no WhatsApp."
+  text="Um engenheiro da Rimani responde em até um dia útil. Se quiser adiantar a conversa, continue no WhatsApp."
   whatsapp={true}
 />

@@ -5,8 +5,8 @@ export const home = {
   engenheiro: {
     titulo: 'Responsabilidade não se terceiriza.',
     texto: [
-      'Quem assina a sua obra é quem acompanha a sua obra. A responsabilidade técnica é direta, com ART emitida e seguro contratado antes do início.',
-      'Você recebe um relatório por semana, com fotos e o avanço previsto ao lado do realizado. Se algo pede atenção, você fica sabendo antes de virar problema.',
+      'Quem assina a sua obra é quem acompanha a sua obra. O engenheiro responsável emite a ART antes do início e é seu contato direto do planejamento à entrega.',
+      'Toda semana você recebe um relatório com fotos, o que foi feito, as próximas etapas e os pontos que pedem atenção.',
     ],
   },
   metodo: { titulo: 'Toda obra segue a mesma ordem.', texto: 'Prazo é uma forma de respeito, e começa no planejamento.' },

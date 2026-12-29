@@ -32,11 +32,11 @@ const todas = [
     featured: true,
     name: 'The Best Coffee',
     client: 'The Best Coffee',
-    positioning: 'Uma loja no centro de Curitiba, do espaço bruto ao balcão pronto para servir.',
+    positioning: 'Reforma da cafeteria The Best Coffee, no centro de Curitiba: instalações, marcenaria, iluminação e fachada.',
     type: 'Franquia comercial',
     ficha: { Obra: 'Reforma comercial completa', Local: 'Centro, Curitiba', Arquitetura: 'Antonia Carla', Fotos: 'Vini Moss' },
     texto:
-      'Obra de franquia responde a dois donos: quem abre a loja e quem cuida da marca. Dimensionamos elétrica e hidráulica para uma cafeteria em operação contínua e executamos o acabamento pelo manual da franquia, da iluminação em trilho à marcenaria sob medida.',
+      'Uma cafeteria de franquia no centro de Curitiba, sob os arcos de um edifício. A obra foi das instalações elétricas e hidráulicas ao acabamento, com iluminação em trilho, marcenaria sob medida e a comunicação visual da marca no salão e na fachada.',
     scope: ['Instalações elétricas e hidráulicas', 'Forro e iluminação em trilho', 'Pisos e revestimentos', 'Marcenaria sob medida', 'Fachada e comunicação visual'],
     gallery: [
       { src: '/ensaio/cafe-frente.jpg', alt: 'Salão da cafeteria com painel verde, letreiro luminoso e mesas de madeira' },
@@ -59,7 +59,7 @@ const todas = [
     type: 'Reforma e retrofit comercial',
     ficha: { Obra: 'Reforma e retrofit comercial', Local: 'Cidade Industrial, Curitiba', Arquitetura: 'Bárbara Avila', Fotos: 'Matheus Kaplun' },
     texto:
-      'A sede administrativa fica ao lado do depósito, com janela para ele. Retiramos o forro antigo de madeira, refizemos a elétrica e a rede de dados e recuperamos piso e cobertura. O forro acústico controla o ruído do salão, e o vermelho da marca ficou nas paredes da copa e da sala de reunião.',
+      'A nova sede administrativa da Ruffino fica ao lado do depósito, com janela para ele. Retiramos o forro antigo de madeira, refizemos a elétrica e a rede de dados e recuperamos piso e cobertura. O forro acústico controla o ruído do salão, e o vermelho da marca ficou nas paredes da copa e da sala de reunião.',
     scope: ['Demolições e fechamentos em alvenaria', 'Instalação elétrica nova e rede de dados', 'Revisão hidráulica e reparos na cobertura', 'Forro mineral acústico e drywall', 'Contrapiso, piso e pintura'],
     gallery: [
       { src: '/ensaio/ruffino-salao.jpg', alt: 'Centro administrativo da Ruffino em uso, com piso de madeira e forro modular' },
@@ -77,11 +77,11 @@ const todas = [
     featured: false,
     name: 'Apartamento 301',
     client: null,
-    positioning: 'Sala, cozinha e varanda num só ambiente, com marcenaria sob medida e luz embutida.',
+    positioning: 'Reforma de apartamento em Curitiba, com sala, cozinha e varanda num só ambiente, marcenaria sob medida e luz embutida.',
     type: 'Reforma residencial',
     ficha: { Obra: 'Reforma residencial completa', Local: 'Curitiba', Arquitetura: 'Luciana Cabanilhas' },
     texto:
-      'Integrar sala, cozinha e varanda pede que marcenaria, forro e iluminação sejam resolvidos juntos, ainda no projeto. Cada sanca, cada ponto de luz e cada encontro de material foi definido antes de começar o acabamento, etapa em que qualquer desvio fica à vista.',
+      'Sala, cozinha e varanda viraram um ambiente só. Para isso, marcenaria, forro e iluminação foram resolvidos juntos, ainda no projeto, e cada ponto de luz e cada encontro de material estava definido antes do acabamento.',
     scope: ['Integração entre sala, cozinha e varanda', 'Marcenaria sob medida', 'Forro com sanca e luz embutida', 'Pisos e revestimentos', 'Pintura geral'],
     gallery: [
       { src: '/ensaio/apto-sala.jpg', alt: 'Sala com painel marmorizado, luz embutida e varanda envidraçada' },
@@ -97,12 +97,12 @@ const todas = [
     featured: false,
     name: 'Apartamento Centro',
     client: null,
-    positioning: 'Um apartamento compacto no centro de Curitiba, resolvido do piso à marcenaria.',
+    positioning: 'Reforma completa de um apartamento compacto no centro de Curitiba, do piso à marcenaria.',
     type: 'Reforma residencial',
     // PENDENTE: arquitetura e fotografia desta obra.
     ficha: { Obra: 'Reforma residencial completa', Local: 'Centro, Curitiba' },
     texto:
-      'Em apartamento compacto, cada ambiente precisa ser resolvido por inteiro. Sala, dormitório e banheiro foram refeitos em conjunto, com piso novo em toda a área, iluminação embutida e marcenaria sob medida.',
+      'Reforma completa de um apartamento compacto no centro de Curitiba. Sala, dormitório e banheiro foram refeitos juntos, com piso novo em toda a área, iluminação embutida e marcenaria sob medida.',
     scope: ['Piso novo em toda a área', 'Sanca e iluminação embutida', 'Revestimento de parede no banheiro', 'Marcenaria sob medida', 'Pintura geral'],
     gallery: [
       { src: '/ensaio/centro-sala.jpg', alt: 'Sala com piso de madeira, sofá azul e janela com vista da cidade' },

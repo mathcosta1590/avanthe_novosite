@@ -15,7 +15,7 @@ export const site = {
   responsible: {
     name: 'Matheus Costa',
     title: 'Responsável técnico',
-    crea: 'CREA-PR PR-234653/D',
+    crea: 'CREA PR-234653/D',
   },
   whatsapp: {
     // Número em formato internacional, sem símbolos (usado no link wa.me).
@@ -96,34 +96,26 @@ export const services = [
   {
     slug: 'construcao-do-zero',
     title: 'Construção do zero',
-    short:
-      'Obra nova, residencial ou comercial. Cada etapa é executada pensando em como a construção vai se comportar daqui a dez anos, e não só no dia da entrega.',
     metaDescription:
-      'Construção residencial e comercial em Curitiba, pensada a partir de como a obra se comporta ao longo do tempo. Rigor de execução e responsabilidade técnica direta.',
+      'Construção de casas e espaços comerciais em Curitiba, por empreitada ou administração, com engenheiro responsável, ART e relatório toda semana.',
   },
   {
     slug: 'reforma-retrofit',
     title: 'Reformas e retrofits',
-    short:
-      'Reformar pede mais diagnóstico do que construir. Vistoriamos o imóvel antes do orçamento, e o escopo sai do que existe atrás das paredes.',
     metaDescription:
-      'Reforma e retrofit em Curitiba com diagnóstico técnico presencial, escopo definido em contrato, ART e seguro de obra emitidos antes da execução.',
+      'Reforma de casas, apartamentos, lojas e escritórios em Curitiba. Visita técnica antes do orçamento, por empreitada ou administração, com ART.',
   },
   {
     slug: 'regularizacao-tecnica',
     title: 'Regularização técnica',
-    short:
-      'Obra parada, sem projeto aprovado ou executada em desacordo. Assumimos a responsabilidade técnica e conduzimos projeto e alvará junto aos órgãos.',
     metaDescription:
-      'Regularização de obra em Curitiba: transição de responsabilidade técnica, memoriais, adequação de projeto e alvará junto a SMU, Sanepar e Copel.',
+      'Regularização de obra em Curitiba: troca de responsável técnico, memoriais, adequação de projeto e alvará na prefeitura, Sanepar e Copel.',
   },
   {
     slug: 'gestao-de-obras',
     title: 'Gestão de obras',
-    short:
-      'Você contrata quem executa e nós coordenamos: três orçamentos por compra relevante, um pagamento por mês e relatório toda semana.',
     metaDescription:
-      'Gestão de obras com três orçamentos por compra, pagamento mensal consolidado e relatório semanal de avanço físico previsto versus realizado.',
+      'Obra por administração em Curitiba: custo real com nota em seu nome, três cotações nas compras maiores e relatório com fotos toda semana.',
   },
 ];
 

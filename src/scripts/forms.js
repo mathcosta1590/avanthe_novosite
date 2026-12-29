@@ -304,12 +304,12 @@ const RETORNO = {
   recrutamento: {
     titulo: 'Recebemos sua mensagem.',
     texto:
-      'Ela foi para quem cuida das contratações na Rimani. Se o perfil encaixar em alguma frente, entramos em contato.',
+      'Ela foi para quem cuida das contratações na Rimani. Se houver uma vaga para o seu perfil, entramos em contato.',
   },
   fornecedores: {
     titulo: 'Recebemos sua mensagem.',
     texto:
-      'Ela foi para quem cuida de compras e fornecedores na Rimani. Se fizer sentido para alguma obra, entramos em contato.',
+      'Ela foi para quem cuida de compras e fornecedores na Rimani. Se servir para alguma obra, entramos em contato.',
   },
 };
 
@@ -344,7 +344,7 @@ function showSuccess(form, data, desviado) {
     const tipo = (data.get('tipo_servico') || '').toString().trim();
     const parts = ['Olá! Acabei de enviar o formulário no site da Rimani.'];
     if (nome) parts.push(`Meu nome é ${nome}.`);
-    if (tipo) parts.push(`Meu projeto é de ${tipo.toLowerCase()}.`);
+    if (tipo) parts.push(`Quero falar sobre ${tipo.toLowerCase()}.`);
     const base = whatsapp.dataset.whatsapp;
     whatsapp.setAttribute('href', `https://wa.me/${base}?text=${encodeURIComponent(parts.join(' '))}`);
   }

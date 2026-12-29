@@ -21,7 +21,7 @@ const updated = '29 de dezembro de 2026';
     <div class="legal">
       <h2>Quem somos</h2>
       <p>
-        A {site.name} (razão social {site.legalName}), CNPJ {site.cnpj}, com sede em {site.address.street}, {site.address.district},{' '}
+        A {site.name} (razão social {site.legalName}), CNPJ {site.cnpj}, com endereço em {site.address.street}, {site.address.district},{' '}
         {site.address.city} - {site.address.state}, é a controladora dos dados pessoais coletados
         neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).
       </p>
@@ -29,11 +29,11 @@ const updated = '29 de dezembro de 2026';
       <h2>Quais dados coletamos</h2>
       <p>
         Coletamos apenas os dados que você mesmo informa nos formulários do site, e dados técnicos
-        de navegação necessários para medir a eficácia das nossas campanhas.
+        de navegação necessários para medir o resultado das nossas campanhas.
       </p>
       <ul>
         <li>
-          <strong>Formulário de orçamento:</strong> nome, WhatsApp, e-mail, tipo de obra e
+          <strong>Formulário de orçamento:</strong> nome, WhatsApp, e-mail, serviço e
           mensagem.
         </li>
         <li>
@@ -146,6 +146,10 @@ const updated = '29 de dezembro de 2026';
     padding-bottom: 3.5rem;
   }
 
+  .legal p,
+  .legal li {
+    text-wrap: pretty;
+  }
   .legal p > *,
   .legal li {
     max-width: 68ch;
