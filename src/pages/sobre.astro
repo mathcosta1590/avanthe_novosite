@@ -4,7 +4,7 @@ import Simbolo from '../components/Simbolo.astro';
 import Seta from '../components/Seta.astro';
 import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
-// Retrato do Matheus: quando a foto chegar, preencher src e alt em site.responsible.retrato.
+// O retrato fica em site.responsible.retrato.
 const { name, title, crea, retrato } = site.responsible;
 
 /* História e princípios vêm do guia de marca, do briefing e da sequência de transição do Instagram. */
@@ -59,7 +59,7 @@ const PRINCIPIOS = [
 
         <h3>Quem responde pela obra</h3>
         <div class="quem">
-          {retrato ? <img src={retrato.src} alt={retrato.alt} loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
+          {retrato ? <img src={retrato.src} alt={retrato.alt} width="750" height="1000" loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
           <div>
             <strong>{name}</strong>
             <p>{title}<br />Engenheiro Civil, UFPR<br />{crea}</p>
@@ -128,6 +128,11 @@ const PRINCIPIOS = [
   .quem__vago {
     width: 100%;
     aspect-ratio: 4 / 5;
+  }
+
+  .quem img {
+    object-fit: cover;
+    object-position: 50% 0;
   }
 
   .quem__vago {

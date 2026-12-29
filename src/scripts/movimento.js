@@ -256,6 +256,22 @@ function indicesComFotos() {
   });
 }
 
+/* Com uma chave no atributo, vale por visita, e não por página aberta. */
+const lembrado = (chave) => {
+  try {
+    return !!chave && sessionStorage.getItem(`visto-${chave}`) === '1';
+  } catch {
+    return false;
+  }
+};
+const guardar = (chave) => {
+  try {
+    if (chave) sessionStorage.setItem(`visto-${chave}`, '1');
+  } catch {
+    /* Sem armazenamento, só repete na próxima página. */
+  }
+};
+
 /* Marca o elemento na primeira vez que ele aparece inteiro o bastante para ser lido. */
 function vistosUmaVez() {
   const alvos = document.querySelectorAll('[data-visto-uma-vez]');
@@ -266,11 +282,15 @@ function vistosUmaVez() {
       es.forEach((e) => {
         if (!e.isIntersecting) return;
         obs.unobserve(e.target);
+        guardar(e.target.dataset.vistoUmaVez);
         requestAnimationFrame(() => e.target.setAttribute('data-visto', ''));
       }),
     { threshold: 0.35 }
   );
-  alvos.forEach((el) => obs.observe(el));
+  alvos.forEach((el) => {
+    if (lembrado(el.dataset.vistoUmaVez)) el.setAttribute('data-ja-visto', '');
+    else obs.observe(el);
+  });
 }
 
 export function initMovimento() {

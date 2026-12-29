@@ -16,6 +16,7 @@ export const site = {
     name: 'Matheus Costa',
     title: 'Responsável técnico',
     crea: 'CREA PR-234653/D',
+    retrato: { src: '/equipe/matheus-costa.jpg', alt: 'Matheus Costa, engenheiro civil, de capacete branco numa obra' },
   },
   whatsapp: {
     // Número em formato internacional, sem símbolos (usado no link wa.me).

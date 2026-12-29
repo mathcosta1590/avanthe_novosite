@@ -3,6 +3,8 @@ import Simbolo from './Simbolo.astro';
 import { site, footerLinks } from '../data/site.js';
 
 const { bare = false } = Astro.props;
+/* O símbolo só se constrói no rodapé da home, uma vez por visita. Nas outras páginas fica parado. */
+const naHome = Astro.url.pathname === '/';
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +14,7 @@ const year = new Date().getFullYear();
       !bare && (
         <div class="site-footer__top">
           <div class="site-footer__brand">
-            <div class="site-footer__simbolo"><Simbolo /></div>
+            <div class="site-footer__simbolo"><Simbolo parado={!naHome} chave="rodape" /></div>
             <div class="site-footer__redes">
               <a
                 class="site-footer__social"

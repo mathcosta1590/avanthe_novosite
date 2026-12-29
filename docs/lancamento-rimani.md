@@ -18,7 +18,7 @@ Nada disto foi feito ainda. O branch `main` continua sendo o site da Avanthe.
 7. Search Console: cadastrar o domínio novo e usar a ferramenta de mudança de endereço. Manter os redirecionamentos por pelo menos um ano.
 8. Razão social em `src/data/site.js` quando a alteração contratual sair.
 
-- [ ] Retrato do Matheus na página Sobre (hoje mostra "Espaço do retrato"): preencher `retrato` em `site.responsible`.
+- [x] Retrato do Matheus na página Sobre (`retrato` em `site.responsible`).
 - [ ] Autorização da Ruffino para fotos com funcionários.
 - [ ] Enviar um pedido real por cada formulário no site publicado e confirmar que o aviso chega.
 - [ ] Abrir no iPhone (Safari) e num Android: menu, animação das etapas, formulário e botão do WhatsApp.

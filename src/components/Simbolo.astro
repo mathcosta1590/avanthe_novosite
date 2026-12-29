@@ -1,7 +1,7 @@
 ---
 /** O símbolo se constrói: as 14 linhas do arquivo oficial sobem uma a uma. Nada é redesenhado,
     cada camada é o mesmo arquivo com um recorte na inclinação da marca. */
-const { claro = false, alt = 'Construtora Rimani' } = Astro.props;
+const { claro = false, alt = 'Construtora Rimani', parado = false, chave = '' } = Astro.props;
 /* No arquivo, "rimani-simbolo" é a versão para fundo escuro e "-claro" a para fundo claro. */
 const src = `/marca/rimani-simbolo${claro ? '-claro' : ''}.webp`;
 const LINHAS = 14;
@@ -13,9 +13,9 @@ const linhas = Array.from({ length: LINHAS }, (_, i) => {
 });
 ---
 
-<span class="simbolo-vivo" role="img" aria-label={alt} data-visto-uma-vez>
+<span class="simbolo-vivo" role="img" aria-label={alt} data-visto-uma-vez={parado ? undefined : chave}>
   <img class="inteiro" src={src} alt="" width="246" height="163" />
-  {linhas.map((s) => <img class="linha" style={s} src={src} alt="" width="246" height="163" />)}
+  {!parado && linhas.map((s) => <img class="linha" style={s} src={src} alt="" width="246" height="163" />)}
 </span>
 
 <style>
@@ -40,7 +40,7 @@ const linhas = Array.from({ length: LINHAS }, (_, i) => {
     clip-path: var(--de);
   }
 
-  :global([data-vivo]) .inteiro {
+  :global([data-vivo]) [data-visto-uma-vez] .inteiro {
     visibility: hidden;
   }
 
@@ -51,5 +51,11 @@ const linhas = Array.from({ length: LINHAS }, (_, i) => {
   [data-visto] .linha {
     clip-path: var(--ate);
     transition: clip-path 0.6s calc(var(--i) * 45ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Já foi visto nesta visita: aparece pronto. */
+  [data-ja-visto] .linha {
+    clip-path: var(--ate);
+    transition: none;
   }
 </style>
