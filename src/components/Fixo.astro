@@ -1,0 +1,50 @@
+---
+/** Botão de orçamento fixo no canto. Sai de cena onde o convite já está na tela. */
+import Seta from './Seta.astro';
+import { whatsapp, alvoDeConversao } from '../data/site.js';
+const { mensagem = 'Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.' } = Astro.props;
+---
+
+<a class="fixo" href={whatsapp(mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="fixo" data-fixo>Solicite um orçamento <Seta /></a>
+
+<script>
+  const fixo = document.querySelector('[data-fixo]') as HTMLElement | null;
+  if (fixo && 'IntersectionObserver' in window) {
+    const visiveis = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+      fixo.toggleAttribute('data-fora', visiveis.size > 0);
+    });
+    document.querySelectorAll('.ordem, .fim, .site-footer').forEach((a) => io.observe(a));
+  }
+</script>
+
+<style>
+  .fixo {
+    position: fixed;
+    z-index: 20;
+    right: var(--gutter);
+    bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+    display: inline-flex;
+    gap: 0.9em;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--fixo-texto, var(--carbono));
+    background: var(--fixo, #ffffff);
+    box-shadow: 0 0 0 1px rgb(9 37 43 / 0.08);
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .fixo[data-tom='escuro'] {
+    color: var(--carbono);
+    background: var(--paper);
+  }
+
+  .fixo[data-fora] {
+    opacity: 0;
+    visibility: hidden;
+  }
+</style>

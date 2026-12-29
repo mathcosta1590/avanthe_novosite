@@ -47,10 +47,10 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
             </h2>
             <p class="lede lead__line">{lead.positioning}</p>
             <dl class="lead__facts">
-              {lead.facts.slice(0, 3).map((fact) => (
+              {Object.entries(lead.ficha).slice(0, 3).map(([label, value]) => (
                 <div>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>

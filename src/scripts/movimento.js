@@ -121,7 +121,7 @@ function linhasQueSobem() {
    passa embaixo. O botão fixo segue a mesma leitura. */
 function tomDoCabecalho() {
   const flutuantes = document.querySelectorAll('[data-cabecalho], [data-fixo]');
-  const faixas = [...document.querySelectorAll('main > section, .site-footer')];
+  const faixas = [...document.querySelectorAll('main > section, .pagina > section, .site-footer')];
   if (!flutuantes.length || !faixas.length) return;
 
   const escura = (el) => {
@@ -140,7 +140,7 @@ function tomDoCabecalho() {
       });
       if (faixa && escura(faixa)) el.setAttribute('data-tom', 'escuro');
       else el.removeAttribute('data-tom');
-      el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .ordem'));
+      el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .ordem, .abertura'));
     });
   };
   const pedir = () => {

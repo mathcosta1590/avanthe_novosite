@@ -1,7 +1,6 @@
 /** Conteúdo da página inicial. Só fatos já publicados ou do guia de marca. */
 export const home = {
   titulo: 'A leveza que só existe quando tudo está bem estruturado.',
-  whatsapp: 'Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.',
   servicos: { titulo: 'O que a Rimani faz' },
   engenheiro: {
     titulo: 'Responsabilidade não se terceiriza.',
@@ -12,5 +11,4 @@ export const home = {
   },
   metodo: { titulo: 'Toda obra segue a mesma ordem.', texto: 'Prazo é uma forma de respeito, e começa no planejamento.' },
   obras: { titulo: 'Obras' },
-  cta: { titulo: 'Vamos olhar a sua obra de perto.' },
 };

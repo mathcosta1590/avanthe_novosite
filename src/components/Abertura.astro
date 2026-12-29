@@ -1,0 +1,71 @@
+---
+/** Abertura das páginas internas: a foto inteira, sem corte, e o título embaixo. */
+const { src, alt, title, linha } = Astro.props;
+---
+
+<section class="abertura">
+  <img src={src} alt={alt} width="1800" height="1200" fetchpriority="high" />
+</section>
+<section class="titulo">
+  <h1>{title}</h1>
+  {linha && <p>{linha}</p>}
+</section>
+
+<style>
+  .abertura {
+    position: relative;
+    background: #0b0b0b;
+  }
+
+  .abertura img {
+    width: 100%;
+    height: auto;
+    animation: chega 1.6s var(--ease) both;
+  }
+
+  /* Só o topo escurece, para o menu ler sobre a foto. */
+  .abertura::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 11rem;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.42) 45%, transparent);
+    pointer-events: none;
+  }
+
+  .titulo {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: baseline;
+    padding: clamp(2rem, 3vw, 3rem) var(--gutter) 0;
+  }
+
+  .titulo h1 {
+    grid-column: 1 / span 6;
+    font-size: clamp(2.1rem, 3.6vw, 3.75rem);
+  }
+
+  .titulo p {
+    grid-column: 7 / -1;
+    max-width: 34ch;
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  @keyframes chega {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .titulo {
+      display: block;
+    }
+
+    .titulo p {
+      margin-top: 1rem;
+    }
+  }
+</style>

@@ -1,32 +1,39 @@
 ---
-import Seta from '../../components/Seta.astro';
+/** Página de obra: fotos primeiro, pouco texto, crédito de quem projetou e fotografou. */
+import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
-import MediaPlaceholder from '../../components/MediaPlaceholder.astro';
-import Listras from '../../components/Listras.astro';
+import Abertura from '../../components/Abertura.astro';
 import CtaSection from '../../components/CtaSection.astro';
+import Fixo from '../../components/Fixo.astro';
+import Seta from '../../components/Seta.astro';
 import { site } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
 
 export function getStaticPaths() {
-  // Só obras com texto validado viram página. As demais permanecem no índice
-  // do portfólio como registro em levantamento, sem página própria.
-  return projects
-    .filter((project) => project.status === 'complete')
-    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  const lista = projects.filter((p) => p.status === 'complete');
+  return lista.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, proxima: lista[(i + 1) % lista.length] },
+  }));
 }
 
-const { project } = Astro.props;
-const emObra = project.stage === 'andamento';
-// A primeira foto da galeria é a capa: abre a página, o card do portfólio e o
-// destaque da home. As demais ficam na galeria do fim.
-const cover = project.gallery[0] ?? null;
-const rest = project.gallery.slice(1);
-const others = projects.filter((p) => p.slug !== project.slug && p.status === 'complete');
+const { project, proxima } = Astro.props;
+const [capa, ...resto] = project.gallery;
+const fotos = await Promise.all(
+  resto.map(async (f) => {
+    const { width, height } = await sharp(`public${f.src}`).metadata();
+    return { ...f, width, height };
+  })
+);
+// De duas em duas, na mesma altura e sem corte. A que sobra fecha sozinha.
+const linhas = [];
+for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
 ---
 
 <Base
   title={project.name}
-  description={project.positioning ?? `${project.name}, obra da Construtora Rimani.`}
+  capa={true}
+  description={project.positioning}
   ogType="article"
   ogImage={`/og/obra-${project.slug}.jpg`}
   schema={{
@@ -40,241 +47,185 @@ const others = projects.filter((p) => p.slug !== project.slug && p.status === 'c
     image: new URL(`/og/obra-${project.slug}.jpg`, site.url).href,
   }}
 >
-  <article>
-    <header class="obra-hero section--carbono">
-      <Listras n={14} />
-      <div class="shell">
-        <span class="eyebrow">
-          {project.type}
-          {project.stage === 'andamento' && <span class="obra-hero__live">· obra em andamento</span>}
-        </span>
-        <h1 class="headline obra-hero__title">{project.name}</h1>
-        {project.positioning && <p class="lede obra-hero__lede">{project.positioning}</p>}
-      </div>
-    </header>
+  <div class="pagina">
+    <Abertura src={capa.src} alt={capa.alt} title={project.name} linha={project.positioning} />
 
-    {
-      project.facts.length > 0 && (
-        <section class="section section--tight">
-          <div class="shell">
-            <dl class="facts">
-              {project.facts.map((fact) => (
-                <div class="facts__item">
-                  <dt class="facts__label">{fact.label}</dt>
-                  <dd class="facts__value">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )
-    }
-
-    <section class="section">
-      <div class="shell">
-        <MediaPlaceholder
-          caption={project.name}
-          src={cover?.src}
-          alt={cover?.alt}
-          ratio="16 / 9"
-          pb={emObra}
-          priority={true}
-        />
-      </div>
+    <section class="ficha">
+      <dl>
+        {Object.entries(project.ficha).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p>{project.texto}</p>
     </section>
 
-    <section class="section section--tall">
-      <div class="shell obra">
-        <div class="obra__body" data-reveal-item>
-          {
-            project.challenge && (
-              <>
-                <h2 class="eyebrow">O desafio</h2>
-                <p class="subtitle obra__challenge">{project.challenge}</p>
-              </>
-            )
-          }
-          <div class="prose obra__text">
-            {project.body.map((paragraph) => <p>{paragraph}</p>)}
+    <section class="fotos">
+      {
+        linhas.map((linha) => (
+          <div>
+            {linha.map((f) => (
+              <img src={f.src} alt={f.alt} width={f.width} height={f.height} style={`--r:${(f.width / f.height).toFixed(4)}`} loading="lazy" />
+            ))}
           </div>
+        ))
+      }
+    </section>
+
+    <section class="escopo">
+      <h2 data-reveal-item>O que foi feito</h2>
+      <ul>{project.scope.map((item) => <li data-reveal-item>{item}</li>)}</ul>
+    </section>
+
+    <section class="proxima">
+      <a href={`/portfolio/${proxima.slug}`}>
+        <div>
+          <span>Próxima obra</span>
+          <h2>{proxima.name} <Seta /></h2>
         </div>
-
-        {
-          project.scope.length > 0 && (
-            <aside class="obra__aside">
-              <h2 class="obra__aside-title">Escopo executado</h2>
-              <ul class="obra__scope">
-                {project.scope.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </aside>
-          )
-        }
-      </div>
+        <img src={proxima.gallery[0].src} alt="" width="1800" height="1200" loading="lazy" />
+      </a>
     </section>
+  </div>
 
-    <section class="section">
-      <div class="shell galeria">
-        {
-          rest.length > 0
-            ? rest.map((image) => (
-                <MediaPlaceholder src={image.src} alt={image.alt} ratio="4 / 3" pb={emObra} />
-              ))
-            : [1, 2].map(() => <MediaPlaceholder caption={project.name} ratio="4 / 3" tone="petreo" />)
-        }
-      </div>
-    </section>
-
-    {
-      others.length > 0 && (
-        <section class="section section--tight">
-          <div class="shell">
-            <a class="link" href="/portfolio">
-              Ver todas as obras
-              <Seta class="link__arrow" />
-            </a>
-          </div>
-        </section>
-      )
-    }
-  </article>
-
-  <CtaSection
-    
-  />
+  <CtaSection />
+  <Fixo />
 </Base>
 
 <style>
-  .obra-hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(3.5rem, 9vw, 7rem) var(--space-xl);
-  }
-
-  .obra-hero__live {
-    color: var(--campo-texto);
-  }
-
-  .obra-hero .shell {
-    position: relative;
-  }
-
-  .obra-hero__title {
-    max-width: 16ch;
-  }
-
-  .obra-hero__lede {
-    margin-top: var(--space-l);
-    max-width: 52ch;
-  }
-
-  .facts {
+  .ficha,
+  .escopo,
+  .proxima a {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+  }
+
+  .ficha {
+    padding: clamp(2.5rem, 4vw, 4rem) var(--gutter) 0;
+  }
+
+  dl {
+    grid-column: 1 / span 5;
     margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    padding-block: 0.7rem;
     border-top: 1px solid var(--rule);
   }
 
-  .facts__item {
-    padding: var(--space-m) var(--space-m) var(--space-m) 0;
+  dl div:last-child {
     border-bottom: 1px solid var(--rule);
   }
 
-  .facts__item + .facts__item {
-    padding-left: var(--space-m);
-    border-left: 1px solid var(--rule);
-  }
-
-  .facts__label {
-    font-size: var(--step--1);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  dt {
     color: var(--legenda);
   }
 
-  .facts__value {
-    margin: var(--space-2xs) 0 0;
-    font-size: var(--step-2);
-    font-weight: 600;
-    letter-spacing: -0.025em;
+  dd {
+    margin: 0;
   }
 
-  .obra {
+  .ficha > p {
+    grid-column: 7 / span 5;
+    padding-top: 0.7rem;
+    color: var(--texto);
+  }
+
+  .fotos {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: var(--space-2xl);
-    align-items: start;
+    gap: var(--vao);
+    padding: clamp(4rem, 6vw, 6rem) var(--gutter) 0;
   }
 
-  .obra__challenge {
-    margin-top: var(--space-m);
-    max-width: 34ch;
+  .fotos > div {
+    display: flex;
+    gap: var(--vao);
   }
 
-  .obra__text {
-    margin-top: var(--space-l);
+  .fotos img {
+    flex: var(--r) 1 0;
+    min-width: 0;
+    height: auto;
+    align-self: start;
   }
 
-  .obra__aside {
-    padding-top: var(--space-s);
-    border-top: 2px solid var(--carbono);
+  .escopo {
+    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
   }
 
-  .obra__aside-title {
-    font-size: var(--step-0);
-    font-weight: 600;
+  .escopo h2 {
+    grid-column: 1 / span 5;
   }
 
-  .obra__scope {
-    margin: var(--space-m) 0 0;
+  .escopo ul {
+    grid-column: 7 / -1;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .obra__scope li {
-    padding: var(--space-xs) 0;
-    color: var(--texto);
+  .escopo li {
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .escopo li:last-child {
     border-bottom: 1px solid var(--rule);
   }
 
-  .galeria {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-m);
+  .proxima {
+    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
   }
 
-  /* Três por linha. Com cinco fotos, as duas primeiras abrem maiores. */
-  @media (min-width: 861px) {
-    .galeria {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
+  .proxima a {
+    align-items: end;
+    text-decoration: none;
+  }
 
-    .galeria > :global(*) {
-      grid-column: span 2;
-    }
+  .proxima a > div {
+    grid-column: 1 / span 5;
+  }
 
-    .galeria > :global(:first-child:nth-last-child(5)),
-    .galeria > :global(:first-child:nth-last-child(5) + *) {
-      grid-column: span 3;
-    }
+  .proxima span {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--legenda);
+  }
+
+  .proxima img {
+    grid-column: 7 / -1;
+    width: 100%;
+  }
+
+  .proxima h2 :global(svg) {
+    display: inline-block;
+    margin-left: 0.3em;
   }
 
   @media (max-width: 860px) {
-    .obra {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
+    .ficha,
+    .escopo,
+    .fotos > div,
+    .proxima a {
+      display: block;
     }
 
-    .facts {
-      grid-template-columns: 1fr 1fr;
+    .ficha > p,
+    .escopo ul {
+      margin-top: 2rem;
     }
 
-    .facts__item:nth-child(odd) {
-      padding-left: 0;
-      border-left: 0;
+    .fotos img + img {
+      margin-top: var(--vao);
+    }
+
+    .fotos img {
+      width: 100%;
+    }
+
+    .proxima img {
+      margin-top: 1.5rem;
     }
   }
 </style>

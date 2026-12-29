@@ -32,37 +32,19 @@ const todas = [
     featured: true,
     name: 'The Best Coffee',
     client: 'The Best Coffee',
-    positioning:
-      'Um ponto comercial entregue pronto para operar, da obra bruta ao balcão servindo o primeiro café.',
+    positioning: 'Uma loja no centro de Curitiba, do espaço bruto ao balcão pronto para servir.',
     type: 'Franquia comercial',
-    // PENDENTE: área e prazo desta obra.
-    facts: [
-      { label: 'Intervenção', value: 'Reforma comercial completa' },
-      { label: 'Segmento', value: 'Franquia de cafeteria' },
-      { label: 'Local', value: 'Curitiba' },
-      { label: 'Status', value: 'Concluída' },
-    ],
-    challenge:
-      'Obra de franquia tem um prazo que não é só do cliente. É o aluguel que já corre, a data de inauguração anunciada e um padrão de marca que a franqueadora não negocia. O ponto precisava sair de espaço bruto para cafeteria operando, sem que nenhum desses três cedesse.',
-    body: [
-      'Reforma completa de ponto comercial para a franquia The Best Coffee. As instalações elétricas e hidráulicas foram dimensionadas para o uso real de uma cafeteria, com os pontos de força que máquina de café, balcão refrigerado e cozinha exigem em operação contínua.',
-      'O acabamento seguiu o manual da marca: iluminação em trilho, revestimentos, marcenaria sob medida no balcão, nas mesas e nos bancos, e a comunicação visual de parede. O resultado é um ponto pronto para abrir na data combinada.',
-    ],
-    scope: [
-      'Instalações elétricas dimensionadas para operação de cafeteria',
-      'Instalações hidráulicas',
-      'Forro e iluminação em trilho',
-      'Revestimentos e pisos',
-      'Marcenaria sob medida do balcão, mesas e bancos',
-      'Comunicação visual e fachada no padrão da franquia',
-    ],
+    ficha: { Obra: 'Reforma comercial completa', Local: 'Centro, Curitiba', Arquitetura: 'Antonia Carla', Fotos: 'Vini Moss' },
+    texto:
+      'Obra de franquia responde a dois donos: quem abre a loja e quem cuida da marca. Dimensionamos elétrica e hidráulica para uma cafeteria em operação contínua e executamos o acabamento pelo manual da franquia, da iluminação em trilho à marcenaria sob medida.',
+    scope: ['Instalações elétricas e hidráulicas', 'Forro e iluminação em trilho', 'Pisos e revestimentos', 'Marcenaria sob medida', 'Fachada e comunicação visual'],
     gallery: [
       { src: '/ensaio/cafe-frente.jpg', alt: 'Salão da cafeteria com painel verde, letreiro luminoso e mesas de madeira' },
-      { src: '/ensaio/cafe-salao.jpg', alt: 'Vista do salão a partir da entrada, com balcão e marcenaria sob medida' },
       { src: '/ensaio/cafe-mural.jpg', alt: 'Parede com ilustração de ramos de café e iluminação em trilho' },
-      { src: '/ensaio/cafe-cozinha.jpg', alt: 'Cozinha com marcenaria, bancada preta e revestimento em azulejo' },
       { src: '/ensaio/cafe-canto.jpg', alt: 'Mesa junto ao painel verde e ao balcão refrigerado' },
+      { src: '/ensaio/cafe-cozinha.jpg', alt: 'Cozinha com marcenaria, bancada preta e revestimento em azulejo' },
       { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada da cafeteria sob os arcos do edifício' },
+      { src: '/ensaio/cafe-salao.jpg', alt: 'Vista do salão a partir da entrada, com balcão e marcenaria sob medida' },
     ],
   },
 
@@ -72,35 +54,19 @@ const todas = [
     featured: false,
     name: 'Comercial Ruffino',
     client: 'Ruffino',
-    positioning:
-      'Um galpão dos anos 70, décadas sem uso, virou o centro administrativo da Ruffino em sete semanas.',
+    positioning: 'A nova sede administrativa da Ruffino, refeita da instalação elétrica ao forro acústico.',
     type: 'Reforma e retrofit comercial',
-    facts: [
-      { label: 'Área', value: '300+ m²' },
-      { label: 'Intervenção', value: 'Retrofit comercial completo' },
-      { label: 'Prazo', value: '7 semanas' },
-      { label: 'Ocupação', value: '20+ colaboradores' },
-    ],
-    challenge:
-      'Um galpão com mais de 30 anos, décadas sem uso, e um prazo que não deixava margem para erro. Nem tudo estava visível antes da obra abrir: o escopo real só se definiu com o diagnóstico em campo, não com um orçamento à distância.',
-    body: [
-      'Um galpão dos anos 70, décadas sem uso, virou o centro administrativo da Ruffino em sete semanas. Mais de 300 m² completamente refeitos: elétrica nova do zero, com troca de quadro e disjuntores; hidráulica revisada; infraestrutura de TI com cabeamento CAT6; forro modular com lã de rocha para conforto acústico; contrapiso, piso e pintura renovados por completo.',
-      'O resultado é um espaço pronto para mais de 20 colaboradores trabalharem todos os dias, num prazo que não deixava margem para erro.',
-    ],
-    scope: [
-      'Elétrica nova do zero, com troca de quadro e disjuntores',
-      'Hidráulica revisada',
-      'Infraestrutura de TI com cabeamento CAT6',
-      'Forro modular com lã de rocha para conforto acústico',
-      'Contrapiso, piso e pintura renovados por completo',
-    ],
+    ficha: { Obra: 'Reforma e retrofit comercial', Local: 'Cidade Industrial, Curitiba', Arquitetura: 'Bárbara Avila', Fotos: 'Matheus Kaplun' },
+    texto:
+      'A sede administrativa fica ao lado do depósito, com janela para ele. Retiramos o forro antigo de madeira, refizemos a elétrica e a rede de dados e recuperamos piso e cobertura. O forro acústico controla o ruído do salão, e o vermelho da marca ficou nas paredes da copa e da sala de reunião.',
+    scope: ['Demolições e fechamentos em alvenaria', 'Instalação elétrica nova e rede de dados', 'Revisão hidráulica e reparos na cobertura', 'Forro mineral acústico e drywall', 'Contrapiso, piso e pintura'],
     gallery: [
       { src: '/ensaio/ruffino-salao.jpg', alt: 'Centro administrativo da Ruffino em uso, com piso de madeira e forro modular' },
       { src: '/ensaio/ruffino-recepcao.jpg', alt: 'Escritório com painel ripado e janela para o depósito' },
-      { src: '/ensaio/ruffino-copa.jpg', alt: 'Copa e parede vermelha ao lado das janelas' },
       { src: '/ensaio/ruffino-mesa.jpg', alt: 'Sala de reunião com painel ripado e parede vermelha' },
-      { src: '/ensaio/ruffino-refeitorio.jpg', alt: 'Refeitório com janelas nos dois lados' },
+      { src: '/ensaio/ruffino-copa.jpg', alt: 'Copa e parede vermelha ao lado das janelas' },
       { src: '/ensaio/ruffino-vestiario.jpg', alt: 'Vestiário com linha de luz no teto e portas brancas' },
+      { src: '/ensaio/ruffino-refeitorio.jpg', alt: 'Refeitório com janelas nos dois lados' },
     ],
   },
 
@@ -110,27 +76,12 @@ const todas = [
     featured: false,
     name: 'Apartamento 301',
     client: null,
-    positioning:
-      'Um apartamento entregue no ponto de morar, com marcenaria sob medida e iluminação desenhada ambiente a ambiente.',
+    positioning: 'Sala, cozinha e varanda num só ambiente, com marcenaria sob medida e luz embutida.',
     type: 'Reforma residencial',
-    // PENDENTE: área e prazo desta obra.
-    facts: [
-      { label: 'Intervenção', value: 'Reforma residencial completa' },
-      { label: 'Local', value: 'Curitiba' },
-      { label: 'Status', value: 'Concluída' },
-    ],
-    challenge:
-      'Integrar sala, cozinha e varanda num só ambiente contínuo exige que marcenaria, forro e iluminação sejam pensados juntos desde o começo. Cada sanca, cada ponto de luz e cada encontro de material precisa estar resolvido em projeto, porque em acabamento desse nível o erro aparece.',
-    body: [
-      'Reforma residencial completa, com integração entre sala, cozinha e varanda. A obra incluiu marcenaria sob medida em todos os ambientes, forro com sanca e iluminação embutida, revestimentos e pintura geral.',
-    ],
-    scope: [
-      'Integração entre sala, cozinha e varanda',
-      'Marcenaria sob medida',
-      'Forro com sanca e iluminação embutida',
-      'Revestimentos e pisos',
-      'Pintura geral',
-    ],
+    ficha: { Obra: 'Reforma residencial completa', Local: 'Curitiba', Arquitetura: 'Luciana Cabanilhas' },
+    texto:
+      'Integrar sala, cozinha e varanda pede que marcenaria, forro e iluminação sejam resolvidos juntos, ainda no projeto. Cada sanca, cada ponto de luz e cada encontro de material foi definido antes de começar o acabamento, etapa em que qualquer desvio fica à vista.',
+    scope: ['Integração entre sala, cozinha e varanda', 'Marcenaria sob medida', 'Forro com sanca e luz embutida', 'Pisos e revestimentos', 'Pintura geral'],
     gallery: [
       { src: '/ensaio/apto-sala.jpg', alt: 'Sala com painel marmorizado, luz embutida e varanda envidraçada' },
       { src: '/ensaio/apto-cozinha.jpg', alt: 'Cozinha com ilha, marcenaria clara e metais dourados' },
@@ -145,27 +96,13 @@ const todas = [
     featured: false,
     name: 'Apartamento Centro',
     client: null,
-    positioning:
-      'Um apartamento no centro de Curitiba entregue pronto para morar, do piso à marcenaria.',
+    positioning: 'Um apartamento compacto no centro de Curitiba, resolvido do piso à marcenaria.',
     type: 'Reforma residencial',
-    // PENDENTE: área e prazo desta obra.
-    facts: [
-      { label: 'Intervenção', value: 'Reforma residencial completa' },
-      { label: 'Local', value: 'Centro, Curitiba' },
-      { label: 'Status', value: 'Concluída' },
-    ],
-    challenge:
-      'Um apartamento compacto, onde cada ambiente precisava ser resolvido por inteiro: piso, iluminação, revestimento e marcenaria entregues em conjunto, sem sobra de acabamento pela metade.',
-    body: [
-      'Reforma residencial completa em apartamento no centro de Curitiba. Sala, dormitório e banheiro refeitos, com piso novo em toda a área, iluminação embutida, revestimento de parede no banheiro e marcenaria sob medida.',
-    ],
-    scope: [
-      'Piso novo em toda a área',
-      'Iluminação embutida e sanca',
-      'Revestimento de parede no banheiro',
-      'Marcenaria sob medida',
-      'Pintura geral',
-    ],
+    // PENDENTE: arquitetura e fotografia desta obra.
+    ficha: { Obra: 'Reforma residencial completa', Local: 'Centro, Curitiba' },
+    texto:
+      'Em apartamento compacto, cada ambiente precisa ser resolvido por inteiro. Sala, dormitório e banheiro foram refeitos em conjunto, com piso novo em toda a área, iluminação embutida e marcenaria sob medida.',
+    scope: ['Piso novo em toda a área', 'Sanca e iluminação embutida', 'Revestimento de parede no banheiro', 'Marcenaria sob medida', 'Pintura geral'],
     gallery: [
       { src: '/ensaio/centro-sala.jpg', alt: 'Sala com piso de madeira, sofá azul e janela com vista da cidade' },
       { src: '/ensaio/centro-aparador.jpg', alt: 'Sala com sofá azul e aparador de madeira' },

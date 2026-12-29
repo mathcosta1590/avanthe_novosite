@@ -2,12 +2,13 @@
 /** Página inicial. Referências: Bauzeit, Suna e Overlap. Fotos só dos ensaios em /ensaio. */
 import Base from '../layouts/Base.astro';
 import Seta from '../components/Seta.astro';
+import CtaSection from '../components/CtaSection.astro';
+import Fixo from '../components/Fixo.astro';
 import { METODO } from '../data/metodo.js';
 import { home } from '../data/home.js';
 import { projects } from '../data/projects.js';
-import { services, whatsapp, alvoDeConversao } from '../data/site.js';
+import { services } from '../data/site.js';
 
-const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', 'data-conversao': alvoDeConversao };
 const porSlug = (slug) => projects.find((p) => p.slug === slug);
 /** Fotos em 3:2, o formato original dos ensaios. */
 const obras = [
@@ -122,28 +123,9 @@ const palavras = home.titulo.split(' ');
     </div>
   </section>
 
-  <section class="fim">
-    <h2 data-reveal-item>{home.cta.titulo}</h2>
-    <p data-reveal-item>Conte o que você precisa construir ou reformar. Um engenheiro responde em até um dia útil.</p>
-    <a class="fim__botao" {...wa} data-origem="cta">Solicite um orçamento <Seta /></a>
-  </section>
-
-  <a class="fixo" {...wa} data-origem="fixo" data-fixo>Solicite um orçamento <Seta /></a>
+  <CtaSection />
+  <Fixo />
 </Base>
-
-<script>
-  // O botão fixo sai de cena onde o convite já está na tela.
-  const fixo = document.querySelector('[data-fixo]') as HTMLElement | null;
-  const alvos = document.querySelectorAll('.ordem, .fim, .site-footer');
-  if (fixo && 'IntersectionObserver' in window) {
-    const visiveis = new Set<Element>();
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
-      fixo.toggleAttribute('data-fora', visiveis.size > 0);
-    });
-    alvos.forEach((a) => io.observe(a));
-  }
-</script>
 
 <style>
   section {
@@ -540,69 +522,6 @@ const palavras = home.titulo.split(' ');
     transform: translate(4px, -4px);
   }
 
-  /* ---------- convite ---------- */
-  .fim {
-    color: var(--fim-texto);
-    background: var(--fim-fundo);
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    align-items: start;
-    margin-top: clamp(5rem, 9vw, 9rem);
-    padding: clamp(2rem, 4vw, 4rem) var(--lado) clamp(5rem, 8vw, 8rem);
-    border-top: 1px solid var(--rule);
-  }
-
-  .fim h2 {
-    grid-column: 1 / span 6;
-  }
-
-  .fim p {
-    grid-column: 7 / span 3;
-    max-width: 30ch;
-    text-wrap: balance;
-    color: inherit;
-  }
-
-  .fim__botao,
-  .fixo {
-    display: inline-flex;
-    gap: 0.9em;
-    align-items: center;
-    padding: 0.95rem 1.15rem;
-    font-size: 1rem;
-    line-height: 1;
-    text-decoration: none;
-  }
-
-  .fim__botao {
-    grid-column: 10 / -1;
-    justify-self: end;
-    color: var(--fim-botao-texto);
-    background: var(--fim-botao);
-  }
-
-  .fixo {
-    position: fixed;
-    z-index: 20;
-    right: var(--gutter);
-    bottom: clamp(1.25rem, 2.6vw, 2.25rem);
-    color: var(--fixo-texto, var(--carbono));
-    background: var(--fixo, #ffffff);
-    box-shadow: 0 0 0 1px rgb(9 37 43 / 0.08);
-    transition: opacity 0.3s, visibility 0.3s;
-  }
-
-  .fixo[data-tom='escuro'] {
-    color: var(--carbono);
-    background: var(--paper);
-  }
-
-  .fixo[data-fora] {
-    opacity: 0;
-    visibility: hidden;
-  }
-
   @media (max-width: 860px) {
     .capa__texto {
       display: flex;
@@ -631,8 +550,7 @@ const palavras = home.titulo.split(' ');
     }
 
     .rimani,
-    .faz,
-    .fim {
+    .faz {
       display: block;
     }
 
@@ -709,10 +627,6 @@ const palavras = home.titulo.split(' ');
 
     .faz h2 {
       margin-bottom: 1.5rem;
-    }
-
-    .fim p {
-      margin: 1.25rem 0 2rem;
     }
   }
 

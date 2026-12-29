@@ -31,13 +31,7 @@ export const serviceContent = {
   },
 
   'reforma-retrofit': {
-    // Uma foto por frente, em retrato, na coluna ao lado do texto. As páginas
-    // de serviço eram as únicas do site sem imagem nenhuma.
-    foto: {
-      src: '/servicos/reforma-retrofit.jpg',
-      alt: 'Salão da cafeteria The Best Coffee, com a parede viva e o balcão, obra entregue pela Rimani.',
-      obra: { slug: 'the-best-coffee', nome: 'The Best Coffee', tipo: 'Franquia comercial' },
-    },
+    // A página própria está em src/pages/reforma-retrofit.astro. O cronograma é usado na landing.
     /*
      * PENDENTE DE VALIDAÇÃO: estes prazos são a média do setor para um
      * apartamento de porte médio, não medições de obra da Rimani. Matheus
@@ -59,21 +53,6 @@ export const serviceContent = {
         { nome: 'Limpeza fina e entrega', de: 11.5, ate: 12 },
       ],
     },
-    aside: {
-      title: 'Reforma em condomínio',
-      items: [
-        'Aprovação de síndico',
-        'Adequação a horários e regras do prédio',
-        'Documentação técnica exigida pela administração',
-      ],
-    },
-    title: 'Reformas e retrofits',
-    lede: 'Toda reforma começa com uma pergunta: existe projeto do imóvel, ou não?',
-    body: [
-      'Toda reforma começa com uma pergunta: existe projeto do imóvel, ou não? A partir disso, fazemos um alinhamento sempre presencial, verificando o estado real da estrutura, possíveis patologias, falhas construtivas e as alterações necessárias para acomodar o que o cliente precisa. É esse diagnóstico em campo, e não um orçamento à distância, que define o escopo real da obra.',
-      'Reformar é diferente de construir do zero: você não sabe exatamente o que existe atrás de cada parede até abrir a obra. Foi assim na Ruffino, um galpão com mais de 30 anos, em que nem tudo estava visível antes da execução começar. É essa imprevisibilidade natural que exige experiência real, não teoria, para conduzir a obra sem que o imprevisto vire atraso ou custo fora de controle.',
-      'Depois do diagnóstico, apresentamos uma proposta comercial com valores, prazo e escopo definidos com clareza, o que está incluso e o que não está. Avançando, formalizamos contrato, emitimos a ART e contratamos o seguro de obra antes do início da execução.',
-    ],
   },
 
   'regularizacao-tecnica': {
@@ -82,7 +61,7 @@ export const serviceContent = {
     foto: {
       src: '/servicos/regularizacao-tecnica.jpg',
       alt: 'Salão administrativo da Ruffino depois do retrofit.',
-      obra: { slug: 'reforma-comercial-ruffino', nome: 'Comercial Ruffino', tipo: 'Galpão de mais de 30 anos' },
+      obra: { slug: 'reforma-comercial-ruffino', nome: 'Comercial Ruffino', tipo: 'Reforma e retrofit comercial' },
     },
     aside: {
       title: 'Cenários que atendemos',
