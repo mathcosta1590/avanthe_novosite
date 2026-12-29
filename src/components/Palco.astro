@@ -8,7 +8,10 @@
  * leitor de tela e busca. A troca de foto fica em movimento.js e global.css.
  */
 import Seta from './Seta.astro';
-const { itens, titulo, nivel = 'h2' } = Astro.props;
+import { TELA_CHEIA } from '../data/fotos.js';
+// abre: o índice é a primeira coisa da página, então a primeira foto carrega na hora.
+const { itens, titulo, nivel = 'h2', abre = false } = Astro.props;
+const carga = (i) => (abre && i === 0 ? { loading: 'eager', fetchpriority: 'high' } : { loading: 'lazy' });
 const Titulo = nivel;
 const Nome = nivel === 'h1' ? 'h2' : 'h3';
 ---
@@ -16,14 +19,14 @@ const Nome = nivel === 'h1' ? 'h2' : 'h3';
 <section class="abertura palco" data-indice>
   <Titulo class="palco__titulo">{titulo}</Titulo>
   <div class="palco__fotos" data-fotos aria-hidden="true">
-    {itens.map((o, i) => <img src={o.foto} alt="" width="1800" height="1200" loading="lazy" data-ativo={i === 0 ? '' : undefined} />)}
+    {itens.map((o, i) => <img src={o.foto} alt="" width="1800" height="1200" sizes={TELA_CHEIA} {...carga(i)} data-ativo={i === 0 ? '' : undefined} />)}
   </div>
   <ol>
     {
       itens.map((o, i) => (
         <li data-ativo={i === 0 ? '' : undefined}>
           <a href={o.href}>
-            <img src={o.foto} alt="" width="1800" height="1200" loading="lazy" />
+            <img src={o.foto} alt="" width="1800" height="1200" sizes={TELA_CHEIA} {...carga(i)} />
             <div class="texto">
               <Nome class="nome">{o.nome} <Seta /></Nome>
               <p class="resumo">{o.resumo ?? o.linha}</p>

@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "fotos": "node scripts/fotos.mjs",
     "test": "node testes/triagem.test.mjs"
   },
   "dependencies": {

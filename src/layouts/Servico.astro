@@ -7,7 +7,7 @@
  */
 import Base from './Base.astro';
 import Seta from '../components/Seta.astro';
-import { services, whatsapp, alvoDeConversao } from '../data/site.js';
+import { site, services, whatsapp, alvoDeConversao } from '../data/site.js';
 import { servicos } from '../data/services-content.js';
 import { projects } from '../data/projects.js';
 
@@ -17,7 +17,20 @@ const meta = services.find((s) => s.slug === slug);
 const obra = projects.find((p) => p.slug === c.foto.obra);
 ---
 
-<Base title={meta.title} description={meta.metaDescription}>
+<Base
+  title={meta.metaTitle}
+  description={meta.metaDescription}
+  ogImage={`/og/${slug}.jpg`}
+  caminho={[[meta.title, `/${slug}`]]}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: meta.title,
+    description: meta.metaDescription,
+    provider: { '@id': `${site.url}/#empresa` },
+    areaServed: { '@type': 'City', name: 'Curitiba' },
+  }}
+>
   <div class="pagina">
     <section class="par">
       <div class="par__lado">

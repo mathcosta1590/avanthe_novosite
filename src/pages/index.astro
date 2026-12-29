@@ -7,6 +7,7 @@ import { servicos } from '../data/services-content.js';
 import Seta from '../components/Seta.astro';
 import Fixo from '../components/Fixo.astro';
 import { METODO } from '../data/metodo.js';
+import { versoes } from '../data/fotos.js';
 import { home } from '../data/home.js';
 import { projects } from '../data/projects.js';
 import { services } from '../data/site.js';
@@ -26,11 +27,11 @@ const palavras = home.titulo.split(' ');
   <section class="capa">
     <picture>
       {/* No celular entra uma foto vertical do mesmo escritório. */}
-      <source media="(max-width: 900px) and (orientation: portrait)" srcset="/home/ruffino-capa-celular.jpg" width="1440" height="2160" />
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset={versoes('/home/ruffino-capa-celular.jpg')} sizes="max(100vw, 67vh)" width="1440" height="2160" />
       <img
       class="capa__foto"
       src="/home/ruffino-capa.jpg"
-      srcset="/home/ruffino-capa-md.jpg 1400w, /home/ruffino-capa.jpg 2560w"
+      srcset={versoes('/home/ruffino-capa.jpg')}
       sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
       alt="Escritório da Ruffino em uso, com piso de madeira, parede vermelha e forro novo"
       width="2560"

@@ -8,7 +8,7 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
 
 <div class="pf">
   <section class="abertura foto" data-metade>
-    <img class="entra-na-faixa" src={foto} alt={alt} width="1200" height="1800" fetchpriority="high" style={`object-position:${foco}`} />
+    <img class="entra-na-faixa" src={foto} alt={alt} width="1200" height="1800" sizes="(min-width: 901px) max(50vw, 67vh), 100vw" fetchpriority="high" style={`object-position:${foco}`} />
     <div class="foto__pe">
       <h1>{title}</h1>
       <slot name="apoio" />

@@ -28,7 +28,7 @@ export function GET() {
 ${routes
   .map(
     (route) => `  <url>
-    <loc>${site.url}${route.path === '/' ? '' : route.path}</loc>
+    <loc>${site.url}${route.path === '/' ? '/' : `${route.path}/`}</loc>
     <lastmod>${today}</lastmod>
     <priority>${route.priority}</priority>
   </url>`
