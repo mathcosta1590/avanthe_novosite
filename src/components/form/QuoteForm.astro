@@ -42,29 +42,26 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
   <Honeypot />
   <HiddenContext />
 
-  <Field idPrefix={idPrefix} name="nome" validate="name" label="Nome" required autocomplete="name" placeholder="Seu nome completo" />
+  <Field idPrefix={idPrefix} name="nome" validate="name" label="Nome" required autocomplete="name" />
 
-  <div class="form__row">
-    <Field
-      idPrefix={idPrefix}
-      name="telefone"
-      label="WhatsApp"
-      type="tel"
-      required
-      validate="phone"
-      autocomplete="tel"
-      placeholder="(41) 90000-0000"
-    />
-    <Field
-      idPrefix={idPrefix}
-      name="email"
-      label="E-mail"
-      type="email"
-      required
-      autocomplete="email"
-      placeholder="voce@empresa.com.br"
-    />
-  </div>
+  <Field
+    idPrefix={idPrefix}
+    name="telefone"
+    label="WhatsApp"
+    type="tel"
+    required
+    validate="phone"
+    autocomplete="tel"
+  />
+
+  <Field
+    idPrefix={idPrefix}
+    name="email"
+    label="E-mail"
+    type="email"
+    required
+    autocomplete="email"
+  />
 
   <Field idPrefix={idPrefix} name="tipo_servico" label="Tipo de obra" type="select" required options={serviceOptions} />
 
@@ -77,7 +74,7 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
     misroute={true}
   />
 
-  <button type="submit" class="btn form__submit">Solicitar orçamento</button>
+  <button type="submit" class="btn form__submit">Enviar</button>
   <p class="form__status" role="status" aria-live="polite" data-form-status></p>
 </form>
 

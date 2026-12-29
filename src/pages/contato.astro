@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import PaginaFormulario from '../components/form/PaginaFormulario.astro';
 import QuoteForm from '../components/form/QuoteForm.astro';
 import FormRuntime from '../components/form/FormRuntime.astro';
-import Seta from '../components/Seta.astro';
 import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 ---
 
@@ -13,29 +12,26 @@ import { site, whatsapp, alvoDeConversao } from '../data/site.js';
   ogImage="/og/contato.jpg"
 >
   <div class="pagina">
-    <PageHero title="Contato" lede="Conte o que você quer fazer. Um engenheiro responde em até um dia útil." />
+    <PaginaFormulario title="Contato" lede="Conte o que você quer fazer. Um engenheiro responde em até um dia útil.">
+      <QuoteForm />
 
-    <section class="formulario">
-      <div>
-        <QuoteForm />
-      </div>
-
-      <aside>
-        <h2>Prefere conversar?</h2>
-        <p>
-          <a class="chamada" href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="contato">WhatsApp {site.whatsapp.display} <Seta /></a>
-        </p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <h2>Onde estamos</h2>
-        <p>
-          {site.address.street}<br />
-          {site.address.district}, {site.address.city} - {site.address.state}
-        </p>
-        <h2>Outros assuntos</h2>
-        <p><a href="/recrutamento">Trabalhe conosco</a></p>
-        <p><a href="/fornecedores">Fornecedor parceiro</a></p>
-      </aside>
-    </section>
+      <dl slot="apoio">
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="contato">{site.whatsapp.display}</a></dd>
+        </div>
+        <div><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div>
+          <dt>Endereço</dt>
+          <dd>{site.address.street}<br />{site.address.district}, {site.address.city} - {site.address.state}</dd>
+        </div>
+        <div>
+          <dt>Vagas</dt>
+          <dd><a href="/recrutamento">Trabalhe conosco</a></dd>
+        </div>
+        <div><dt>Compras</dt><dd><a href="/fornecedores">Fornecedor parceiro</a></dd></div>
+      </dl>
+    </PaginaFormulario>
   </div>
 
   <FormRuntime />

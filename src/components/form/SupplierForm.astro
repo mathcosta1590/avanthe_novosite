@@ -20,22 +20,20 @@ import SuccessOverlay from './SuccessOverlay.astro';
   <input type="hidden" name="form-name" value="fornecedores" />
   <Honeypot />
 
-  <Field name="empresa" label="Nome da empresa" required autocomplete="organization" />
+  <Field name="empresa" label="Empresa" required autocomplete="organization" />
 
-  <div class="form__row">
-    <Field name="nome" validate="name" label="Contato responsável" required autocomplete="name" />
-    <Field
-      name="contato"
-      label="Telefone ou e-mail"
-      required
-      validate="contact"
-      placeholder="(41) 90000-0000 ou contato@empresa.com.br"
-    />
-  </div>
+  <Field name="nome" validate="name" label="Responsável" required autocomplete="name" />
+
+  <Field
+    name="contato"
+    label="Telefone ou e-mail"
+    required
+    validate="contact"
+  />
 
   <Field
     name="categoria"
-    label="Categoria de fornecimento"
+    label="Categoria"
     type="select"
     required
     options={[
@@ -52,11 +50,11 @@ import SuccessOverlay from './SuccessOverlay.astro';
     ]}
   />
 
-  <Field name="cnpj" label="CNPJ" placeholder="00.000.000/0000-00" />
+  <Field name="cnpj" label="CNPJ" />
 
   <Field
     name="mensagem"
-    label="O que sua empresa fornece"
+    label="O que fornece"
     type="textarea"
     cliente={true}
     placeholder="Linha de produtos ou serviços, região de atendimento, prazo médio de entrega."

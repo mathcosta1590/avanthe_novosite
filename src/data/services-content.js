@@ -1,8 +1,14 @@
-/** Conteúdo das quatro páginas de serviço. O desenho está em layouts/Servico.astro. */
+/**
+ * Conteúdo das quatro páginas de serviço.
+ *
+ * As quatro têm a mesma estrutura, de propósito (layouts/Servico.astro): foto com
+ * a obra identificada, título, dois parágrafos e quatro itens. Só o texto muda.
+ */
 
 export const servicos = {
   'construcao-do-zero': {
-    // Sem foto até haver uma obra do zero concluída e fotografada.
+    // Trocar pela foto de uma obra do zero quando houver uma concluída.
+    foto: { src: '/ensaio/apto-varanda.jpg', alt: 'Varanda do Apartamento 301, com bancada clara e vista da cidade', obra: 'apartamento-301' },
     linha: 'Uma casa boa se mede anos depois da entrega.',
     titulo: ['Falha escondida', 'custa caro depois.'],
     texto: [
@@ -11,38 +17,28 @@ export const servicos = {
     ],
     lista: {
       titulo: 'Onde olhamos primeiro',
-      itens: ['Amarração entre alvenaria e estrutura', 'Impermeabilização', 'Traço e aditivos da argamassa', 'Elétrica dimensionada para o uso real', 'Compatibilização dos projetos antes de começar'],
+      itens: ['Amarração entre alvenaria e estrutura', 'Impermeabilização', 'Elétrica dimensionada para o uso real', 'Compatibilização dos projetos antes de começar'],
     },
     mensagem: 'Olá! Vim pelo site da Rimani e quero um orçamento para construir.',
   },
 
   'reforma-retrofit': {
-    foto: { src: '/ensaio/apto-sala.jpg', alt: 'Sala do Apartamento 301 depois da reforma, com painel marmorizado, luz embutida e varanda envidraçada' },
+    foto: { src: '/ensaio/apto-sala.jpg', alt: 'Sala do Apartamento 301 depois da reforma, com painel marmorizado, luz embutida e varanda envidraçada', obra: 'apartamento-301' },
     linha: 'Toda reforma começa por entender o que já existe.',
     titulo: ['Primeiro a visita,', 'depois o orçamento.'],
     texto: [
       'Ninguém sabe exatamente o que há atrás de uma parede até abri-la. Por isso vamos ao imóvel antes de falar em preço: olhamos a estrutura, as instalações e os sinais de problema antigo, e conferimos o que o projeto diz com o que foi construído.',
       'Desse diagnóstico sai uma proposta com escopo, prazo e valor definidos, e com o que não está incluso escrito também. O contrato, a ART e o seguro da obra ficam prontos antes do primeiro dia de trabalho.',
     ],
-    frentes: [
-      {
-        titulo: 'Casas e apartamentos',
-        texto: 'Do piso à marcenaria. Em condomínio, cuidamos também da aprovação do síndico, dos horários do prédio e da documentação que a administração pede.',
-        foto: { src: '/ensaio/apto-cozinha.jpg', alt: 'Cozinha do Apartamento 301, com ilha clara e metais dourados' },
-        obra: 'apartamento-301',
-      },
-      {
-        titulo: 'Lojas e escritórios',
-        texto: 'Instalações dimensionadas para o uso real do espaço e etapas planejadas em torno da data em que você precisa abrir.',
-        foto: { src: '/ensaio/cafe-mural.jpg', alt: 'Salão da The Best Coffee, com parede ilustrada e mesas de madeira' },
-        obra: 'the-best-coffee',
-      },
-    ],
+    lista: {
+      titulo: 'O que reformamos',
+      itens: ['Casas e apartamentos, do piso à marcenaria', 'Lojas e escritórios, em torno da data de abertura', 'Instalações elétricas e hidráulicas', 'Condomínios, com a papelada do prédio'],
+    },
     mensagem: 'Olá! Vim pelo site da Rimani e quero um orçamento de reforma.',
   },
 
   'regularizacao-tecnica': {
-    foto: { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada em arcos de um edifício no centro de Curitiba' },
+    foto: { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada em arcos de um edifício no centro de Curitiba, com a cafeteria The Best Coffee', obra: 'the-best-coffee' },
     linha: 'Cada obra irregular começa de um ponto diferente.',
     titulo: ['Primeiro, saber', 'em que pé está.'],
     texto: [
@@ -57,18 +53,16 @@ export const servicos = {
   },
 
   'gestao-de-obras': {
-    foto: { src: '/ensaio/ruffino-reuniao.jpg', alt: 'Sala de reunião da Ruffino, com painel ripado e parede vermelha' },
+    foto: { src: '/ensaio/ruffino-reuniao.jpg', alt: 'Sala de reunião da Ruffino, com painel ripado e parede vermelha', obra: 'reforma-comercial-ruffino' },
     linha: 'Você contrata quem executa. Nós coordenamos.',
     titulo: ['Você sabe onde', 'a obra está.'],
     texto: [
       'Toda compra relevante passa por no mínimo três orçamentos antes da sua aprovação. Os lançamentos do mês chegam reunidos num único pagamento, sem boleto avulso.',
       'Uma vez por semana você recebe um relatório com o que foi feito, o que vem a seguir e o avanço previsto ao lado do realizado. A gestão serve tanto para uma obra que já começou quanto para uma obra inteira com a Rimani.',
     ],
-    // Dos relatórios semanais reais da obra (01WR a 04WR).
-    relatorio: {
-      titulo: 'Previsto e realizado',
-      nota: 'Avanço das quatro primeiras semanas da obra da Ruffino, como saiu nos relatórios.',
-      semanas: [[11, 20], [22, 55], [32, 70], [44, 75]],
+    lista: {
+      titulo: 'O que vem no relatório',
+      itens: ['Cronograma físico atualizado', 'Atividades da semana e da próxima', 'Mão de obra em campo, por função', 'Avanço previsto e realizado'],
     },
     mensagem: 'Olá! Vim pelo site da Rimani e quero saber sobre gestão de obra.',
   },

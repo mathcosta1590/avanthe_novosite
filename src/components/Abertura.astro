@@ -1,10 +1,12 @@
 ---
 /** Abertura das páginas internas: a foto inteira, sem corte, e o título embaixo. */
-const { src, alt, title, linha } = Astro.props;
+/* `obra` identifica a foto: nome e tipo, para ninguém tomar uma obra por outra. */
+const { src, alt, title, linha, obra } = Astro.props;
 ---
 
 <section class="abertura">
   <img src={src} alt={alt} width="1800" height="1200" fetchpriority="high" />
+  {obra && <a href={`/portfolio/${obra.slug}`}>{obra.name}, {obra.type.toLowerCase()}</a>}
 </section>
 <section class="titulo">
   <h1>{title}</h1>
@@ -31,6 +33,31 @@ const { src, alt, title, linha } = Astro.props;
     height: 11rem;
     background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.42) 45%, transparent);
     pointer-events: none;
+  }
+
+  .abertura:has(a)::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 7rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+    pointer-events: none;
+  }
+
+  .abertura a {
+    position: absolute;
+    z-index: 2;
+    bottom: 1.25rem;
+    left: var(--gutter);
+    font-size: 0.9rem;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .abertura a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .titulo {

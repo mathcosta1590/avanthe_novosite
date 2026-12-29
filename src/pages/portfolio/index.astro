@@ -1,11 +1,25 @@
 ---
+/** Três composições em teste (data-port). A escolhida fica e as outras saem. */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import GradeObras from '../../components/GradeObras.astro';
 import Fixo from '../../components/Fixo.astro';
+import Seta from '../../components/Seta.astro';
 import { projects } from '../../data/projects.js';
 
-const obras = projects.filter((p) => p.status === 'complete');
+/** Ordem da página e a segunda foto de cada obra. */
+const ordem = [
+  ['apartamento-301', 'apto-cozinha'],
+  ['reforma-comercial-ruffino', 'ruffino-mesa'],
+  ['the-best-coffee', 'cafe-canto'],
+  ['apartamento-centro', 'centro-quarto'],
+];
+const tamanho = (src) => (src.includes('centro-') ? [1280, 720] : /mesa|canto/.test(src) ? [1200, 1800] : [1800, 1200]);
+const foto = (f) => ({ ...f, w: tamanho(f.src)[0], h: tamanho(f.src)[1] });
+const obras = ordem.map(([slug, apoio]) => {
+  const o = projects.find((p) => p.slug === slug);
+  return { ...o, capa: foto(o.gallery[0]), apoio: foto(o.gallery.find((g) => g.src.includes(apoio))) };
+});
+const credito = (o) => [o.type, o.ficha.Arquitetura].filter(Boolean).join(' · ');
 ---
 
 <Base
@@ -15,16 +29,308 @@ const obras = projects.filter((p) => p.status === 'complete');
 >
   <div class="pagina">
     <PageHero title="Portfólio" lede="Apartamentos, loja e escritório entregues em Curitiba." />
-    <section class="lista">
-      <GradeObras obras={obras} detalhe />
+
+    {/* 1: índice. Os nomes comandam a foto. */}
+    <section class="indice" data-indice>
+      <ol>
+        {
+          obras.map((o, i) => (
+            <li data-ativo={i === 0 ? '' : undefined}>
+              <a href={`/portfolio/${o.slug}`}>
+                <h2>{o.name}</h2>
+                <span>{credito(o)}</span>
+                <img src={o.capa.src} alt="" width={o.capa.w} height={o.capa.h} loading="lazy" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="indice__fotos" aria-hidden="true">
+        {obras.map((o, i) => <img src={o.capa.src} alt="" width={o.capa.w} height={o.capa.h} data-ativo={i === 0 ? '' : undefined} />)}
+      </div>
+    </section>
+
+    {/* 2: uma obra por tela. A próxima sobe por cima da anterior. */}
+    <section class="telas">
+      {
+        obras.map((o) => (
+          <a href={`/portfolio/${o.slug}`} style={`--h:${((o.capa.h / o.capa.w) * 100).toFixed(3)}vw`}>
+            <img src={o.capa.src} alt={o.capa.alt} width={o.capa.w} height={o.capa.h} loading="lazy" />
+            <div>
+              <h2>{o.name} <Seta /></h2>
+              <span>{credito(o)}</span>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+
+    {/* 3: revista. Foto grande, foto de apoio e texto, trocando de lado. */}
+    <section class="revista">
+      {
+        obras.map((o) => (
+          <a href={`/portfolio/${o.slug}`}>
+            <img class="revista__capa" src={o.capa.src} alt={o.capa.alt} width={o.capa.w} height={o.capa.h} loading="lazy" />
+            <div>
+              <div>
+                <h2>{o.name}</h2>
+                <span>{o.type}</span>
+                <p>{o.positioning}</p>
+                {o.ficha.Arquitetura && <span>Arquitetura: {o.ficha.Arquitetura}</span>}
+              </div>
+              <img src={o.apoio.src} alt={o.apoio.alt} width={o.apoio.w} height={o.apoio.h} loading="lazy" />
+            </div>
+          </a>
+        ))
+      }
     </section>
   </div>
 
   <Fixo />
 </Base>
 
+<script>
+  // A foto acompanha o nome apontado e fica nele até outro ser apontado.
+  const indice = document.querySelector('[data-indice]');
+  const linhas = [...(indice?.querySelectorAll('li') ?? [])];
+  const fotos = [...(indice?.querySelectorAll('.indice__fotos img') ?? [])];
+  linhas.forEach((li, i) => {
+    const ativa = () => [linhas, fotos].forEach((g) => g.forEach((e, j) => e.toggleAttribute('data-ativo', i === j)));
+    li.addEventListener('pointerenter', ativa);
+    li.addEventListener('focusin', ativa);
+  });
+</script>
+
 <style>
-  .lista {
-    padding: clamp(3rem, 5vw, 5rem) var(--gutter) 0;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  span {
+    color: var(--legenda);
+  }
+
+  :global(html:not([data-port='1'])) .indice,
+  :global(html:not([data-port='2'])) .telas,
+  :global(html:not([data-port='3'])) .revista {
+    display: none;
+  }
+
+  /* ---------- 1: índice ---------- */
+  .indice {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(2.5rem, 3.5vw, 4rem) var(--gutter) 0;
+  }
+
+  .indice ol {
+    grid-column: 1 / span 6;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .indice li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .indice li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .indice li a {
+    display: block;
+    padding-block: clamp(1.1rem, 1.35vw, 1.6rem);
+  }
+
+  .indice h2 {
+    font-size: clamp(2rem, 4vw, 4.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .indice span {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .indice li img {
+    display: none;
+  }
+
+  .indice__fotos {
+    position: relative;
+    grid-column: 7 / -1;
+  }
+
+  .indice__fotos img {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .indice__fotos img[data-ativo] {
+    opacity: 1;
+  }
+
+  @media (min-width: 861px) {
+    .indice h2 {
+      transition: opacity 0.35s var(--ease), transform 0.5s var(--ease);
+      opacity: 0.38;
+    }
+
+    .indice li[data-ativo] h2 {
+      opacity: 1;
+      transform: translateX(0.12em);
+    }
+  }
+
+  /* ---------- 2: uma por tela ---------- */
+  .telas {
+    padding-top: clamp(3rem, 5vw, 5rem);
+    margin-bottom: calc(-1 * clamp(5rem, 8vw, 8rem));
+  }
+
+  .telas a {
+    position: sticky;
+    top: min(0px, 100svh - var(--h));
+    display: block;
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  .telas img {
+    width: 100%;
+    height: auto;
+  }
+
+  .telas a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+  }
+
+  .telas a > div {
+    position: absolute;
+    z-index: 1;
+    inset: auto var(--gutter) clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .telas h2 {
+    font-size: clamp(2rem, 5vw, 5.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .telas h2 :global(svg) {
+    width: 0.5em;
+    height: 0.5em;
+  }
+
+  .telas span {
+    display: block;
+    margin-top: 0.6rem;
+    color: #ffffff;
+  }
+
+  /* ---------- 3: revista ---------- */
+  .revista {
+    display: grid;
+    gap: clamp(5rem, 9vw, 10rem);
+    padding: clamp(3rem, 6vw, 6rem) var(--gutter) 0;
+  }
+
+  .revista a {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+  }
+
+  .revista__capa {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+    width: 100%;
+    align-self: end;
+  }
+
+  .revista a > div {
+    grid-column: 10 / -1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .revista a:nth-child(even) .revista__capa {
+    grid-column: 5 / -1;
+  }
+
+  .revista a:nth-child(even) > div {
+    grid-column: 1 / span 3;
+  }
+
+  .revista a > div img {
+    width: 100%;
+  }
+
+  /* Em pé, a foto de apoio estreita para caber na altura da principal. */
+  .revista a > div img[width='1200'] {
+    width: 62%;
+  }
+
+  .revista h2 + span {
+    display: block;
+    margin-top: 0.4rem;
+  }
+
+  .revista p {
+    margin-block: 1.5rem 0.75rem;
+    color: var(--texto);
+    text-wrap: balance;
+  }
+
+  @media (max-width: 860px) {
+    .indice {
+      display: block;
+    }
+
+    .indice__fotos {
+      display: none;
+    }
+
+    .indice li img {
+      display: block;
+      width: 100%;
+      margin-top: 1.25rem;
+    }
+
+    .telas a > div {
+      inset-block-end: 1.25rem;
+    }
+
+    .revista a {
+      display: block;
+    }
+
+    .revista a > div {
+      margin-top: 1rem;
+      gap: 1.5rem;
+    }
+
+    .revista p {
+      margin-top: 0.75rem;
+    }
+
+    .revista a > div img {
+      width: 62%;
+      margin-left: auto;
+    }
   }
 </style>

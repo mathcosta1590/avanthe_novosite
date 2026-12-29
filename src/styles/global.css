@@ -766,62 +766,13 @@ a:hover > .seta {
   text-decoration: none;
 }
 
-/* Formulário à esquerda, apoio à direita. */
-.formulario {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--vao);
-  padding: clamp(3rem, 5vw, 5rem) var(--gutter) 0;
-}
-
-.formulario > div {
-  grid-column: 1 / span 5;
-}
-
-.formulario > aside {
-  grid-column: 7 / span 5;
-}
-
-.formulario aside h2 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
-}
-
-.formulario aside h2 ~ h2 {
-  margin-top: 2.5rem;
-}
-
-.formulario aside :where(p, li) {
-  color: var(--texto);
-}
-
-.formulario aside ul {
-  margin: 0 0 2rem;
-  padding: 0;
-  list-style: none;
-}
-
-.formulario aside li {
-  padding-block: 0.7rem;
-  border-top: 1px solid var(--rule);
-}
-
-.formulario aside li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
 @media (max-width: 860px) {
-  .dupla,
-  .formulario {
+  .dupla {
     display: block;
   }
 
   .dupla > :last-child {
     margin-top: 1.25rem;
     padding-top: 0;
-  }
-
-  .formulario > aside {
-    margin-top: 4rem;
   }
 }

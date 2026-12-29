@@ -24,7 +24,7 @@ import SuccessOverlay from './SuccessOverlay.astro';
   <input type="hidden" name="form-name" value="recrutamento" />
   <Honeypot />
 
-  <Field name="nome" validate="name" label="Nome" required autocomplete="name" placeholder="Seu nome completo" />
+  <Field name="nome" validate="name" label="Nome" required autocomplete="name" />
 
   <Field
     name="contato"
@@ -32,7 +32,6 @@ import SuccessOverlay from './SuccessOverlay.astro';
     required
     validate="contact"
     autocomplete="tel"
-    placeholder="(41) 90000-0000 ou voce@email.com"
   />
 
   <Field
@@ -51,14 +50,14 @@ import SuccessOverlay from './SuccessOverlay.astro';
 
   <Field
     name="linkedin"
-    label="Link do LinkedIn"
+    label="LinkedIn"
     type="url"
     placeholder="https://linkedin.com/in/..."
   />
 
   <div class="field">
     <span class="field__label">
-      Currículo<span class="field__optional"> (opcional se enviar o LinkedIn)</span>
+      Currículo<span class="field__optional"> (opcional)</span>
     </span>
     <div class="file">
       <button type="button" class="file__button" data-file-trigger>Escolher arquivo</button>
@@ -78,7 +77,7 @@ import SuccessOverlay from './SuccessOverlay.astro';
 
   <Field
     name="mensagem"
-    label="Conte um pouco sobre você"
+    label="Sobre você"
     type="textarea"
     cliente={true}
     placeholder="Onde trabalhou, o que sabe fazer, quando pode começar."

@@ -19,4 +19,4 @@ Nada disto foi feito ainda. O branch `main` continua sendo o site da Avanthe.
 8. Razão social em `src/data/site.js` quando a alteração contratual sair.
 
 - [ ] Retrato do Matheus na página Sobre (hoje mostra "Espaço do retrato"): preencher `retrato` em `site.responsible`.
-- [ ] Autorização da Ruffino para fotos com funcionários e para os percentuais de avanço em Gestão de obras.
+- [ ] Autorização da Ruffino para fotos com funcionários.

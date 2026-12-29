@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import PaginaFormulario from '../components/form/PaginaFormulario.astro';
 import RecruitmentForm from '../components/form/RecruitmentForm.astro';
 import FormRuntime from '../components/form/FormRuntime.astro';
 ---
@@ -10,28 +10,18 @@ import FormRuntime from '../components/form/FormRuntime.astro';
   description="Envie seu currículo para a Construtora Rimani. Vagas de obra, engenharia e administrativo em Curitiba."
 >
   <div class="pagina">
-  <PageHero
-    title="Trabalhe conosco"
-    lede="Obra boa se faz com gente boa. Deixe seu contato e, quando abrir uma vaga compatível, a Rimani procura você."
-  />
+    <PaginaFormulario title="Trabalhe conosco" lede="Obra boa se faz com gente boa. Deixe seu contato e, quando abrir uma vaga compatível, a Rimani procura você.">
+      <RecruitmentForm />
 
-  <section class="formulario">
-      <div>
-        <RecruitmentForm />
-      </div>
-
-      <aside>
-        <h2>O que esperamos</h2>
+      <div slot="apoio">
         <ul>
           <li>Cumprir prazo é inegociável, para todo mundo.</li>
           <li>Trabalho registrado e formalizado, sem improviso.</li>
           <li>Rigor de execução acima de velocidade improvisada.</li>
         </ul>
-        <p>
-          Procura orçamento de obra? <a href="/contato">Solicite por aqui</a>.
-        </p>
-      </aside>
-  </section>
+        <p>Procura orçamento de obra? <a href="/contato">Solicite por aqui</a>.</p>
+      </div>
+    </PaginaFormulario>
   </div>
 
   <FormRuntime />
