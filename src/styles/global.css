@@ -942,7 +942,7 @@ a:hover > .seta {
   }
 
   ::view-transition-new(root) {
-    animation: faixa 0.95s cubic-bezier(0.65, 0, 0.2, 1) both;
+    animation: faixa 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     mix-blend-mode: normal;
   }
 }

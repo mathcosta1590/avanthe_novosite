@@ -9,8 +9,8 @@ const { obra } = Astro.props;
   <a href={`/portfolio/${obra.slug}`}>
     <img src={obra.gallery[0].src} alt="" width="1800" height="1200" sizes={TELA_CHEIA} loading="lazy" />
     <div>
-      <span>Próxima obra</span>
       <strong>{obra.name} <Seta /></strong>
+      <span>Próxima obra</span>
     </div>
   </a>
 </section>
@@ -44,6 +44,17 @@ const { obra } = Astro.props;
     text-decoration: none;
   }
 
+  /* O contorno de foco fica para dentro: a seção é recortada. */
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible strong {
+    width: fit-content;
+    outline: 2px solid #ffffff;
+    outline-offset: 0.12em;
+  }
+
   img {
     position: absolute;
     inset: 0;
@@ -75,10 +86,10 @@ const { obra } = Astro.props;
 
   strong {
     display: block;
-    margin-top: 0.4rem;
-    font-size: clamp(2.35rem, min(7vw, 14svh), 8.5rem);
+    margin-bottom: 0.6rem;
+    font-size: clamp(2.35rem, min(7vw, 14svh), 6rem);
     font-weight: var(--peso);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 1.04;
   }
 

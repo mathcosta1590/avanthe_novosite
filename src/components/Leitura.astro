@@ -19,7 +19,6 @@ const { foto, pontos } = Astro.props;
 
 <style>
   .leitura {
-    --t: calc(0.7s + var(--i) * 0.35s);
     position: relative;
     container-type: inline-size;
     margin: 0 0 clamp(0.5rem, 1.6vw, 1.75rem);
@@ -41,7 +40,7 @@ const { foto, pontos } = Astro.props;
   }
 
   li {
-    --t: calc(0.7s + var(--i) * 0.4s);
+    --t: calc(0.15s + var(--i) * 0.15s);
     padding-top: 0.7rem;
     font-size: clamp(0.95rem, 1.1vw, 1.15rem);
     line-height: 1.25;
@@ -98,18 +97,18 @@ const { foto, pontos } = Astro.props;
 
   :global([data-vivo]) .leitura[data-visto] li {
     border-color: var(--ceramico);
-    transition: border-color 0.5s calc(var(--t) + 0.75s);
+    transition: border-color 0.3s calc(var(--t) + 0.4s);
   }
 
   .leitura[data-visto] .ponto {
-    transition: transform 0.5s var(--t) cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s var(--t) cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .leitura[data-visto] .fio {
-    transition: transform 0.9s calc(var(--t) + 0.1s) cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 0.5s calc(var(--t) + 0.05s) cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .leitura[data-visto] span {
-    transition: opacity 0.6s calc(var(--t) + 0.8s), transform 0.8s calc(var(--t) + 0.8s) cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.4s calc(var(--t) + 0.35s), transform 0.5s calc(var(--t) + 0.35s) cubic-bezier(0.22, 1, 0.36, 1);
   }
 </style>

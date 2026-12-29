@@ -195,7 +195,7 @@ const palavras = home.titulo.split(' ');
     height: 1px;
     background: rgb(255 255 255 / 0.4);
     transform-origin: left;
-    animation: risca 1.6s 0.8s var(--ease) both;
+    animation: risca 1.6s 0.4s var(--ease) both;
   }
 
   .capa__diagonal {
@@ -233,7 +233,7 @@ const palavras = home.titulo.split(' ');
 
   .capa h1 span {
     display: inline-block;
-    animation: palavra 0.9s calc(0.75s + var(--i) * 70ms) var(--ease) both;
+    animation: palavra 0.9s calc(0.3s + var(--i) * 45ms) var(--ease) both;
   }
 
   .capa .chamada {
@@ -261,7 +261,7 @@ const palavras = home.titulo.split(' ');
     background: #0b0b0b;
     transform: scaleX(0);
     transform-origin: right;
-    animation: abre 1.15s calc(0.15s + var(--i) * 55ms) cubic-bezier(0.7, 0, 0.2, 1) backwards;
+    animation: abre 0.8s calc(0.05s + var(--i) * 35ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   @keyframes abre {
