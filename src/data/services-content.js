@@ -53,7 +53,7 @@ export const servicos = {
   },
 
   'gestao-de-obras': {
-    foto: { src: '/ensaio/ruffino-reuniao.jpg', alt: 'Sala de reunião da Ruffino, com painel ripado e parede vermelha', obra: 'reforma-comercial-ruffino' },
+    foto: { src: '/ensaio/ruffino-salao.jpg', alt: 'Salão administrativo da Ruffino, com piso de madeira e forro modular', obra: 'reforma-comercial-ruffino' },
     linha: 'Obra por administração, com as contas abertas.',
     titulo: ['Você paga o custo real', 'e vê cada nota.'],
     texto: [

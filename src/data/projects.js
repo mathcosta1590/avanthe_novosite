@@ -23,9 +23,7 @@ const todas = [
      * Destaque principal do site, conforme previsto no briefing: a obra assume
      * o posto assim que as fotos profissionais ficam prontas.
      *
-     * ATENÇÃO: o texto abaixo é rascunho, escrito a partir das fotos. O
-     * briefing registrava que o texto desta obra ainda não havia sido escrito.
-     * Precisa de validação antes de ir ao ar em produção.
+     * Texto validado pelo Matheus em 29/12/2026.
      */
     slug: 'the-best-coffee',
     status: 'complete',
