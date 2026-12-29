@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Simbolo from '../components/Simbolo.astro';
 import Seta from '../components/Seta.astro';
 import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
@@ -47,7 +48,7 @@ const PRINCIPIOS = [
         <ul class="linhas">{FICA.map((f) => <li>{f}</li>)}</ul>
 
         <div class="simbolo">
-          <img src="/marca/rimani-simbolo.webp" alt="Símbolo da Rimani, formado por linhas diagonais paralelas" width="246" height="163" loading="lazy" />
+          <Simbolo alt="Símbolo da Rimani, formado por linhas diagonais paralelas" />
           <p>O símbolo repete linhas, uma ao lado da outra. Uma obra bem feita também é assim: uma camada de cada vez.</p>
         </div>
 

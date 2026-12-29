@@ -1,5 +1,5 @@
 ---
-import Logo from './Logo.astro';
+import Simbolo from './Simbolo.astro';
 import { site, footerLinks } from '../data/site.js';
 
 const { bare = false } = Astro.props;
@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
       !bare && (
         <div class="site-footer__top">
           <div class="site-footer__brand">
-            <Logo variant="simbolo" />
+            <div class="site-footer__simbolo"><Simbolo /></div>
             <div class="site-footer__redes">
               <a
                 class="site-footer__social"
@@ -104,6 +104,10 @@ const year = new Date().getFullYear();
     gap: var(--space-xl) clamp(2rem, 5vw, 5.5rem);
     padding-bottom: var(--space-xl);
     border-bottom: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
+  }
+
+  .site-footer__simbolo {
+    width: 6rem;
   }
 
   .site-footer__redes {

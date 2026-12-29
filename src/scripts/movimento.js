@@ -256,7 +256,25 @@ function indicesComFotos() {
   });
 }
 
+/* Marca o elemento na primeira vez que ele aparece inteiro o bastante para ser lido. */
+function vistosUmaVez() {
+  const alvos = document.querySelectorAll('[data-visto-uma-vez]');
+  if (!alvos.length || PARADO.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.setAttribute('data-vivo', '');
+  const obs = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        requestAnimationFrame(() => e.target.setAttribute('data-visto', ''));
+      }),
+    { threshold: 0.35 }
+  );
+  alvos.forEach((el) => obs.observe(el));
+}
+
 export function initMovimento() {
+  vistosUmaVez();
   indicesComFotos();
   linhasQueSobem();
   tomDoCabecalho();

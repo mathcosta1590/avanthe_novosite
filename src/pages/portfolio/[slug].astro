@@ -2,6 +2,8 @@
 /** Página de obra: fotos primeiro, pouco texto, crédito de quem projetou e fotografou. */
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
+import Leitura from '../../components/Leitura.astro';
+import Proxima from '../../components/Proxima.astro';
 import Seta from '../../components/Seta.astro';
 import { site, whatsapp, alvoDeConversao } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
@@ -28,6 +30,13 @@ for (const f of medidas) {
   if (f.width > f.height) linhas.push([f]);
   else if (verticais.indexOf(f) % 2 === 0) linhas.push(verticais.slice(verticais.indexOf(f), verticais.indexOf(f) + 2));
 }
+/* Onde cada serviço aparece na foto de abertura, em % da largura e da altura. */
+const PONTOS = {
+  'reforma-comercial-ruffino': [[20, 82, 'Contrapiso e piso'], [55, 25, 'Forro mineral acústico'], [87, 14, 'Instalação elétrica nova']],
+  'apartamento-301': [[22, 81, 'Marcenaria sob medida'], [58, 66, 'Sala e varanda integradas'], [71, 6.5, 'Forro com luz embutida']],
+  'the-best-coffee': [[25, 92, 'Pisos e revestimentos'], [62.5, 13, 'Iluminação em trilho'], [90, 91, 'Marcenaria sob medida']],
+  'apartamento-centro': [[24, 89, 'Piso novo em toda a área'], [46, 12, 'Iluminação embutida'], [74, 8, 'Pintura geral']],
+};
 const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um orçamento.`;
 ---
 
@@ -63,7 +72,7 @@ const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um o
           {
             linhas.map((linha, i) => (
               <div>
-                {linha.map((f) => (
+                {i === 0 && PONTOS[project.slug] ? <Leitura foto={linha[0]} pontos={PONTOS[project.slug]} /> : linha.map((f) => (
                   <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} sizes={linha.length > 1 ? '(min-width: 901px) 29vw, 50vw' : undefined} />
                 ))}
               </div>
@@ -78,10 +87,7 @@ const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um o
       </div>
     </section>
 
-    <a class="proxima" href={`/portfolio/${proxima.slug}`}>
-      <span>Próxima obra</span>
-      <strong>{proxima.name} <Seta /></strong>
-    </a>
+    <Proxima obra={proxima} />
   </div>
 </Base>
 
@@ -116,52 +122,11 @@ const mensagem = `Olá! Vi a obra ${project.name} no site da Rimani e quero um o
     margin-top: 2.5rem;
   }
 
-  .proxima {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    align-items: baseline;
-    margin: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
-    padding-top: 1.5rem;
-    text-decoration: none;
-    border-top: 1px solid var(--rule-strong);
-  }
-
-  .proxima span {
-    grid-column: 1 / span 4;
-    color: var(--legenda);
-  }
-
-  .proxima strong {
-    grid-column: 6 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: clamp(2rem, 3.4vw, 4rem);
-    font-weight: var(--peso);
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-  }
-
-  .proxima strong :global(svg) {
-    width: 0.5em;
-    height: 0.5em;
-    transition: transform 0.4s var(--ease);
-  }
-
-  .proxima:hover strong :global(svg) {
-    transform: translate(4px, -4px);
+  .pagina {
+    padding-bottom: 0;
   }
 
   @media (max-width: 900px) {
-    .proxima {
-      display: block;
-    }
-
-    .proxima strong {
-      margin-top: 0.5rem;
-    }
-
     /* No celular: nome, primeira foto, texto e ficha, e o resto das fotos. */
     .par__conteudo,
     .obra__nome,

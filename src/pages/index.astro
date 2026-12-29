@@ -39,6 +39,7 @@ const palavras = home.titulo.split(' ');
       fetchpriority="high"
       />
     </picture>
+    <div class="faixas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
     <span class="capa__fio" aria-hidden="true"></span>
     <svg class="capa__diagonal" viewBox="0 0 53 100" preserveAspectRatio="none" aria-hidden="true">
       <line x1="0" y1="0" x2="53" y2="100" vector-effect="non-scaling-stroke"></line>
@@ -194,7 +195,7 @@ const palavras = home.titulo.split(' ');
     height: 1px;
     background: rgb(255 255 255 / 0.4);
     transform-origin: left;
-    animation: risca 1.6s 0.3s var(--ease) both;
+    animation: risca 1.6s 0.8s var(--ease) both;
   }
 
   .capa__diagonal {
@@ -232,7 +233,7 @@ const palavras = home.titulo.split(' ');
 
   .capa h1 span {
     display: inline-block;
-    animation: palavra 0.9s calc(0.35s + var(--i) * 70ms) var(--ease) both;
+    animation: palavra 0.9s calc(0.75s + var(--i) * 70ms) var(--ease) both;
   }
 
   .capa .chamada {
@@ -243,10 +244,35 @@ const palavras = home.titulo.split(' ');
     outline-color: #ffffff;
   }
 
+  /* A foto abre em 14 faixas, o número de linhas do símbolo, na mesma inclinação. */
+  .faixas {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 0 -53svh;
+    display: flex;
+    transform: skewX(27.92deg);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .faixas i {
+    flex: 1;
+    margin-right: -1px;
+    background: #0b0b0b;
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: abre 1.15s calc(0.15s + var(--i) * 55ms) cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  }
+
+  @keyframes abre {
+    from {
+      transform: none;
+    }
+  }
+
   @keyframes chega {
     from {
       transform: scale(1.06);
-      opacity: 0;
     }
   }
 
