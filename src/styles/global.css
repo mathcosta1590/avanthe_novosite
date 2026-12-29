@@ -161,7 +161,7 @@ h4 {
 }
 
 p {
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 
 a {
@@ -649,10 +649,6 @@ a:hover > .seta {
   letter-spacing: -0.02em;
 }
 
-.pagina :where(p) {
-  text-wrap: pretty;
-}
-
 .pagina .chamada {
   display: inline-flex;
   gap: 0.7em;
@@ -801,7 +797,6 @@ a:hover > .seta {
 
 .fatos dd {
   margin: 0;
-  text-wrap: balance;
 }
 
 @media (min-width: 901px) {
@@ -831,8 +826,15 @@ a:hover > .seta {
 
   .par__texto {
     display: grid;
+    gap: 1.25rem;
+  }
+}
+
+/* Abaixo disso, duas colunas de texto ficam estreitas demais. */
+@media (min-width: 1200px) {
+  .par__texto {
     grid-template-columns: 1fr 1fr;
-    gap: var(--vao) calc(2 * var(--vao));
+    gap: calc(2 * var(--vao));
   }
 }
 
