@@ -1,5 +1,5 @@
 ---
-import { site } from '../../data/site.js';
+import { site, alvoDeConversao } from '../../data/site.js';
 
 const {
   id,
@@ -28,6 +28,8 @@ const {
           <a
             class="btn"
             data-whatsapp-bloco
+            data-conversao={alvoDeConversao}
+            data-origem="formulario-enviado"
             data-whatsapp={site.whatsapp.number}
             href={`https://wa.me/${site.whatsapp.number}`}
             target="_blank"

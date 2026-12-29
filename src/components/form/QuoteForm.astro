@@ -3,7 +3,7 @@ import Field from './Field.astro';
 import HiddenContext from './HiddenContext.astro';
 import Honeypot from './Honeypot.astro';
 import SuccessOverlay from './SuccessOverlay.astro';
-import { site, serviceOptions } from '../../data/site.js';
+import { serviceOptions } from '../../data/site.js';
 
 const {
   /**
@@ -22,7 +22,6 @@ const {
   allowExitLinks = true,
 } = Astro.props;
 
-const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
 ---
 
 <form
@@ -34,8 +33,6 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
   data-rimani-form
   data-netlify="true"
   netlify-honeypot="bot-field"
-  data-conversion="true"
-  data-conversion-target={sendTo}
   data-success={successId}
 >
   <input type="hidden" name="form-name" value="orcamento" />
