@@ -1,8 +1,10 @@
 ---
 /** Página inicial. Referências: Bauzeit, Suna e Overlap. Fotos só dos ensaios em /ensaio. */
 import Base from '../layouts/Base.astro';
+import Palco from '../components/Palco.astro';
+import Etapas from '../components/Etapas.astro';
+import { servicos } from '../data/services-content.js';
 import Seta from '../components/Seta.astro';
-import GradeObras from '../components/GradeObras.astro';
 import Fixo from '../components/Fixo.astro';
 import { METODO } from '../data/metodo.js';
 import { home } from '../data/home.js';
@@ -11,12 +13,8 @@ import { services } from '../data/site.js';
 
 const porSlug = (slug) => projects.find((p) => p.slug === slug);
 /** Fotos em 3:2, o formato original dos ensaios. */
-const obras = [
-  { ...porSlug('apartamento-301'), foto: '/ensaio/apto-sala.jpg' },
-  { ...porSlug('reforma-comercial-ruffino'), foto: '/ensaio/ruffino-copa.jpg' },
-  { ...porSlug('the-best-coffee'), foto: '/ensaio/cafe-frente.jpg' },
-  { ...porSlug('apartamento-centro'), foto: '/ensaio/centro-sala.jpg' },
-];
+/* Mesma ordem do portfólio. */
+const ORDEM = ['apartamento-301', 'reforma-comercial-ruffino', 'the-best-coffee', 'apartamento-centro'];
 const palavras = home.titulo.split(' ');
 ---
 
@@ -60,41 +58,37 @@ const palavras = home.titulo.split(' ');
     <img src="/ensaio/ruffino-recepcao.jpg" alt="Escritório da Ruffino com piso de madeira, painel ripado e janela para o depósito" width="1800" height="1200" loading="lazy" />
   </section>
 
-  <section class="obras">
-    <div class="obras__topo">
-      <h2 data-reveal-item>Obras</h2>
-      <a class="chamada" href="/portfolio">Ver o portfólio <Seta /></a>
+  <div class="pagina indice-obras">
+    <Palco
+      titulo="Obras"
+      itens={ORDEM.map((slug) => {
+        const o = projects.find((p) => p.slug === slug);
+        const f = o.ficha;
+        return {
+          href: `/portfolio/${slug}`,
+          nome: o.name,
+          foto: o.gallery[0].src,
+          resumo: [o.type, f.Arquitetura].filter(Boolean).join(' · '),
+          ficha: [['Obra', o.type], ['Local', f.Local], ['Arquitetura', f.Arquitetura]].filter(([, v]) => v),
+        };
+      })}
+    />
+    <Etapas titulo={home.metodo.titulo} itens={METODO} />
+  </div>
+
+  <section class="faz" data-indice>
+    <div class="faz__fotos" data-fotos aria-hidden="true">
+      {services.map((s, i) => <img src={servicos[s.slug].foto.src} alt="" width="1800" height="1200" loading="lazy" data-ativo={i === 0 ? '' : undefined} />)}
     </div>
-    <GradeObras obras={obras} />
-  </section>
-
-  <section class="ordem">
-    <img src="/ensaio/ruffino-refeitorio.jpg" alt="" width="2000" height="1333" loading="lazy" />
-    <h2 data-reveal-item>{home.metodo.titulo}</h2>
-    <ol>
-      {
-        METODO.map((m, i) => (
-          <li data-reveal-item style={`--reveal-delay:${i * 90}ms`}>
-            <span>{i + 1}</span>
-            <h3>{m.title.replace(/\.$/, '')}</h3>
-            <p>{m.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="faz">
-    <img src="/ensaio/apto-cozinha.jpg" alt="Cozinha de apartamento com ilha clara, marcenaria sob medida e metais dourados" width="1800" height="1200" loading="lazy" />
     <div>
-      <h2 data-reveal-item>{home.servicos.titulo}</h2>
+      <h2>{home.servicos.titulo}</h2>
       <ul>
         {
-          services.map((s) => (
-            <li data-reveal-item>
+          services.map((s, i) => (
+            <li data-ativo={i === 0 ? '' : undefined}>
               <a href={`/${s.slug}`}>
                 <h3>{s.title}</h3>
-                <p>{s.short}</p>
+                <p>{servicos[s.slug].linha}</p>
                 <Seta />
               </a>
             </li>
@@ -338,87 +332,6 @@ const palavras = home.titulo.split(' ');
     }
   }
 
-  /* ---------- obras ---------- */
-  .obras {
-    padding: clamp(5rem, 8vw, 8rem) var(--lado);
-  }
-
-  .obras__topo {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-  }
-
-  /* ---------- a ordem ---------- */
-  .ordem {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: max(100svh, 46rem);
-    padding: clamp(3rem, 5vw, 5rem) var(--lado) 0;
-    color: #ffffff;
-    background: #0b0b0b;
-  }
-
-  .ordem > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .ordem::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.62) 34%, rgb(0 0 0 / 0.12) 62%, rgb(0 0 0 / 0.3));
-  }
-
-  .ordem > :not(img) {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Número, título e texto dividem as mesmas três linhas nas cinco colunas. */
-  .ordem ol {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    margin: auto 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgb(255 255 255 / 0.4);
-  }
-
-  .ordem li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    padding: 1.25rem var(--vao) 4rem;
-    border-left: 1px solid rgb(255 255 255 / 0.4);
-  }
-
-  .ordem li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .ordem li:last-child {
-    padding-right: 0;
-  }
-
-  .ordem h3 {
-    margin-top: 2.5rem;
-  }
-
-  .ordem li p {
-    margin-top: 0.75rem;
-  }
-
   /* ---------- o que faz ---------- */
   .faz {
     align-items: start;
@@ -529,48 +442,6 @@ const palavras = home.titulo.split(' ');
       margin: 1.25rem 0 2.5rem;
     }
 
-    .ordem > img {
-      height: 62svh;
-      object-position: 50% 50%;
-    }
-
-    .ordem::after {
-      height: 62svh;
-      background: linear-gradient(to top, #0b0b0b, transparent 45%, rgb(0 0 0 / 0.35));
-    }
-
-    .ordem h2 {
-      min-height: 52svh;
-      padding-right: 4rem;
-    }
-
-    .ordem ol {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-    }
-
-    /* Número numa coluna estreita, título e texto alinhados na outra. */
-    .ordem li,
-    .ordem li:first-child {
-      grid-row: auto;
-      grid-template: auto auto / 2.5rem 1fr;
-      padding: 1.25rem 0 1.75rem;
-      border-left: 0;
-    }
-
-    .ordem h3 {
-      margin-top: 0;
-    }
-
-    .ordem li + li {
-      border-top: 1px solid rgb(255 255 255 / 0.25);
-    }
-
-    .ordem li p {
-      grid-column: 2;
-      margin-top: 0.5rem;
-    }
-
     .faz {
       padding-top: 5rem;
     }
@@ -588,6 +459,127 @@ const palavras = home.titulo.split(' ');
   @media (prefers-reduced-motion: reduce) {
     .capa * {
       animation: none !important;
+    }
+  }
+
+  /* ---------- escala e troca de fotos ---------- */
+  section {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .capa::after {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 10rem),
+      linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.45) 34%, rgb(0 0 0 / 0.12) 70%);
+  }
+
+  .indice-obras {
+    padding-bottom: 0;
+  }
+
+  .faz > .faz__fotos {
+    display: block;
+    align-self: start;
+    position: relative;
+    grid-column: 1 / span 7;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  .faz__fotos img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .faz h3 {
+    font-size: clamp(1.4rem, 2vw, 2.15rem);
+    letter-spacing: -0.03em;
+  }
+
+  .faz li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (min-width: 861px) {
+    .capa__fio,
+    .capa__diagonal,
+    .capa__texto {
+      --linha: 21rem;
+    }
+
+    .capa__texto {
+      height: 21rem;
+    }
+
+    .capa__texto > div {
+      grid-column: 1 / span 9;
+    }
+
+    .capa__diagonal {
+      left: 68%;
+    }
+
+    .capa h1 {
+      max-width: 19ch;
+      font-size: min(4.7vw, 9.5svh, 5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .rimani h2 {
+      font-size: clamp(2.1rem, 3.3vw, 3.75rem);
+      letter-spacing: -0.035em;
+    }
+
+    .rimani__texto p {
+      font-size: clamp(1.05rem, 1.2vw, 1.25rem);
+      max-width: 38ch;
+    }
+
+    .indice-obras {
+      margin-top: clamp(5rem, 9vw, 10rem);
+    }
+
+    .faz ul {
+      display: grid;
+      justify-content: stretch;
+      grid-auto-rows: 1fr;
+    }
+
+    .faz li a,
+    .faz li:last-child a {
+      height: 100%;
+      padding-block: 0.5rem;
+    }
+
+    .faz li a {
+      display: grid;
+      align-content: center;
+    }
+
+    .faz li h3,
+    .faz li p {
+      opacity: 0.55;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .faz li[data-ativo] :is(h3, p) {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .indice-obras {
+      margin-top: 4rem;
+    }
+
+    .faz > .faz__fotos {
+      margin-bottom: 2.5rem;
     }
   }
 </style>

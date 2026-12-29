@@ -20,4 +20,3 @@ Nada disto foi feito ainda. O branch `main` continua sendo o site da Avanthe.
 
 - [ ] Retrato do Matheus na página Sobre (hoje mostra "Espaço do retrato"): preencher `retrato` em `site.responsible`.
 - [ ] Autorização da Ruffino para fotos com funcionários.
-- [ ] Apagar `src/pages/home-proposta.astro` (se a proposta for aprovada, ela substitui a `index.astro`).
