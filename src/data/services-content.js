@@ -10,14 +10,14 @@ export const servicos = {
     // Trocar pela foto de uma obra do zero quando houver uma concluída.
     foto: { src: '/ensaio/apto-varanda.jpg', alt: 'Varanda do Apartamento 301, com bancada clara e vista da cidade', obra: 'apartamento-301' },
     linha: 'Casas e espaços comerciais novos.',
-    titulo: ['Falha escondida', 'custa caro depois.'],
+    titulo: ['Uma boa construção', 'começa no terreno.'],
     texto: [
-      'Construímos casas e espaços comerciais, da fundação à entrega. Trinca e infiltração quase nunca aparecem na vistoria final. Elas nascem antes, numa impermeabilização que faltou ou numa alvenaria mal amarrada à estrutura.',
-      'Nosso engenheiro é especialista em patologia das construções e já diagnosticou esses problemas em imóveis prontos. Na obra nova, cada ponto é conferido na etapa em que ainda é simples de corrigir.',
+      'Construímos casas e espaços comerciais, do terreno à entrega. Topografia, projetos e locação da obra vêm primeiro, porque definem a fundação, os níveis e tudo o que sobe depois.',
+      'O método construtivo é escolhido para cada projeto, conforme o terreno, o prazo e o orçamento. O planejamento organiza etapas, compras e equipes, e você acompanha o avanço toda semana.',
     ],
     lista: {
-      titulo: 'Onde olhamos primeiro',
-      itens: ['Amarração entre alvenaria e estrutura', 'Impermeabilização', 'Elétrica dimensionada para o uso real', 'Projetos compatibilizados antes de começar'],
+      titulo: 'Como conduzimos',
+      itens: ['Topografia e locação da obra', 'Método construtivo adequado ao projeto', 'Planejamento de etapas, compras e equipes', 'Engenheiro responsável do terreno à entrega'],
     },
     mensagem: 'Olá! Vim pelo site da Rimani e quero um orçamento para construir.',
   },
@@ -54,7 +54,7 @@ export const servicos = {
 
   'gestao-de-obras': {
     foto: { src: '/ensaio/ruffino-salao.jpg', alt: 'Salão administrativo da Ruffino, com piso de madeira e forro modular', obra: 'reforma-comercial-ruffino' },
-    linha: 'Obra por administração, com as contas abertas.',
+    linha: 'Obra por administração.',
     titulo: ['Você paga o custo real', 'e vê cada nota.'],
     texto: [
       'Na obra por administração, cada material e cada serviço é pago pelo custo real, com nota fiscal em seu nome, e a Rimani recebe uma taxa sobre esse custo. Cuidamos do planejamento, das compras, das equipes e da documentação.',
