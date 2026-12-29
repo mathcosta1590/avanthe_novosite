@@ -9,6 +9,9 @@ import { site } from '../data/site.js';
  * preenchido de verdade — assim o site não carrega tag quebrada antes das
  * contas existirem.
  *
+ * O gtag.js só é baixado depois que a página termina de carregar, para não
+ * atrasar a abertura. Evento disparado antes disso espera na fila do dataLayer.
+ *
  * A conversão do Ads NÃO é disparada aqui: quem dispara é o envio
  * bem-sucedido do formulário de orçamento, em src/scripts/forms.js. É o que
  * garante que currículo e oferta de fornecedor não entrem na conta.
@@ -23,7 +26,6 @@ const principal = ads || ga4;
 {
   principal && (
     <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${principal}`} />
       <script
         is:inline
         set:html={`
@@ -32,6 +34,12 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 ${ads ? `gtag('config', '${ads}');` : ''}
 ${ga4 ? `gtag('config', '${ga4}');` : ''}
+addEventListener('load', function(){
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${principal}';
+  document.head.appendChild(s);
+});
 `}
       />
     </>

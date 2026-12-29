@@ -1,6 +1,6 @@
 ---
 import Simbolo from './Simbolo.astro';
-import { site, footerLinks } from '../data/site.js';
+import { site, footerLinks, alvoDeConversao } from '../data/site.js';
 
 const { bare = false } = Astro.props;
 /* O símbolo só se constrói no rodapé da home, uma vez por visita. Nas outras páginas fica parado. */
@@ -34,6 +34,8 @@ const year = new Date().getFullYear();
                 href={`https://wa.me/${site.whatsapp.number}`}
                 target="_blank"
                 rel="noopener"
+                data-conversao={alvoDeConversao}
+                data-origem="rodape"
                 aria-label={`WhatsApp da Rimani, ${site.whatsapp.display}`}
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">

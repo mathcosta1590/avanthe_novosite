@@ -25,11 +25,11 @@ export const site = {
   },
   instagram: 'https://www.instagram.com/construtora.rimani',
   email: 'contato@construtorarimani.com.br',
-  // ID de conversão do Google Ads. Preencher com os valores reais da conta
-  // antes de publicar: o evento só dispara no envio do formulário de orçamento.
+  // Mesma conta e mesma conversão que já rodavam no avanthe.com.br. Conta o
+  // clique no WhatsApp e o envio do formulário de orçamento.
   ads: {
-    conversionId: 'AW-XXXXXXXXX',
-    conversionLabel: 'XXXXXXXXXXXXXXXXXX',
+    conversionId: 'AW-17962374053',
+    conversionLabel: 'm5dZCJaNm-ccEKWnkPVC',
   },
   // Google Analytics 4. Mede comportamento — quantos chegaram no formulário e
   // desistiram, em que campo pararam — que é o que o Ads sozinho não conta.
