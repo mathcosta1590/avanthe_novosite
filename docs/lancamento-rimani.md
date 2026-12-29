@@ -6,7 +6,7 @@ No ar desde 29/12/2026. O Netlify `construtorarimani` publica o branch `em-breve
 2. `avanthe.com.br` redireciona página por página. Pronto no branch `claude/avanthe-redireciona` (netlify.toml). Matheus decidiu ativar só depois que o anúncio apontar para o site novo: aí é levar esse branch para `main`.
 3. Preservar os registros MX de `avanthe.com.br`, para o e-mail antigo continuar chegando.
 4. Conferir se `contato@construtorarimani.com.br` recebe mensagens.
-5. Tag do Google Ads: no código desde 29/12/2026 (`src/data/site.js`), mesma conta e conversão do avanthe.com.br. Conta WhatsApp e formulário de orçamento.
+5. Tag do Google Ads: no código desde 29/12/2026 (`src/data/site.js`), mesma conta e conversão do avanthe.com.br. Conta só o clique no WhatsApp; formulário não conta.
 6. Atualizar o endereço final dos anúncios.
 7. Search Console: cadastrar o domínio novo e usar a ferramenta de mudança de endereço. Manter os redirecionamentos por pelo menos um ano.
 8. Razão social em `src/data/site.js` quando a alteração contratual sair.

@@ -25,8 +25,8 @@ export const site = {
   },
   instagram: 'https://www.instagram.com/construtora.rimani',
   email: 'contato@construtorarimani.com.br',
-  // Mesma conta e mesma conversão que já rodavam no avanthe.com.br. Conta o
-  // clique no WhatsApp e o envio do formulário de orçamento.
+  // Mesma conta e mesma conversão que já rodavam no avanthe.com.br. Conta só
+  // o clique no WhatsApp; o envio de formulário não conta (Matheus, 29/12/2026).
   ads: {
     conversionId: 'AW-17962374053',
     conversionLabel: 'm5dZCJaNm-ccEKWnkPVC',

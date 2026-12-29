@@ -12,9 +12,8 @@ import { site } from '../data/site.js';
  * O gtag.js só é baixado depois que a página termina de carregar, para não
  * atrasar a abertura. Evento disparado antes disso espera na fila do dataLayer.
  *
- * A conversão do Ads NÃO é disparada aqui: quem dispara é o envio
- * bem-sucedido do formulário de orçamento, em src/scripts/forms.js. É o que
- * garante que currículo e oferta de fornecedor não entrem na conta.
+ * A conversão do Ads NÃO é disparada aqui: quem dispara é o clique no
+ * WhatsApp, em src/scripts/whatsapp.js. Envio de formulário não conta.
  */
 const valido = (id) => Boolean(id) && !id.includes('XXX');
 

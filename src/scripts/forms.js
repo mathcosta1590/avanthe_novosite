@@ -8,10 +8,8 @@ import {
 /**
  * Comportamento compartilhado pelos formulários do site.
  *
- * Regra central do funil: o evento de conversão do Google Ads dispara
- * exclusivamente no envio bem-sucedido do formulário de orçamento
- * (data-conversion="true"), nunca no clique do WhatsApp e nunca nos
- * formulários de recrutamento e de fornecedor.
+ * Nenhum formulário conta conversão no Google Ads. A conversão é só o clique
+ * no WhatsApp, em whatsapp.js.
  */
 
 const UTM_KEYS = [
@@ -168,13 +166,12 @@ function wirePhoneMask(form) {
 
    O que muda conforme a decisão:
 
-     cliente     → vai para a caixa de orçamento e dispara a conversão do Ads.
-     vaga        → vai para a caixa de candidaturas, sem conversão.
-     fornecedor  → vai para a caixa de fornecedores, sem conversão.
+     cliente     → vai para a caixa de orçamento.
+     vaga        → vai para a caixa de candidaturas.
+     fornecedor  → vai para a caixa de fornecedores.
 
-   A conversão é o motivo de tudo isto existir: o Google Ads aprende com o que
-   recebe como conversão, então currículo contado ali ensina a campanha a
-   procurar mais currículos.
+   Nenhum envio conta conversão no Ads. A separação mantém currículo e oferta
+   fora da caixa de orçamento e sem o botão do WhatsApp, que conta.
 
    O que a pessoa escreveu e o que a triagem decidiu vão juntos no envio
    (assunto_detectado e assunto_motivo), para dar para auditar uma decisão
@@ -213,8 +210,7 @@ function rotear(form, dados) {
    orçamento: quem se perde ali é cliente, e cliente parado na caixa de
    currículos é lead perdido sem ninguém perceber.
 
-   Aqui o aviso SUGERE e não barra. No orçamento barrar é certo, porque o erro
-   contamina a conversão do Ads. Aqui um engano meu bloquearia um fornecedor de
+   Aqui o aviso SUGERE e não barra. No orçamento a triagem desvia a mensagem. Aqui um engano meu bloquearia um fornecedor de
    verdade sem ganhar nada em troca, então a pessoa continua livre para enviar.
    ------------------------------------------------------------------------- */
 
@@ -269,22 +265,8 @@ function wireFileInput(form) {
   });
 }
 
-/* -------------------------------------------------------------------------
-   Conversão (Google Ads)
-   ------------------------------------------------------------------------- */
-
-function fireConversion(form) {
-  if (form.dataset.conversion !== 'true') return;
-
-  const sendTo = form.dataset.conversionTarget;
-  if (typeof window.gtag === 'function' && sendTo && !sendTo.includes('XXX')) {
-    window.gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'BRL' });
-    window.gtag('event', 'generate_lead', {
-      event_category: 'formulario',
-      event_label: 'orcamento',
-    });
-  }
-
+/* Registro do envio, para quem quiser ler por Tag Manager. Não é conversão. */
+function registrarEnvio() {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'orcamento_enviado' });
 }
@@ -399,8 +381,7 @@ async function submit(form) {
 
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    // Conversão só quando a mensagem é mesmo de obra.
-    if (!desviado) fireConversion(form);
+    if (!desviado && form.getAttribute('name') === 'orcamento') registrarEnvio();
     showSuccess(form, data, desviado);
     form.reset();
     const nameEl = form.querySelector('[data-file-name]');
