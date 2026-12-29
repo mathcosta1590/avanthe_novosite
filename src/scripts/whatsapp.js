@@ -18,7 +18,7 @@ export function initWhatsapp() {
       const alvo = link.dataset.conversao;
 
       if (typeof window.gtag === 'function' && alvo) {
-        window.gtag('event', 'conversion', { send_to: alvo });
+        window.gtag('event', 'conversion', { send_to: alvo, value: 1.0, currency: 'BRL' });
         window.gtag('event', 'generate_lead', {
           event_category: 'whatsapp',
           event_label: link.dataset.origem || 'site',

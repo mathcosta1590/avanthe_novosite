@@ -278,7 +278,7 @@ function fireConversion(form) {
 
   const sendTo = form.dataset.conversionTarget;
   if (typeof window.gtag === 'function' && sendTo && !sendTo.includes('XXX')) {
-    window.gtag('event', 'conversion', { send_to: sendTo });
+    window.gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'BRL' });
     window.gtag('event', 'generate_lead', {
       event_category: 'formulario',
       event_label: 'orcamento',
