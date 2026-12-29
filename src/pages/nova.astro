@@ -1,5 +1,5 @@
 ---
-/** Versão a partir das referências de Matheus (Suna e Overlap): a foto manda. */
+/** Versão a partir das referências de Matheus (Suna, Overlap e Bauzeit): a foto manda. */
 import Base from '../layouts/Base.astro';
 import Seta from '../components/Seta.astro';
 import AntesDepois from '../components/AntesDepois.astro';
@@ -26,6 +26,9 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
 >
   <section class="capa">
     <img src="/home/capa.jpg" alt={home.abertura.alt} width="1800" height="1200" fetchpriority="high" />
+    <svg class="capa__linha" viewBox="0 0 170 340" aria-hidden="true">
+      <line x1="0" y1="340" x2="170" y2="0" vector-effect="non-scaling-stroke"></line>
+    </svg>
     <div class="capa__texto">
       <h1>{home.titulo}</h1>
       <div>
@@ -42,16 +45,20 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     </p>
   </section>
 
-  <section class="faixa indice">
-    <h2 class="visually-hidden">Obras</h2>
-    <ul>
+  <section class="tira" aria-labelledby="obras-titulo">
+    <header class="faixa">
+      <h2 id="obras-titulo">Obras</h2>
+      <a class="link" href="/portfolio">Ver todas <Seta /></a>
+    </header>
+    <ul tabindex="0" aria-label="Obras, role para o lado">
       {
         lista.map((o) => (
           <li>
             <a href={`/portfolio/${o.slug}`}>
+              <img src={o.gallery[0].src} alt="" width="640" height="640" loading="lazy" />
               <span>{o.name}</span>
-              <span>{local(o)}</span>
               <span>{o.stage === 'andamento' ? 'Em obra' : o.type}</span>
+              <span>{local(o)}</span>
             </a>
           </li>
         ))
@@ -117,8 +124,9 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     </div>
     <ol>
       {
-        METODO.map((m) => (
+        METODO.map((m, i) => (
           <li>
+            <span>{i + 1}</span>
             <h3>{m.title.replace(/\.$/, '')}</h3>
             <p>{m.text}</p>
           </li>
@@ -146,8 +154,10 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
   }
 
   .capa,
+  .tira,
   .faixa {
     --lado: clamp(1.25rem, 4vw, 4.5rem);
+    --vao: clamp(1rem, 2vw, 2rem);
   }
 
   h1,
@@ -160,7 +170,7 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
   }
 
   h2 {
-    font-size: clamp(1.9rem, 3.5vw, 3.6rem);
+    font-size: clamp(1.6rem, 2.3vw, 2.5rem);
   }
 
   .capa {
@@ -168,6 +178,7 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     display: flex;
     align-items: flex-end;
     min-height: 100svh;
+    overflow: hidden;
     color: #ffffff;
     background: #14100d;
   }
@@ -194,22 +205,40 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, auto);
-    gap: var(--space-l);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--vao);
     align-items: end;
     width: 100%;
     padding: var(--space-3xl) var(--lado) clamp(1.75rem, 4vw, 4rem);
   }
 
+  .capa__texto > :first-child {
+    grid-column: span 3;
+  }
+
+  /* Uma linha só, na inclinação do símbolo da marca. */
+  .capa__linha {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 50%;
+    height: 100%;
+    width: auto;
+    stroke: rgb(255 255 255 / 0.5);
+    pointer-events: none;
+    /* Some antes do menu, para não cruzar os links. */
+    mask-image: linear-gradient(to bottom, transparent 90px, #000 200px);
+  }
+
   .capa h1 {
-    max-width: 17ch;
-    font-size: clamp(2.3rem, 4.7vw, 5rem);
-    line-height: 1.06;
+    max-width: 19ch;
+    font-size: clamp(2rem, 3.1vw, 3.4rem);
+    line-height: 1.12;
   }
 
   .capa p {
     margin-bottom: var(--space-s);
-    font-size: var(--step-1);
+    font-size: var(--step-0);
   }
 
   .capa__botao {
@@ -245,43 +274,71 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
   }
 
   .manifesto p {
-    max-width: 27ch;
-    font-size: clamp(1.7rem, 3.2vw, 3.3rem);
-    line-height: 1.25;
+    max-width: 34ch;
+    margin-left: calc((100% + var(--vao)) / 2);
+    font-size: clamp(1.35rem, 1.9vw, 2rem);
+    line-height: 1.4;
   }
 
-  .indice ul,
   .metodo ol {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .indice li {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .indice ul {
-    border-top: 1px solid var(--carbono);
-  }
-
-  .indice a {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: var(--space-m);
+  /* Faixa de obras: sangra pela direita, para mostrar que continua. */
+  .tira header {
+    display: flex;
+    justify-content: space-between;
     align-items: baseline;
-    padding-block: 1.25rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .tira ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(13rem, 21vw, 22rem);
+    gap: clamp(0.75rem, 1.4vw, 1.5rem);
+    margin: 0;
+    padding: 0 var(--lado) var(--space-s);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--lado);
+    scrollbar-width: thin;
+    scrollbar-color: var(--concreto) transparent;
+  }
+
+  .tira li {
+    scroll-snap-align: start;
+  }
+
+  .tira a:not(.link) {
+    display: block;
+    font-size: var(--step--1);
+    line-height: 1.6;
     color: var(--legenda);
     text-decoration: none;
-    transition: padding-left 0.4s var(--ease);
   }
 
-  .indice a:hover {
-    padding-left: var(--space-s);
+  .tira img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: var(--space-s);
+    transition: opacity 0.4s var(--ease);
   }
 
-  .indice span:first-child {
-    font-size: var(--step-1);
+  .tira a:hover img {
+    opacity: 0.82;
+  }
+
+  .tira li span {
+    display: block;
+  }
+
+  .tira li span:first-of-type {
+    font-size: var(--step-0);
     color: var(--carbono);
   }
 
@@ -292,16 +349,14 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
   .obra header {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-m) var(--space-xl);
+    gap: var(--space-m) var(--vao);
     align-items: start;
     margin-bottom: var(--space-l);
   }
 
   .obra header p {
     max-width: 46ch;
-    margin-bottom: var(--space-m);
-    font-size: var(--step-1);
-    line-height: 1.5;
+    margin-bottom: var(--space-s);
     color: var(--texto);
   }
 
@@ -343,10 +398,18 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     margin-bottom: var(--space-l);
   }
 
+  .servicos :global(.services__title) {
+    font-size: var(--step-1);
+  }
+
+  .servicos :global(.services__linha) {
+    padding-block: var(--space-m);
+  }
+
   .metodo {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-xl);
+    gap: var(--space-l) var(--vao);
     padding-top: var(--space-3xl);
   }
 
@@ -367,7 +430,7 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
 
   .metodo li {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: 1.5rem 1fr 1.5fr;
     gap: var(--space-m);
     padding-block: 1.25rem;
     border-bottom: 1px solid var(--rule);
@@ -379,6 +442,10 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     font-weight: 500;
     line-height: 1.6;
     letter-spacing: 0;
+  }
+
+  .metodo li span {
+    color: var(--legenda);
   }
 
   .metodo li p {
@@ -397,13 +464,20 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
       object-position: 42% 50%;
     }
 
-    .indice a {
-      grid-template-columns: 1fr auto;
-      gap: 0.1rem var(--space-m);
+    .capa__texto > :first-child {
+      grid-column: auto;
     }
 
-    .indice span:first-child {
-      grid-column: 1 / -1;
+    .capa__linha {
+      display: none;
+    }
+
+    .manifesto p {
+      margin-left: 0;
+    }
+
+    .tira ul {
+      grid-auto-columns: 62vw;
     }
 
     .dupla img:last-child {
@@ -416,8 +490,12 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     }
 
     .metodo li {
-      grid-template-columns: 1fr;
-      gap: 0.15rem;
+      grid-template-columns: 1.25rem 1fr;
+      gap: 0.15rem var(--space-xs);
+    }
+
+    .metodo li p {
+      grid-column: 2;
     }
   }
 </style>
