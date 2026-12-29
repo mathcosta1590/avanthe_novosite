@@ -1,6 +1,6 @@
 # Lançamento da Rimani
 
-Nada disto foi feito ainda. O branch `main` continua sendo o site da Avanthe.
+No ar desde 29/12/2026. O Netlify `construtorarimani` publica o branch `em-breve`, que recebe o conteúdo de `claude/rimani`. O branch `main` continua sendo o site da Avanthe, ainda sem redirecionamento.
 
 1. Domínio `construtorarimani.com.br` como principal do site publicado.
 2. `avanthe.com.br` e `www` redirecionam página a página, com 301, mantendo o caminho. Os endereços das páginas não mudaram:
