@@ -570,90 +570,49 @@ a:hover > .seta {
 
 /* Branco: a cor vem das fotos. Sem campos de cor nem listras, títulos leves e
    Cerâmico só no símbolo. */
-:root[data-fundo='branco'] {
+:root {
   --paper: #ffffff;
   --campo: #ffffff;
   --campo-texto: var(--carbono);
   --campo-suave: var(--texto);
 }
 
-:root[data-fundo='branco'] {
+:root {
   --campo: #ffffff;
   /* Margem única, da borda da tela, igual à das fotos. */
   --shell: none;
   --gutter: clamp(1.25rem, 2.6vw, 3rem);
 }
 
-:root[data-fundo='branco'] .listras {
-  display: none;
-}
-
-:root[data-fundo='branco'] :is(.display, .headline, .title, .subtitle, h1, h2, h3) {
+:root :is(.display, .headline, .title, .subtitle, h1, h2, h3) {
   font-weight: 300;
 }
 
-:root[data-fundo='branco'] .btn {
+:root .btn {
   font-weight: 500;
   color: #ffffff;
   background: var(--carbono);
 }
 
-:root[data-fundo='branco'] .btn:hover {
+:root .btn:hover {
   color: var(--carbono);
   background: var(--concreto-claro);
 }
 
 
-/* Opções de cor em teste. A escolhida vira a raiz e as outras saem. */
+/* Fundo branco e rodapé Carbono, escolha do Matheus em 29/12/2026. */
 :root {
   --veu: 0 0 0;
   --peso: 300;
   --aperto: -0.015em;
-}
-
-/* Página */
-:root[data-cor='concreto'] {
-  --paper: #e8e8e6;
-  --campo: #e8e8e6;
-  --rule: #cbccca;
-  --rule-strong: #b7b9b7;
-  --concreto-claro: #d8d8d6;
-}
-
-:root[data-cor='caulim'] {
-  --paper: #f4f4f4;
-  --campo: #f4f4f4;
-  --rule: #d6d5d4;
-  --rule-strong: #bdbcbc;
-  --concreto-claro: #e2e1e0;
-}
-
-/* Rodapé, só com cores do guia de marca. O texto da página
-   acompanha: Carbono, ou Pétreo quando o rodapé é Pétreo. */
-:root {
+  --concreto-claro: #ededec;
+  --rule: #dcdcda;
+  --rule-strong: #c3c4c2;
   --fixo: var(--ceramico);
   --fixo-texto: #09252b;
-  background: var(--rodape);
-}
-
-:root[data-rodape='carbono'] {
   --rodape: var(--carbono);
   --rodape-texto: #f4f4f4;
-}
-
-:root[data-rodape='petreo'] {
-  --carbono: #2f2825;
-  --texto: #4a413d;
-  --legenda: #665c57;
-  --veu: 24 15 10;
-  --fixo-texto: #2f2825;
-  --rodape: var(--petreo);
-  --rodape-texto: #f4f4f4;
-}
-
-:root[data-rodape='concreto'] {
-  --rodape: var(--concreto);
-  --rodape-texto: #09252b;
+  background: var(--rodape);
 }
 
 .site-footer {

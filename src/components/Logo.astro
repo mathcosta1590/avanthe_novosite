@@ -31,29 +31,29 @@ const simbolo = variant === 'simbolo';
     height: auto;
   }
 
-  :global(:root[data-fundo='branco']) .logo[data-para='escuro'] {
+  :global(:root) .logo[data-para='escuro'] {
     display: none;
   }
 
-  :global(:root[data-fundo='branco']) .logo[data-para='claro'] {
+  :global(:root) .logo[data-para='claro'] {
     display: block;
   }
 
   /* Sobre foto ou faixa escura vale a versão para fundo escuro. */
-  :global(:root[data-fundo='branco']) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
+  :global(:root) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
     display: block;
   }
 
-  :global(:root[data-fundo='branco']) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
+  :global(:root) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
     display: none;
   }
 
   /* Rodapé escuro. */
-  :global(:root:not([data-rodape='concreto']) .site-footer) .logo[data-para='escuro'] {
+  :global(:root .site-footer) .logo[data-para='escuro'] {
     display: block;
   }
 
-  :global(:root:not([data-rodape='concreto']) .site-footer) .logo[data-para='claro'] {
+  :global(:root .site-footer) .logo[data-para='claro'] {
     display: none;
   }
 
