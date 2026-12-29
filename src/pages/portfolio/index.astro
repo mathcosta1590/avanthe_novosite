@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import MediaPlaceholder from '../../components/MediaPlaceholder.astro';
-import CtaSection from '../../components/CtaSection.astro';
 import { projects } from '../../data/projects.js';
 
 const published = projects.filter((p) => p.status === 'complete');
@@ -102,10 +101,6 @@ const upcoming = projects.filter((p) => p.status !== 'complete');
       </section>
     )
   }
-
-  <CtaSection
-    title="A próxima pode ser a sua."
-  />
 </Base>
 
 <style>

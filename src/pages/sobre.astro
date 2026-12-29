@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Steps from '../components/Steps.astro';
 import MediaPlaceholder from '../components/MediaPlaceholder.astro';
-import CtaSection from '../components/CtaSection.astro';
 import { METODO } from '../data/metodo.js';
 import { site } from '../data/site.js';
 ---
@@ -59,8 +58,6 @@ import { site } from '../data/site.js';
       <Steps title="Etapas da obra" items={METODO} />
     </div>
   </section>
-
-  <CtaSection />
 </Base>
 
 <style>

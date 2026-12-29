@@ -3,7 +3,6 @@
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Abertura from '../../components/Abertura.astro';
-import CtaSection from '../../components/CtaSection.astro';
 import Fixo from '../../components/Fixo.astro';
 import Seta from '../../components/Seta.astro';
 import { site } from '../../data/site.js';
@@ -84,8 +83,6 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
       </a>
     </section>
   </div>
-
-  <CtaSection />
   <Fixo />
 </Base>
 

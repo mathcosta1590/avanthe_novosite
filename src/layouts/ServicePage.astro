@@ -2,7 +2,6 @@
 import Seta from '../components/Seta.astro';
 import Base from './Base.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaSection from '../components/CtaSection.astro';
 import { serviceContent } from '../data/services-content.js';
 import Cronograma from '../components/Cronograma.astro';
 import { services } from '../data/site.js';
@@ -96,9 +95,6 @@ const others = services.filter((s) => s.slug !== slug);
       </ul>
     </div>
   </section>
-
-  <CtaSection
-  />
 </Base>
 
 <style>

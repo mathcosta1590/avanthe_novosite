@@ -639,7 +639,7 @@ a:hover > .seta {
   --concreto-claro: #e2e1e0;
 }
 
-/* Rodapé e faixa de convite, só com cores do guia de marca. O texto da página
+/* Rodapé, só com cores do guia de marca. O texto da página
    acompanha: Carbono, ou Pétreo quando o rodapé é Pétreo. */
 :root {
   --fixo: var(--ceramico);
@@ -648,10 +648,6 @@ a:hover > .seta {
 }
 
 :root[data-rodape='carbono'] {
-  --fim-fundo: var(--carbono);
-  --fim-texto: #f4f4f4;
-  --fim-botao: var(--ceramico);
-  --fim-botao-texto: #09252b;
   --rodape: var(--carbono);
   --rodape-texto: #f4f4f4;
 }
@@ -662,28 +658,11 @@ a:hover > .seta {
   --legenda: #665c57;
   --veu: 24 15 10;
   --fixo-texto: #2f2825;
-  --fim-fundo: var(--petreo);
-  --fim-texto: #f4f4f4;
-  --fim-botao: var(--ceramico);
-  --fim-botao-texto: #2f2825;
   --rodape: var(--petreo);
   --rodape-texto: #f4f4f4;
 }
 
-:root[data-rodape='ceramico'] {
-  --fim-fundo: var(--ceramico);
-  --fim-texto: #09252b;
-  --fim-botao: #09252b;
-  --fim-botao-texto: #f4f4f4;
-  --rodape: var(--carbono);
-  --rodape-texto: #f4f4f4;
-}
-
 :root[data-rodape='concreto'] {
-  --fim-fundo: var(--concreto);
-  --fim-texto: #09252b;
-  --fim-botao: #09252b;
-  --fim-botao-texto: #f4f4f4;
   --rodape: var(--concreto);
   --rodape-texto: #09252b;
 }
@@ -699,6 +678,7 @@ a:hover > .seta {
    -------------------------------------------------------------------------- */
 
 .pagina {
+  padding-bottom: clamp(5rem, 8vw, 8rem);
   --vao: clamp(1rem, 1.6vw, 1.75rem);
   font-size: 1rem;
   font-weight: 300;
