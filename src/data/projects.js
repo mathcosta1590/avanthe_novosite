@@ -5,6 +5,8 @@
  * `status: 'draft'`    — dados de obra ainda não levantados (metragem, tipo de
  *                        intervenção, prazo). O layout usa placeholder até lá.
  *
+ * `status: 'arquivada'` — fora do site até ter fotos à altura.
+ *
  * `stage: 'andamento'` — obra em execução. Aparece no portfólio com selo, para
  *                        não vender como entregue o que ainda está em obra.
  *                        Ausente ou 'entregue' significa concluída.
@@ -15,7 +17,7 @@
  * genérico. Para publicar, aponte { src, alt } para arquivos em /public/obras/.
  */
 
-export const projects = [
+const todas = [
   {
     /**
      * Destaque principal do site, conforme previsto no briefing: a obra assume
@@ -130,10 +132,10 @@ export const projects = [
       'Pintura geral',
     ],
     gallery: [
-      { src: '/obras/apartamento-301-01.jpg', alt: 'Sala integrada à cozinha após a reforma' },
-      { src: '/obras/apartamento-301-02.jpg', alt: 'Estar com iluminação embutida e marcenaria sob medida' },
-      { src: '/obras/apartamento-301-03.jpg', alt: 'Cozinha com ilha e bancada' },
-      { src: '/obras/apartamento-301-04.jpg', alt: 'Varanda integrada, com bancada e vista' },
+      { src: '/ensaio/apto-sala.jpg', alt: 'Sala com painel marmorizado, luz embutida e varanda envidraçada' },
+      { src: '/ensaio/apto-cozinha.jpg', alt: 'Cozinha com ilha, marcenaria clara e metais dourados' },
+      { src: '/ensaio/apto-jantar.jpg', alt: 'Mesa de jantar com a sala e a cozinha integradas ao fundo' },
+      { src: '/ensaio/apto-varanda.jpg', alt: 'Varanda com churrasqueira, bancada e vista da cidade' },
     ],
   },
 
@@ -165,16 +167,17 @@ export const projects = [
       'Pintura geral',
     ],
     gallery: [
-      { src: '/obras/apartamento-centro-01.jpg', alt: 'Sala do apartamento após a reforma' },
-      { src: '/obras/apartamento-centro-02.jpg', alt: 'Dormitório com piso e iluminação novos' },
-      { src: '/obras/apartamento-centro-03.jpg', alt: 'Banheiro com revestimento e nichos' },
-      { src: '/obras/apartamento-centro-04.jpg', alt: 'Sala em outro ângulo, com a marcenaria' },
+      { src: '/ensaio/centro-sala.jpg', alt: 'Sala com piso de madeira, sofá azul e janela com vista da cidade' },
+      { src: '/ensaio/centro-cozinha.jpg', alt: 'Cozinha com marcenaria clara, bancada preta e luz embutida' },
+      { src: '/ensaio/centro-banheiro.jpg', alt: 'Banheiro com parede texturizada e nichos de madeira' },
+      { src: '/ensaio/centro-quarto.jpg', alt: 'Dormitório com porta de correr e iluminação embutida' },
+      { src: '/ensaio/centro-estar.jpg', alt: 'Sala vista em direção à entrada do apartamento' },
     ],
   },
 
   {
     slug: 'apartamento-bigorrilho',
-    status: 'complete',
+    status: 'arquivada',
     featured: false,
     name: 'Apartamento Bigorrilho',
     client: null,
@@ -212,7 +215,7 @@ export const projects = [
    */
   {
     slug: 'apartamento-merces',
-    status: 'complete',
+    status: 'arquivada',
     stage: 'andamento',
     featured: false,
     name: 'Apartamento Mercês',
@@ -242,7 +245,5 @@ export const projects = [
   },
 ];
 
-export const featuredProject =
-  projects.find((p) => p.featured) ?? projects.find((p) => p.status === 'complete');
-
-export const publishedProjects = projects.filter((p) => p.status === 'complete');
+/** Arquivadas ficam fora do site inteiro até terem fotos à altura. */
+export const projects = todas.filter((p) => p.status !== 'arquivada');

@@ -1,8 +1,6 @@
 /** Conteúdo da página inicial. Só fatos já publicados ou do guia de marca. */
 export const home = {
   titulo: 'A leveza que só existe quando tudo está bem estruturado.',
-  oferta:
-    'Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega.',
   whatsapp: 'Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.',
   servicos: { titulo: 'O que a Rimani faz' },
   engenheiro: {

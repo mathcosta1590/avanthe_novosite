@@ -5,12 +5,18 @@ import Seta from '../components/Seta.astro';
 import { METODO } from '../data/metodo.js';
 import { home } from '../data/home.js';
 import { projects } from '../data/projects.js';
-import { services, site, whatsapp, alvoDeConversao } from '../data/site.js';
+import { services, whatsapp, alvoDeConversao } from '../data/site.js';
 
 const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', 'data-conversao': alvoDeConversao };
-const obras = ['reforma-comercial-ruffino', 'the-best-coffee'].map((slug) => projects.find((p) => p.slug === slug));
-const capas = ['/ensaio/ruffino-copa.jpg', '/ensaio/cafe-frente.jpg'];
-const detalhes = ['ruffino-refeitorio', 'cafe-mural', 'ruffino-recepcao', 'cafe-cozinha', 'ruffino-mesa', 'cafe-fachada', 'ruffino-reuniao', 'cafe-canto', 'ruffino-deposito'];
+const porSlug = (slug) => projects.find((p) => p.slug === slug);
+/** Fotos em 3:2, o formato original dos ensaios. */
+const obras = [
+  { ...porSlug('apartamento-301'), foto: '/ensaio/apto-sala.jpg' },
+  { ...porSlug('reforma-comercial-ruffino'), foto: '/ensaio/ruffino-copa.jpg' },
+  { ...porSlug('the-best-coffee'), foto: '/ensaio/cafe-frente.jpg' },
+  { ...porSlug('apartamento-centro'), foto: '/ensaio/centro-sala.jpg' },
+];
+const alt = (o) => o.gallery.find((g) => g.src === o.foto).alt;
 const palavras = home.titulo.split(' ');
 ---
 
@@ -37,47 +43,42 @@ const palavras = home.titulo.split(' ');
     <div class="capa__texto">
       <div>
         <h1>{palavras.map((p, i) => <><span style={`--i:${i}`}>{p}</span>{' '}</>)}</h1>
-        <a class="seta" href="#rimani">Conheça a Rimani <Seta /></a>
+        <a class="chamada" href="#rimani">Conheça a Rimani <Seta /></a>
       </div>
-      <p>
-        Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do
-        diagnóstico em campo à entrega.
-      </p>
+      <p>Construção e reforma em Curitiba.</p>
     </div>
   </section>
 
   <section class="rimani" id="rimani">
-    <h2 data-reveal-item>Responsabilidade<br />não se terceiriza.</h2>
-    <div class="rimani__texto" data-reveal-item>
-      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+    <div>
+      <h2 data-reveal-item>Responsabilidade<br />não se terceiriza.</h2>
+      <div class="rimani__texto" data-reveal-item>
+        {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+      </div>
     </div>
-    <p class="rimani__assina" data-reveal-item>
-      {site.responsible.name}<br />
-      Engenheiro Civil, {site.responsible.crea}
-    </p>
-    <figure>
-      <img src="/ensaio/ruffino-entrada.jpg" alt="Escritório da Ruffino visto da entrada, com piso de madeira e parede vermelha" width="1200" height="1800" loading="lazy" />
-    </figure>
+    <img src="/ensaio/ruffino-recepcao.jpg" alt="Escritório da Ruffino com piso de madeira, painel ripado e janela para o depósito" width="1800" height="1200" loading="lazy" />
   </section>
 
   <section class="obras">
-    <h2 data-reveal-item>Obras</h2>
-    <div class="obras__par">
+    <div class="obras__topo">
+      <h2 data-reveal-item>Obras</h2>
+      <a class="chamada" href="/portfolio">Ver o portfólio <Seta /></a>
+    </div>
+    <div class="obras__grade">
       {
-        obras.map((o, i) => (
+        obras.map((o) => (
           <a href={`/portfolio/${o.slug}`} data-reveal-item>
             <div class="obras__foto">
-              <img src={capas[i]} alt={o.gallery[i ? 0 : 2].alt} width="1800" height="1200" loading="lazy" />
+              <img src={o.foto} alt={alt(o)} width="1800" height="1200" loading="lazy" />
             </div>
-            <h3>{o.name}</h3>
-            <span>{o.type}</span>
+            <div class="obras__nome">
+              <h3>{o.name}</h3>
+              <span>{o.type}</span>
+            </div>
             <p>{o.positioning}</p>
           </a>
         ))
       }
-    </div>
-    <div class="obras__tira" aria-hidden="true">
-      {detalhes.map((d) => <img src={`/ensaio/q/${d}.jpg`} alt="" width="420" height="420" loading="lazy" />)}
     </div>
   </section>
 
@@ -98,9 +99,7 @@ const palavras = home.titulo.split(' ');
   </section>
 
   <section class="faz">
-    <figure>
-      <img src="/ensaio/cafe-parede.jpg" alt="Painel verde com letreiro luminoso e mesas da The Best Coffee" width="1200" height="1800" loading="lazy" />
-    </figure>
+    <img src="/ensaio/apto-cozinha.jpg" alt="Cozinha de apartamento com ilha clara, marcenaria sob medida e metais dourados" width="1800" height="1200" loading="lazy" />
     <div>
       <h2 data-reveal-item>{home.servicos.titulo}</h2>
       <ul>
@@ -131,7 +130,7 @@ const palavras = home.titulo.split(' ');
 <script>
   // O botão fixo sai de cena onde o convite já está na tela.
   const fixo = document.querySelector('[data-fixo]') as HTMLElement | null;
-  const alvos = document.querySelectorAll('.fim, .site-footer, footer');
+  const alvos = document.querySelectorAll('.ordem, .fim, .site-footer');
   if (fixo && 'IntersectionObserver' in window) {
     const visiveis = new Set<Element>();
     const io = new IntersectionObserver((es) => {
@@ -174,7 +173,7 @@ const palavras = home.titulo.split(' ');
     line-height: 1.5;
   }
 
-  .seta {
+  .chamada {
     display: inline-flex;
     gap: 0.7em;
     align-items: center;
@@ -183,11 +182,11 @@ const palavras = home.titulo.split(' ');
     white-space: nowrap;
   }
 
-  .seta :global(svg) {
+  .chamada :global(svg) {
     transition: transform 0.4s var(--ease);
   }
 
-  .seta:hover :global(svg) {
+  .chamada:hover :global(svg) {
     transform: translate(3px, -3px);
   }
 
@@ -284,7 +283,7 @@ const palavras = home.titulo.split(' ');
     animation: palavra 0.9s calc(0.35s + var(--i) * 70ms) var(--ease) both;
   }
 
-  .capa .seta {
+  .capa .chamada {
     animation: surge 1.2s 1.3s both;
   }
 
@@ -320,78 +319,67 @@ const palavras = home.titulo.split(' ');
   }
 
   /* ---------- quem responde ---------- */
-  .rimani {
+  .rimani,
+  .faz {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
     column-gap: var(--vao);
-    padding: var(--lado) 0 var(--lado) var(--lado);
+    padding: clamp(5rem, 8vw, 8rem) var(--lado) 0;
   }
 
-  .rimani h2,
+  .rimani > div {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .rimani > img {
+    grid-column: 6 / -1;
+  }
+
+  /* Foto inteira, na proporção em que foi feita. */
+  .rimani > img,
+  .faz > img,
+  .obras__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .rimani__texto {
-    padding-top: clamp(3rem, 7vw, 7rem);
-  }
-
-  .rimani h2 {
-    grid-column: 1 / span 5;
-  }
-
-  .rimani__texto {
-    grid-column: 6 / span 3;
+    max-width: 38ch;
     color: var(--texto);
   }
 
   .rimani__texto p + p {
-    margin-top: 1.5rem;
-  }
-
-  .rimani__assina {
-    grid-column: 1 / span 4;
-    grid-row: 2;
-    align-self: end;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .rimani figure {
-    grid-column: 10 / -1;
-    grid-row: 1 / span 2;
-    margin: 0;
-  }
-
-  figure img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .rimani figure img {
-    aspect-ratio: 9 / 14;
+    margin-top: 1.25rem;
   }
 
   /* ---------- obras ---------- */
   .obras {
-    padding: clamp(5rem, 9vw, 9rem) 0 var(--lado);
+    padding: clamp(5rem, 8vw, 8rem) var(--lado);
   }
 
-  .obras h2 {
-    padding-inline: var(--lado);
-    margin-bottom: 2.5rem;
+  .obras__topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
   }
 
-  .obras__par {
+  .obras__grade {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--vao);
-    padding-inline: var(--lado);
+    gap: clamp(3rem, 4.5vw, 4.5rem) var(--vao);
   }
 
-  .obras__par a {
+  .obras__grade a {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: var(--vao);
+    align-content: start;
     color: inherit;
     text-decoration: none;
   }
@@ -403,42 +391,25 @@ const palavras = home.titulo.split(' ');
   }
 
   .obras__foto img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
     transition: transform 1.2s var(--ease);
   }
 
-  .obras__par a:hover .obras__foto img {
-    transform: scale(1.03);
+  .obras__grade a:hover .obras__foto img {
+    transform: scale(1.02);
   }
 
-  .obras__par span {
-    grid-row: 3;
+  .obras__nome span {
+    display: block;
+    margin-top: 0.25rem;
     font-weight: 300;
     color: var(--legenda);
   }
 
-  .obras__par p {
-    grid-column: 2;
-    grid-row: 2 / span 2;
+  .obras__grade p {
+    max-width: 44ch;
     color: var(--texto);
-  }
-
-  .obras__tira {
-    display: flex;
-    gap: var(--lado);
-    margin-top: clamp(3rem, 5vw, 5rem);
-    overflow: hidden;
-  }
-
-  .obras__tira img {
-    flex: 0 0 calc((100% - 7.5 * var(--lado)) / 8);
-    width: 0;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 
   /* ---------- a ordem ---------- */
@@ -473,60 +444,60 @@ const palavras = home.titulo.split(' ');
     z-index: 1;
   }
 
+  /* Número, título e texto dividem as mesmas três linhas nas cinco colunas. */
   .ordem ol {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin: auto calc(var(--lado) * -1) 0;
+    grid-template-rows: repeat(3, auto);
+    margin: auto 0 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid rgb(255 255 255 / 0.4);
   }
 
   .ordem li {
-    display: flex;
-    flex-direction: column;
-    min-height: 17.5rem;
-    padding: 1.25rem var(--vao) 3.5rem;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 1.25rem var(--vao) 4rem;
     border-left: 1px solid rgb(255 255 255 / 0.4);
   }
 
   .ordem li:first-child {
-    padding-left: var(--lado);
+    padding-left: 0;
     border-left: 0;
   }
 
+  .ordem li:last-child {
+    padding-right: 0;
+  }
+
   .ordem h3 {
-    margin-top: 0.5rem;
+    margin-top: 2.5rem;
   }
 
   .ordem li p {
-    max-width: 26ch;
-    margin-top: auto;
+    margin-top: 0.75rem;
   }
 
   /* ---------- o que faz ---------- */
   .faz {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    padding: clamp(5rem, 9vw, 9rem) var(--lado) 0 0;
+    align-items: start;
   }
 
-  .faz figure {
-    grid-column: 1 / span 3;
-    margin: 0;
-  }
-
-  .faz figure img {
-    aspect-ratio: 9 / 14;
+  .faz > img {
+    position: sticky;
+    top: 5.5rem;
+    grid-column: 1 / span 7;
   }
 
   .faz > div {
-    grid-column: 6 / -1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
+    grid-column: 9 / -1;
+  }
+
+  .faz h2 {
+    margin-bottom: 2.5rem;
   }
 
   .faz ul {
@@ -541,15 +512,16 @@ const palavras = home.titulo.split(' ');
 
   .faz a {
     display: grid;
-    grid-template-columns: 3fr 3.4fr auto;
-    gap: var(--vao);
-    padding-block: 1.4rem 2.2rem;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem var(--vao);
+    padding-block: 1.25rem 1.5rem;
     color: inherit;
     text-decoration: none;
   }
 
   .faz li p {
-    max-width: 40ch;
+    grid-row: 2;
+    max-width: 44ch;
     color: var(--texto);
   }
 
@@ -613,6 +585,11 @@ const palavras = home.titulo.split(' ');
     transition: opacity 0.3s, visibility 0.3s;
   }
 
+  .fixo[data-tom='escuro'] {
+    color: var(--carbono);
+    background: var(--paper);
+  }
+
   .fixo[data-fora] {
     opacity: 0;
     visibility: hidden;
@@ -631,7 +608,7 @@ const palavras = home.titulo.split(' ');
       gap: 0;
     }
 
-    .capa .seta,
+    .capa .chamada,
     .capa__fio,
     .capa__diagonal {
       display: none;
@@ -652,40 +629,23 @@ const palavras = home.titulo.split(' ');
     }
 
     .rimani {
-      padding: 0 var(--lado);
-    }
-
-    .rimani h2 {
       padding-top: 5rem;
     }
 
     .rimani__texto {
-      padding-top: 1.5rem;
+      margin: 1.5rem 0 2.5rem;
     }
 
-    .rimani__assina {
-      margin: 2.5rem 0;
-    }
-
-    .rimani figure {
-      margin: 0 calc(var(--lado) * -1) 0 25%;
-    }
-
-    .obras__par {
+    .obras__grade {
       grid-template-columns: minmax(0, 1fr);
-      row-gap: 3rem;
     }
 
-    .obras__par a {
+    .obras__grade a {
       display: block;
     }
 
-    .obras__par p {
+    .obras__grade p {
       margin-top: 0.75rem;
-    }
-
-    .obras__tira img {
-      flex-basis: 34vw;
     }
 
     .ordem > img {
@@ -705,13 +665,20 @@ const palavras = home.titulo.split(' ');
 
     .ordem ol {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
     }
 
+    /* Número numa coluna estreita, título e texto alinhados na outra. */
     .ordem li,
     .ordem li:first-child {
-      min-height: 0;
-      padding: 1.25rem var(--lado) 1.75rem;
+      grid-row: auto;
+      grid-template: auto auto / 2.5rem 1fr;
+      padding: 1.25rem 0 1.75rem;
       border-left: 0;
+    }
+
+    .ordem h3 {
+      margin-top: 0;
     }
 
     .ordem li + li {
@@ -719,30 +686,21 @@ const palavras = home.titulo.split(' ');
     }
 
     .ordem li p {
-      max-width: none;
-      margin-top: 0.75rem;
+      grid-column: 2;
+      margin-top: 0.5rem;
     }
 
     .faz {
-      padding: 5rem var(--lado) 0;
+      padding-top: 5rem;
     }
 
-    .faz figure {
-      width: 75%;
-      margin: 0 0 3.5rem calc(var(--lado) * -1);
+    .faz > img {
+      position: static;
+      margin-bottom: 2.5rem;
     }
 
     .faz h2 {
-      margin-bottom: 0;
-    }
-
-    .faz a {
-      grid-template-columns: 1fr auto;
-      row-gap: 0.75rem;
-    }
-
-    .faz li p {
-      grid-row: 2;
+      margin-bottom: 1.5rem;
     }
 
     .fim p {

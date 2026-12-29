@@ -15,7 +15,7 @@ Resumo do guia de marca para quem mexe no site. O guia manda; este arquivo só a
 - Texto pequeno nunca é Cerâmico sobre fundo claro, nem Monolito puro: usar `--legenda`.
 
 ## Tipo
-Mozilla Text nos títulos, Epilogue em todo o resto. Rótulo em caixa alta com traço Cerâmico só no topo das páginas internas.
+Inter Tight em todo o site (escolha do Matheus em 28/12/2026; o guia de marca usa Mozilla Text e Epilogue). Rótulo em caixa alta com traço Cerâmico só no topo das páginas internas.
 
 ## Marca e grafismo
 - Logo sempre do arquivo da agência. Nunca redigitar, distorcer ou recolorir.

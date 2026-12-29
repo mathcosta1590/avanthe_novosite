@@ -117,6 +117,40 @@ function linhasQueSobem() {
    aberto, nem perto do topo.
    ------------------------------------------------------------------------- */
 
+/* O cabeçalho é transparente: a marca e o menu mudam de cor conforme o que
+   passa embaixo. O botão fixo segue a mesma leitura. */
+function tomDoCabecalho() {
+  const flutuantes = document.querySelectorAll('[data-cabecalho], [data-fixo]');
+  const faixas = [...document.querySelectorAll('main > section, .site-footer')];
+  if (!flutuantes.length || !faixas.length) return;
+
+  const escura = (el) => {
+    const [r, g, b, a = 1] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
+    return a > 0 && 0.3 * r + 0.59 * g + 0.11 * b < 90;
+  };
+  const altura = (el) => (el.matches('[data-cabecalho]') ? 40 : window.innerHeight - 50);
+  let raf = null;
+  const ler = () => {
+    raf = null;
+    flutuantes.forEach((el) => {
+      const y = altura(el);
+      const faixa = faixas.find((f) => {
+        const { top, bottom } = f.getBoundingClientRect();
+        return top <= y && bottom > y;
+      });
+      if (faixa && escura(faixa)) el.setAttribute('data-tom', 'escuro');
+      else el.removeAttribute('data-tom');
+      el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .ordem'));
+    });
+  };
+  const pedir = () => {
+    if (raf === null) raf = requestAnimationFrame(ler);
+  };
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  ler();
+}
+
 function cabecalhoQueRecolhe() {
   const cab = document.querySelector('[data-cabecalho]');
   if (!cab || PARADO.matches) return;
@@ -226,7 +260,8 @@ function cronogramaPreenchendo() {
 
 export function initMovimento() {
   linhasQueSobem();
-  cabecalhoQueRecolhe();
+  tomDoCabecalho();
+cabecalhoQueRecolhe();
   etapasEmOrdem();
   cronogramaPreenchendo();
 }

@@ -39,12 +39,12 @@ const vertical = variant === 'vertical';
     display: block;
   }
 
-  /* Sobre a foto de abertura vale a versão para fundo escuro. */
-  :global(:root[data-fundo='branco']) :global([data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
+  /* Sobre foto ou faixa escura vale a versão para fundo escuro. */
+  :global(:root[data-fundo='branco']) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
     display: block;
   }
 
-  :global(:root[data-fundo='branco']) :global([data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
+  :global(:root[data-fundo='branco']) :global([data-tom='escuro']:not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
     display: none;
   }
 

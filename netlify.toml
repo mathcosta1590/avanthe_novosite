@@ -38,3 +38,14 @@
   from = "/obras"
   to = "/portfolio"
   status = 301
+
+# Obras arquivadas até terem fotos novas. Provisório, por isso 302.
+[[redirects]]
+  from = "/portfolio/apartamento-bigorrilho"
+  to = "/portfolio"
+  status = 302
+
+[[redirects]]
+  from = "/portfolio/apartamento-merces"
+  to = "/portfolio"
+  status = 302

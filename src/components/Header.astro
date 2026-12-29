@@ -1,11 +1,9 @@
 ---
 import { whatsapp, alvoDeConversao } from '../data/site.js';
 import Logo from './Logo.astro';
-import { nav as todos } from '../data/site.js';
+import { nav } from '../data/site.js';
 
 const { bare = false, capa = false } = Astro.props;
-/* Na abertura nova o portfólio espera as fotos do ensaio. */
-const nav = capa ? todos.filter((i) => i.href !== '/portfolio') : todos;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const isCurrent = (href) => path === href;
@@ -13,7 +11,7 @@ const isSection = (item) =>
   isCurrent(item.href) || (item.children ?? []).some((c) => isCurrent(c.href));
 ---
 
-<header class="site-header section--carbono" data-cabecalho data-capa={capa ? 'sim' : undefined} data-bare={bare ? 'true' : 'false'}>
+<header class="site-header section--carbono" data-cabecalho data-capa={capa ? 'sim' : undefined} data-tom={capa ? 'escuro' : undefined} data-bare={bare ? 'true' : 'false'}>
   <div class="shell site-header__inner">
     {
       /* Na landing de campanha a marca não é link: a regra da página proíbe
@@ -144,10 +142,12 @@ const isSection = (item) =>
     margin-bottom: -88px;
   }
 
-  .site-header[data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden]))) {
+  .site-header[data-tom='escuro']:not(:has([data-nav-panel]:not([hidden]))) {
     --campo-texto: #ffffff;
+  }
+
+  .site-header[data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden]))) {
     background: transparent;
-    border-color: transparent;
   }
 
   /* Só tipografia: o convite para orçamento fica no botão fixo da página. */

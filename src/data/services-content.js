@@ -106,9 +106,9 @@ export const serviceContent = {
     // Uma foto por frente, em retrato, na coluna ao lado do texto. As páginas
     // de serviço eram as únicas do site sem imagem nenhuma.
     foto: {
-      src: '/servicos/gestao-de-obras.jpg',
-      alt: 'Ambiente em execução no Apartamento Mercês, durante o acompanhamento técnico.',
-      obra: { slug: 'apartamento-merces', nome: 'Apartamento Mercês', tipo: 'Reforma residencial', emObra: true },
+      src: '/ensaio/apto-varanda.jpg',
+      alt: 'Varanda do Apartamento 301, com churrasqueira, bancada e vista da cidade.',
+      obra: { slug: 'apartamento-301', nome: 'Apartamento 301', tipo: 'Reforma residencial' },
     },
     aside: {
       title: 'O que entra no relatório semanal',

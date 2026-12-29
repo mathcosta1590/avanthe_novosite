@@ -3,8 +3,7 @@
 /* ==========================================================================
    Construtora Rimani: sistema visual
    Fonte da verdade: guia de marca, resumido em DESIGN.md.
-   Mozilla Text nos títulos, Epilogue no corpo. Carbono e Caulim dominam,
-   Cerâmico só na ação principal e no grafismo.
+   Inter Tight em tudo, escolha do Matheus. A cor vem das fotos.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -39,8 +38,8 @@
   --rule-strong: #bdbcbc;
 
   /* Tipografia */
-  --titulo: 'Mozilla Text', 'Segoe UI', system-ui, sans-serif;
-  --font: 'Epilogue', 'Segoe UI', system-ui, sans-serif;
+  --titulo: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 
   --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
   --step-0: clamp(0.95rem, 0.92rem + 0.16vw, 1.06rem);
@@ -542,7 +541,16 @@ a:hover > .seta {
 }
 
 .site-header[data-compacto] {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  background: color-mix(in srgb, var(--campo) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* Sobre foto, transparente de verdade. */
+.site-header[data-sobre-foto]:not(:has([data-nav-panel]:not([hidden]))) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .site-header[data-oculto] {
@@ -603,11 +611,11 @@ a:hover > .seta {
 }
 
 
-/* Opções em teste: cor e fonte. A escolhida vira a raiz e as outras saem. */
+/* Opções de cor em teste. A escolhida vira a raiz e as outras saem. */
 :root {
   --veu: 0 0 0;
   --peso: 300;
-  --aperto: -0.03em;
+  --aperto: -0.015em;
 }
 
 :root[data-cor='branco'] {
@@ -657,6 +665,8 @@ a:hover > .seta {
   --concreto-claro: #d8d8d6;
   --fim-fundo: #1d2121;
   --fim-texto: #e8e8e6;
+  --fixo: #1d2121;
+  --fixo-texto: #e8e8e6;
 }
 
 :root[data-cor='areia'],
@@ -668,22 +678,4 @@ a:hover > .seta {
   --campo: var(--fim-fundo);
   --campo-texto: var(--fim-texto);
   --campo-suave: color-mix(in srgb, var(--fim-texto) 72%, transparent);
-}
-
-:root[data-fonte='inter'] {
-  --titulo: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --aperto: -0.015em;
-}
-
-
-:root[data-fonte='albert'] {
-  --titulo: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
-}
-
-:root[data-fonte='newsreader'] {
-  --titulo: 'Newsreader', Georgia, serif;
-  --font: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
-  --aperto: -0.025em;
 }
