@@ -772,12 +772,25 @@ a:hover > .seta {
 
 /* Uma coluna só, da largura da foto. */
 .par__texto p {
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: 1rem;
   line-height: 1.6;
 }
 
 .par__texto p + p {
   margin-top: 1.25rem;
+}
+
+/* No computador o corpo é proporcional à coluna (cqi), então as linhas quebram no
+   mesmo ponto em qualquer janela, e a margem direita é reta. */
+@media (min-width: 901px) {
+  .par__conteudo {
+    container-type: inline-size;
+  }
+
+  .par__texto p {
+    font-size: clamp(1rem, 2.72cqi, 1.4rem);
+    text-align: justify;
+  }
 }
 
 /* Linhas de rótulo e valor. */

@@ -12,7 +12,7 @@ export const servicos = {
     linha: 'Casas e espaços comerciais novos.',
     titulo: ['Uma boa construção', 'começa no terreno.'],
     texto: [
-      'Construímos casas e espaços comerciais, do terreno à entrega. Topografia, projetos e locação da obra vêm primeiro, porque definem a fundação, os níveis e tudo o que sobe depois.',
+      'Construímos casas e espaços comerciais, do terreno à entrega. Topografia, projetos e locação da obra vêm primeiro, porque definem a fundação, os níveis e tudo o que será construído depois.',
       'O método construtivo é escolhido para cada projeto, conforme o terreno, o prazo e o orçamento. O planejamento organiza etapas, compras e equipes, e você acompanha o avanço toda semana.',
     ],
     lista: {
@@ -28,7 +28,7 @@ export const servicos = {
     titulo: ['Reforma se planeja', 'antes de demolir.'],
     texto: [
       'Reformamos casas, apartamentos, lojas e escritórios. Começamos pelo levantamento do imóvel, com medidas, estrutura e instalações existentes, para compatibilizar o projeto com o que já está construído.',
-      'Depois organizamos a sequência da obra: demolição, instalações, revestimentos, marcenaria e pintura, cada equipe na sua hora. No retrofit, modernizamos as instalações e os ambientes e aproveitamos o que ainda está bom.',
+      'Depois organizamos a sequência: demolição, instalações, revestimentos, marcenaria e pintura, cada equipe na sua hora. No retrofit, modernizamos instalações e ambientes e aproveitamos o que está bom.',
     ],
     lista: {
       titulo: 'Como conduzimos',
@@ -42,8 +42,8 @@ export const servicos = {
     linha: 'Projeto, alvará e responsabilidade técnica.',
     titulo: ['Da obra irregular', 'ao alvará em dia.'],
     texto: [
-      'Começamos pelo que já existe: projeto, alvará, notas fiscais e o que foi de fato construído. Com isso montamos um plano de regularização, com as etapas e o prazo de cada uma.',
-      'Se o responsável técnico anterior saiu, assumimos a responsabilidade, fazemos os memoriais, adequamos o projeto e conduzimos o processo na prefeitura, na Sanepar e na Copel. Você pode contratar só a regularização, mesmo que a obra seja de outra empresa.',
+      'Começamos pelo que já existe: projeto, alvará, notas fiscais e o que foi de fato construído. Com isso montamos um plano de regularização, com as etapas em ordem e o prazo de cada uma.',
+      'Se o responsável técnico anterior saiu, assumimos a responsabilidade, fazemos os memoriais, adequamos o projeto e conduzimos o processo na prefeitura, na Sanepar e na Copel. Você pode contratar só a regularização, mesmo que a obra tenha sido executada por outra empresa.',
     ],
     lista: {
       titulo: 'Situações que resolvemos',
@@ -57,8 +57,8 @@ export const servicos = {
     linha: 'Obra por administração.',
     titulo: ['Você paga o custo real', 'e vê cada nota.'],
     texto: [
-      'Na obra por administração, cada material e cada serviço é pago pelo custo real, com nota fiscal em seu nome, e a Rimani recebe uma taxa sobre esse custo. Cuidamos do planejamento, das compras, das equipes e da documentação.',
-      'Nas compras maiores, apresentamos pelo menos três cotações com a nossa recomendação, e a escolha é sua. Desconto de fornecedor fica com você. Também assumimos a gestão de obras que já começaram.',
+      'Na obra por administração, materiais e serviços são pagos pelo custo real, com nota fiscal em seu nome, e a Rimani recebe uma taxa sobre esse custo. Cuidamos do planejamento, das compras, da contratação das equipes e da documentação, e você acompanha os gastos por etapa.',
+      'Nas compras maiores, apresentamos pelo menos três cotações com a nossa recomendação, e a escolha é sua. Desconto de fornecedor fica com você. Também assumimos obras já iniciadas.',
     ],
     lista: {
       titulo: 'O que você recebe',

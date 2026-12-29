@@ -22,7 +22,7 @@ export const site = {
     number: '5541984468168',
     display: '(41) 98446-8168',
   },
-  instagram: 'https://www.instagram.com/construtorarimani',
+  instagram: 'https://www.instagram.com/construtora.rimani',
   email: 'contato@construtorarimani.com.br',
   // ID de conversão do Google Ads. Preencher com os valores reais da conta
   // antes de publicar: o evento só dispara no envio do formulário de orçamento.

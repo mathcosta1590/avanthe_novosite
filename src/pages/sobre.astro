@@ -5,18 +5,28 @@ import { site, whatsapp, alvoDeConversao } from '../data/site.js';
 
 // Retrato do Matheus: quando a foto chegar, preencher src e alt em site.responsible.retrato.
 const { name, title, crea, retrato } = site.responsible;
+
+/* História e princípios vêm do guia de marca, do briefing e da sequência de transição do Instagram. */
+const FICA = ['A mesma equipe', 'A mesma responsabilidade técnica', 'O mesmo compromisso com o prazo', 'As obras em andamento seguem normalmente'];
+const PRINCIPIOS = [
+  ['Engenharia antes da improvisação', 'Visita ao imóvel, projetos compatibilizados e orçamento discriminado antes de começar.'],
+  ['Prazo é uma forma de respeito', 'O cronograma é combinado com você antes do início e acompanhado até a entrega.'],
+  ['O detalhe é parte da estrutura', 'Impermeabilização e instalações são conferidas antes de ficarem escondidas pelo acabamento.'],
+  ['Retrofit é enxergar valor onde já existe', 'Aproveitamos o que está bom e modernizamos o que precisa.'],
+  ['Complexidade não precisa chegar ao cliente', 'Você recebe um relatório com fotos e decide o que importa, já com o custo e o prazo.'],
+];
 ---
 
 <Base
   title="Sobre"
-  description="A Rimani é uma construtora de Curitiba. O engenheiro que assina a obra é o mesmo que acompanha a execução e fala com você."
+  description="A Rimani é uma construtora de Curitiba. Antes Avanthe Engenharia, mudou de nome e manteve a equipe, os princípios e a responsabilidade técnica."
 >
   <div class="pagina">
     <section class="par">
       <div class="par__lado">
         <div>
           <h1>Sobre a Rimani</h1>
-          <p>Construímos e reformamos em Curitiba, com o mesmo engenheiro da visita à entrega.</p>
+          <p>Construímos e reformamos em Curitiba. Antes, Avanthe Engenharia.</p>
         </div>
         <a class="par__pedir" href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="sobre">Solicite um orçamento <Seta /></a>
       </div>
@@ -27,24 +37,23 @@ const { name, title, crea, retrato } = site.responsible;
           <figcaption><a href="/portfolio/apartamento-301">Apartamento 301</a></figcaption>
         </figure>
 
-        <h2>O que você não vê<br />sustenta o que você vê.</h2>
+        <h2>Rimani vem de <span lang="it">rimanere</span>,<br />permanecer em italiano.</h2>
+        <div class="par__texto">
+          <p>Começamos em 2026 como Avanthe Engenharia, com foco em reformas e retrofit e um engenheiro à frente de cada obra, da primeira visita à entrega das chaves. Escolhemos a construção civil porque a obra fica: quem passar em frente a ela daqui a cinquenta anos ainda vai poder vê-la.</p>
+          <p>A empresa cresceu, e o nome precisava crescer junto. “Engenharia” ficou pequeno para quem reforma, faz retrofit e constrói do zero. Rimani diz o que queremos de cada obra: durar uma vida inteira.</p>
+        </div>
+
+        <h3>Mudou o nome. O resto fica.</h3>
+        <ul class="linhas">{FICA.map((f) => <li>{f}</li>)}</ul>
+
+        <div class="simbolo">
+          <img src="/marca/rimani-simbolo.webp" alt="Símbolo da Rimani, formado por linhas diagonais paralelas" loading="lazy" />
+          <p>O símbolo repete linhas, uma ao lado da outra. Uma obra bem feita também é assim: uma camada de cada vez.</p>
+        </div>
+
+        <h2>Nossos princípios</h2>
         <dl class="fatos sobre">
-          <div>
-            <dt>Antes da obra</dt>
-            <dd>Visita ao imóvel, projetos compatibilizados, orçamento discriminado e cronograma combinado com você.</dd>
-          </div>
-          <div>
-            <dt>Durante</dt>
-            <dd>Estrutura, impermeabilização e instalações são conferidas antes de ficarem escondidas pelo acabamento.</dd>
-          </div>
-          <div>
-            <dt>Para você</dt>
-            <dd>Relatório com fotos toda semana. Mudanças só com a sua aprovação por escrito, já com o custo e o prazo.</dd>
-          </div>
-          <div>
-            <dt>A empresa</dt>
-            <dd>A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras do portfólio são os mesmos.</dd>
-          </div>
+          {PRINCIPIOS.map(([p, x]) => <div><dt>{p}</dt><dd>{x}</dd></div>)}
         </dl>
 
         <h3>Quem responde pela obra</h3>
@@ -71,12 +80,40 @@ const { name, title, crea, retrato } = site.responsible;
   }
 
   .sobre > div {
-    grid-template-columns: 9rem 1fr;
-    padding-block: 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding-block: 1.4rem;
+  }
+
+  .sobre dt {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: inherit;
   }
 
   .sobre dd {
-    max-width: 52ch;
+    color: var(--texto);
+  }
+
+  .simbolo {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: calc(2 * var(--vao));
+    align-items: center;
+    margin-top: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .simbolo img {
+    width: min(100%, 11rem);
+    height: auto;
+  }
+
+  .simbolo p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--texto);
   }
 
   .quem {
@@ -111,6 +148,12 @@ const { name, title, crea, retrato } = site.responsible;
     color: var(--texto);
   }
 
+  @media (min-width: 901px) {
+    .simbolo p {
+      font-size: clamp(1rem, 2.72cqi, 1.4rem);
+    }
+  }
+
   @media (max-width: 900px) {
     .par__lado p {
       margin-top: 1rem;
@@ -118,13 +161,9 @@ const { name, title, crea, retrato } = site.responsible;
   }
 
   @media (max-width: 560px) {
-    .sobre > div,
+    .simbolo,
     .quem {
       grid-template-columns: 1fr;
-    }
-
-    .sobre > div {
-      gap: 0.35rem;
     }
   }
 </style>
