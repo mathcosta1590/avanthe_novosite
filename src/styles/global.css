@@ -770,8 +770,14 @@ a:hover > .seta {
   color: var(--texto);
 }
 
+/* Uma coluna só, da largura da foto. */
 .par__texto p {
-  max-width: 62ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.par__texto p + p {
+  margin-top: 1.25rem;
 }
 
 /* Linhas de rótulo e valor. */
@@ -824,18 +830,6 @@ a:hover > .seta {
     grid-column: 6 / -1;
   }
 
-  .par__texto {
-    display: grid;
-    gap: 1.25rem;
-  }
-}
-
-/* Abaixo disso, duas colunas de texto ficam estreitas demais. */
-@media (min-width: 1200px) {
-  .par__texto {
-    grid-template-columns: 1fr 1fr;
-    gap: calc(2 * var(--vao));
-  }
 }
 
 @media (max-width: 900px) {
@@ -850,10 +844,6 @@ a:hover > .seta {
 
   .par__conteudo {
     margin-top: 2rem;
-  }
-
-  .par__texto p + p {
-    margin-top: 1.25rem;
   }
 
   .par__pedir {

@@ -25,14 +25,14 @@ export const servicos = {
   'reforma-retrofit': {
     foto: { src: '/ensaio/apto-sala.jpg', alt: 'Sala do Apartamento 301 depois da reforma, com painel marmorizado, luz embutida e varanda envidraçada', obra: 'apartamento-301' },
     linha: 'Casas, apartamentos, lojas e escritórios.',
-    titulo: ['Primeiro a visita,', 'depois o orçamento.'],
+    titulo: ['Reforma se planeja', 'antes de demolir.'],
     texto: [
-      'Vamos ao imóvel antes de falar em preço. Olhamos a estrutura, as instalações e os sinais de problema antigo, e comparamos o projeto com o que foi construído.',
-      'Da visita sai um orçamento discriminado, com o que está incluso e o que fica de fora. A reforma pode ser contratada por empreitada, com valor fechado para esse escopo, ou por administração, em que você paga o custo real da obra mais uma taxa.',
+      'Reformamos casas, apartamentos, lojas e escritórios. Começamos pelo levantamento do imóvel, com medidas, estrutura e instalações existentes, para compatibilizar o projeto com o que já está construído.',
+      'Depois organizamos a sequência da obra: demolição, instalações, revestimentos, marcenaria e pintura, cada equipe na sua hora. No retrofit, modernizamos as instalações e os ambientes e aproveitamos o que ainda está bom.',
     ],
     lista: {
-      titulo: 'O que reformamos',
-      itens: ['Casas e apartamentos, do piso à marcenaria', 'Lojas e escritórios, com a data de abertura no cronograma', 'Instalações elétricas e hidráulicas', 'Unidades em condomínio, conforme as normas do edifício'],
+      titulo: 'Como conduzimos',
+      itens: ['Levantamento do imóvel e das instalações', 'Projeto compatibilizado com o existente', 'Planejamento de etapas, compras e equipes', 'Obra em condomínio conforme as normas do edifício'],
     },
     mensagem: 'Olá! Vim pelo site da Rimani e quero um orçamento de reforma.',
   },
