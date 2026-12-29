@@ -234,33 +234,7 @@ function etapasEmOrdem() {
 }
 
 /* -------------------------------------------------------------------------
-   6. Cronograma preenchendo
-   ------------------------------------------------------------------------- */
-
-function cronogramaPreenchendo() {
-  const quadros = [...document.querySelectorAll('[data-cronograma]')];
-  if (!quadros.length || PARADO.matches) return;
-
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entradas) => {
-        entradas.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.setAttribute('data-correndo', '');
-          obs.unobserve(e.target);
-        });
-      },
-      { threshold: 0.3 }
-    );
-    quadros.forEach((q) => obs.observe(q));
-    window.setTimeout(() => quadros.forEach((q) => q.setAttribute('data-correndo', '')), 4000);
-  } else {
-    quadros.forEach((q) => q.setAttribute('data-correndo', ''));
-  }
-}
-
-/* -------------------------------------------------------------------------
-   7. Índice com fotos
+   6. Índice com fotos
    -------------------------------------------------------------------------
    A foto acompanha o item apontado e fica nele até outro ser apontado.
    ------------------------------------------------------------------------- */
@@ -288,5 +262,4 @@ export function initMovimento() {
   tomDoCabecalho();
 cabecalhoQueRecolhe();
   etapasEmOrdem();
-  cronogramaPreenchendo();
 }

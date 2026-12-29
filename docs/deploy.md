@@ -45,7 +45,7 @@ funcionam depois do deploy e nunca foram exercitadas de verdade:
 
 - Durações do cronograma em `src/data/services-content.js` (marcadas
   `PENDENTE DE VALIDAÇÃO`): são média de setor, não medição de obra nossa.
-  Alimentam `/reforma-retrofit` e a landing `/reforma-comercial`.
+  Alimentam `/reforma-retrofit`.
 - Área e prazo faltando em The Best Coffee, Apartamento 301, Apartamento
   Centro e Apartamento Mercês.
 - Uma obra em andamento ainda fora do portfólio.

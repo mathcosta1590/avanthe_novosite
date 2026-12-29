@@ -43,7 +43,6 @@ src/
 | `/reforma-retrofit` | Serviço institucional |
 | `/regularizacao-tecnica` | Serviço institucional |
 | `/gestao-de-obras` | Serviço institucional |
-| `/reforma-comercial` | **Landing de campanha** (Google Ads) |
 | `/portfolio` e `/portfolio/[obra]` | Portfólio |
 | `/contato` | Formulário de orçamento |
 | `/recrutamento` | Trabalhe conosco |
@@ -73,7 +72,7 @@ São isolados entre si, cada um com nome próprio no Netlify Forms:
 
 | Formulário | Rota | Dispara conversão? |
 | --- | --- | --- |
-| Orçamento | `/contato` e `/reforma-comercial` | **Sim** |
+| Orçamento | `/contato` | **Sim** |
 | Trabalhe conosco | `/recrutamento` | Não |
 | Fornecedor parceiro | `/fornecedores` | Não |
 
@@ -101,15 +100,6 @@ Outros comportamentos já implementados:
   bloqueio — um falso positivo não pode derrubar um lead real.
 - **Antispam** por honeypot, sem fricção visível.
 - **Anexo** de projeto ou planta (PDF ou imagem, até 8 MB) no orçamento.
-
-### Landing de campanha
-
-`/reforma-comercial` segue a regra de página: sem menu, sem rodapé de navegação,
-sem links para serviços ou portfólio, e a marca no topo não é link. O único
-destino é o formulário de orçamento, no topo e no fim. A única exceção é o link
-da política de privacidade no rodapé legal, exigido para veicular anúncios que
-coletam dados. A landing também fica fora do `sitemap.xml` de propósito: ela
-existe para tráfego pago, e indexá-la concorreria com `/reforma-retrofit`.
 
 ## Direção visual
 
