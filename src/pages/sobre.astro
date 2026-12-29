@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Abertura from '../components/Abertura.astro';
+import Etapas from '../components/Etapas.astro';
 import Fixo from '../components/Fixo.astro';
 import { METODO } from '../data/metodo.js';
 import { site } from '../data/site.js';
@@ -22,7 +23,7 @@ const { name, title, crea, retrato } = site.responsible;
       linha="Construímos e reformamos em Curitiba, com um engenheiro do diagnóstico à entrega."
     />
 
-    <section class="dupla">
+    <section class="tese">
       <h2 data-reveal-item>O que você não vê<br />sustenta o que você vê.</h2>
       <div data-reveal-item>
         <p>O trabalho começa antes da obra: no diagnóstico em campo, na compatibilização dos projetos, no cronograma que diz o que acontece em cada semana.</p>
@@ -30,20 +31,7 @@ const { name, title, crea, retrato } = site.responsible;
       </div>
     </section>
 
-    <section class="etapas">
-      <h2 data-reveal-item>Toda obra segue a mesma ordem.</h2>
-      <ol>
-        {
-          METODO.map((m, i) => (
-            <li data-reveal-item>
-              <span>{i + 1}</span>
-              <h3>{m.title.replace(/\.$/, '')}</h3>
-              <p>{m.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+    <Etapas titulo="Toda obra segue a mesma ordem." itens={METODO} />
 
     <section class="quem">
       <div>
@@ -59,59 +47,21 @@ const { name, title, crea, retrato } = site.responsible;
 </Base>
 
 <style>
-  .etapas {
-    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
-  }
-
-  /* Número, título e texto dividem as mesmas três linhas nas cinco colunas. */
-  .etapas ol {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    margin: clamp(2.5rem, 4vw, 4rem) 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--rule-strong);
-  }
-
-  .etapas li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    padding: 1.25rem var(--vao) 0;
-    border-left: 1px solid var(--rule-strong);
-  }
-
-  .etapas li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .etapas li:last-child {
-    padding-right: 0;
-  }
-
-  .etapas h3 {
-    margin-top: 2.5rem;
-  }
-
-  .etapas p {
-    margin-top: 0.75rem;
-    color: var(--texto);
-    text-wrap: balance;
-  }
-
   .quem {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--vao);
     align-items: center;
-    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
   .quem > div:first-child {
     grid-column: 1 / span 4;
+  }
+
+  .quem h2 {
+    font-size: clamp(2.1rem, 3.6vw, 4rem);
+    letter-spacing: -0.035em;
   }
 
   .quem p {
@@ -136,32 +86,6 @@ const { name, title, crea, retrato } = site.responsible;
   }
 
   @media (max-width: 860px) {
-    .etapas ol {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-    }
-
-    .etapas li,
-    .etapas li:first-child {
-      grid-row: auto;
-      grid-template: auto auto / 2.5rem 1fr;
-      padding: 1.25rem 0 1.5rem;
-      border-left: 0;
-    }
-
-    .etapas li + li {
-      border-top: 1px solid var(--rule-strong);
-    }
-
-    .etapas h3 {
-      margin-top: 0;
-    }
-
-    .etapas p {
-      grid-column: 2;
-      margin-top: 0.5rem;
-    }
-
     .quem {
       display: block;
     }

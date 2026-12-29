@@ -4,6 +4,8 @@ import Logo from './Logo.astro';
 import { nav } from '../data/site.js';
 
 const { bare = false, capa = false } = Astro.props;
+/* Páginas com metade foto já nascem com o menu escuro, sem piscar. */
+const metade = /^\/(contato|recrutamento|fornecedores)\/?$/.test(Astro.url.pathname);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const isCurrent = (href) => path === href;
@@ -11,7 +13,7 @@ const isSection = (item) =>
   isCurrent(item.href) || (item.children ?? []).some((c) => isCurrent(c.href));
 ---
 
-<header class="site-header section--carbono" data-cabecalho data-capa={capa ? 'sim' : undefined} data-tom={capa ? 'escuro' : undefined} data-bare={bare ? 'true' : 'false'}>
+<header class="site-header section--carbono" data-cabecalho data-capa={capa ? 'sim' : undefined} data-tom={capa ? 'escuro' : undefined} data-metade={metade ? '' : undefined} data-bare={bare ? 'true' : 'false'}>
   <div class="shell site-header__inner">
     {
       /* Na landing de campanha a marca não é link: a regra da página proíbe
@@ -89,7 +91,6 @@ const isSection = (item) =>
       )
     }
 
-    {bare && <span class="site-header__tag">Engenharia e obras · Curitiba</span>}
   </div>
 
   {
@@ -172,13 +173,6 @@ const isSection = (item) =>
   .site-header__brand {
     text-decoration: none;
     margin-right: auto;
-  }
-
-  .site-header__tag {
-    font-size: var(--step--1);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--campo-suave);
   }
 
   .site-nav__list {

@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Seta from '../components/Seta.astro';
+import Etapas from '../components/Etapas.astro';
 import Cronograma from '../components/Cronograma.astro';
 import { cronograma } from '../data/services-content.js';
 import { whatsapp, alvoDeConversao, site } from '../data/site.js';
@@ -40,69 +43,43 @@ const steps = [
   title="Reforma e retrofit comercial em Curitiba"
   description="Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso. Diagnóstico técnico antes da obra, contrato com ART e seguro de obra."
   bare={true}
+  capa={true}
 >
 <div class="pagina">
   <!-- Hero: repete a intenção do anúncio na headline -->
-  <section class="lp-hero section--carbono">
-    <div class="shell lp-hero__inner">
-      <div class="lp-hero__text">
-        <h1 class="headline">
-          Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso.
-        </h1>
-        <p class="lede lp-hero__lede">
-          Diagnóstico técnico antes de qualquer obra, contrato com ART e seguro de
-          obra antes do início, e relatório de andamento toda semana.
-        </p>
-        <a
-          class="btn lp-hero__cta"
-          href={whatsapp(MENSAGEM)}
-          target="_blank"
-          rel="noopener"
-          data-conversao={alvoDeConversao}
-          data-origem="lp-topo"
-        >
-          Solicite um orçamento
-        </a>
-      </div>
+  <Abertura
+    src="/ensaio/ruffino-salao.jpg"
+    alt="Centro administrativo da Ruffino depois do retrofit"
+    title="Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso."
+    frase={true}
+    linha="Diagnóstico técnico antes de qualquer obra, contrato com ART e seguro de obra antes do início, e relatório de andamento toda semana."
+    ficha={[['Na foto', 'Comercial Ruffino, reforma e retrofit comercial']]}
+  >
+    <div class="lp-acao">
+      <a class="lp-botao" href={whatsapp(MENSAGEM)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="lp-topo">Solicite um orçamento <Seta /></a>
+      <span>ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a></span>
+    </div>
+  </Abertura>
 
-      <div class="lp-hero__form" id="orcamento-topo">
-        <h2 class="lp-form__title">Fale com o engenheiro</h2>
-        <p class="lp-form__note">
-          Sem formulário e sem atendente. Você manda a mensagem e quem responde é quem vai
-          conduzir a obra, em até um dia útil.
-        </p>
-        <a
-          class="btn lp-form__btn"
-          href={whatsapp(MENSAGEM)}
-          target="_blank"
-          rel="noopener"
-          data-conversao={alvoDeConversao}
-          data-origem="lp-caixa"
-        >
-          Solicite um orçamento
-        </a>
-        <p class="lp-form__tel">
-          ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a>
-        </p>
-      </div>
+  <section class="tese">
+    <h2>Fale com o engenheiro.</h2>
+    <div>
+      <p>
+        Sem formulário e sem atendente. Você manda a mensagem e quem responde é quem vai
+        conduzir a obra, em até um dia útil.
+      </p>
     </div>
   </section>
 
   <!-- Case único, em profundidade -->
-  <section class="section section--tall">
-    <div class="shell lp-case">
-      <div class="lp-case__media">
-        <img src="/ensaio/ruffino-salao.jpg" alt="Centro administrativo da Ruffino depois do retrofit" width="1800" height="1200" loading="lazy" />
-      </div>
-      <div class="lp-case__body">
-        <h2 class="title">Comercial Ruffino</h2>
-        <div class="prose lp-case__text">
-          <p>
-            A nova sede administrativa da Ruffino, na Cidade Industrial, refeita por inteiro:
-            elétrica nova, hidráulica revisada, rede de dados, forro acústico, piso e pintura.
-          </p>
-        </div>
-      </div>
+  <section class="lp-case">
+    <img src="/ensaio/ruffino-recepcao.jpg" alt="Escritório da Ruffino, com painel ripado e janela para o depósito" width="1800" height="1200" loading="lazy" />
+    <div>
+      <h2>Comercial Ruffino</h2>
+      <p>
+        A nova sede administrativa da Ruffino, na Cidade Industrial, refeita por inteiro:
+        elétrica nova, hidráulica revisada, rede de dados, forro acústico, piso e pintura.
+      </p>
     </div>
   </section>
 
@@ -113,8 +90,8 @@ const steps = [
     escritório, e o medo não é preço: é quanto tempo fica fechado. O
     cronograma mostra o que texto nenhum mostra, que é as etapas se sobrepondo — que é como o prazo encurta.
   -->
-  <section class="section section--tall">
-    <div class="shell">
+  <section class="lp-bloco">
+    <div>
       <Cronograma
         titulo={cronograma.titulo}
         etapas={cronograma.etapas}
@@ -125,39 +102,19 @@ const steps = [
   </section>
 
   <!-- Como funciona -->
-  <section class="section section--tall">
-    <div class="shell">
-      <h2 class="headline lp-steps__title">Três passos, nesta ordem.</h2>
-      <div class="lp-steps">
-        <ol>{steps.map((p, i) => <li><span>{i + 1}</span><h3>{p.title.replace(/\.$/, '')}</h3><p>{p.text}</p></li>)}</ol>
-      </div>
-    </div>
-  </section>
+  <Etapas titulo="Três passos, nesta ordem." itens={steps} />
 
-  <!-- CTA final: o formulário de novo -->
-  <section class="section section--tall" id="orcamento">
-    <div class="shell lp-final">
-      <div class="lp-final__text">
-        <h2 class="headline">Sua obra comercial começa pelo diagnóstico.</h2>
-        <p class="lede lp-final__lede">
-          Chame no WhatsApp e receba um diagnóstico técnico para o seu projeto de reforma ou
-          retrofit.
-        </p>
-      </div>
-      <div class="lp-final__form">
-        <a
-          class="btn lp-form__btn"
-          href={whatsapp(MENSAGEM)}
-          target="_blank"
-          rel="noopener"
-          data-conversao={alvoDeConversao}
-          data-origem="lp-final"
-        >
-          Solicite um orçamento
-        </a>
-        <p class="lp-form__tel">
-          ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a>
-        </p>
+  <!-- CTA final -->
+  <section class="tese" id="orcamento">
+    <h2>Sua obra comercial começa pelo diagnóstico.</h2>
+    <div>
+      <p>
+        Chame no WhatsApp e receba um diagnóstico técnico para o seu projeto de reforma ou
+        retrofit.
+      </p>
+      <div class="lp-acao">
+        <a class="lp-botao" href={whatsapp(MENSAGEM)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="lp-final">Solicite um orçamento <Seta /></a>
+        <span>ou ligue <a href={`tel:+${site.whatsapp.number}`}>{site.whatsapp.display}</a></span>
       </div>
     </div>
   </section>
@@ -165,158 +122,66 @@ const steps = [
 </Base>
 
 <style>
-  .lp-form__btn {
-    width: 100%;
-    justify-content: center;
-    font-size: var(--step-1);
-    padding: var(--space-s) var(--space-l);
+  .lp-acao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    align-items: center;
+    margin-top: clamp(1.5rem, 2.2vw, 2.25rem);
   }
 
-  .lp-form__tel {
-    margin: var(--space-s) 0 0;
-    font-size: var(--step-0);
-    color: var(--texto);
+  .lp-botao {
+    display: inline-flex;
+    gap: 0.9em;
+    align-items: center;
+    padding: 1.15rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--fixo-texto);
+    background: var(--fixo);
   }
 
-  .lp-form__tel a {
-    color: var(--carbono);
-    font-weight: 600;
-  }
-
-  .lp-hero {
-    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5.5rem);
-  }
-
-  .lp-hero__inner {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: var(--space-2xl);
-    align-items: start;
-  }
-
-  .lp-hero__text h1 {
-    max-width: 15ch;
-  }
-
-  .lp-hero__lede {
-    margin-top: var(--space-l);
-  }
-
-  .lp-hero__cta {
-    margin-top: var(--space-l);
-  }
-
-  .lp-hero__form {
-    padding: var(--space-l);
-    border: 1px solid var(--rule-strong);
-  }
-
-  .lp-form__title {
-    font-size: var(--step-2);
-    letter-spacing: -0.025em;
-  }
-
-  .lp-form__note {
-    margin-top: var(--space-2xs);
-    margin-bottom: var(--space-l);
-    font-size: var(--step--1);
-    color: var(--legenda);
+  .lp-acao span a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
   .lp-case {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: var(--space-2xl);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
     align-items: center;
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
-  .lp-case__text {
-    margin-top: var(--space-m);
+  .lp-case img {
+    grid-column: 1 / span 7;
+    width: 100%;
   }
 
-  .lp-steps__title {
-    max-width: 14ch;
-    margin-bottom: var(--space-xl);
+  .lp-case > div {
+    grid-column: 9 / -1;
   }
 
-  .lp-steps ol {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--rule-strong);
-  }
-
-  .lp-steps li {
-    padding: 1.25rem var(--vao) 0;
-    border-left: 1px solid var(--rule-strong);
-  }
-
-  .lp-steps li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .lp-steps h3 {
-    margin: 2.5rem 0 0.75rem;
-  }
-
-  .lp-steps p {
+  .lp-case p {
+    margin-top: 1.5rem;
     color: var(--texto);
-    text-wrap: balance;
   }
 
-  .lp-final {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2xl);
-    align-items: start;
+  .lp-bloco {
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
-  .lp-final__text h2 {
-    max-width: 14ch;
-  }
-
-  .lp-final__lede {
-    margin-top: var(--space-l);
-  }
-
-  /* Na landing, o CTA do topo some quando o hero traz o formulário ao lado. */
-  @media (min-width: 981px) {
-    .lp-hero__cta {
-      display: none;
-    }
-  }
-
-  @media (max-width: 980px) {
-    .lp-hero__inner,
-    .lp-case,
-    .lp-final {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
+  /* Uma etapa por linha: número, nome grande e o que acontece nela. */
+  @media (max-width: 860px) {
+    .lp-case {
+      display: block;
     }
 
-    .lp-hero__form {
-      display: none;
-    }
-
-    .lp-steps ol {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .lp-steps li,
-    .lp-steps li:first-child {
-      padding: 1.25rem 0;
-      border-left: 0;
-    }
-
-    .lp-steps li + li {
-      border-top: 1px solid var(--rule-strong);
-    }
-
-    .lp-steps h3 {
-      margin-top: 1rem;
+    .lp-case > div {
+      margin-top: 1.75rem;
     }
   }
 </style>

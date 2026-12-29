@@ -1,13 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import Abertura from '../components/Abertura.astro';
 import Seta from '../components/Seta.astro';
 ---
 
-<Base title="Página não encontrada" noindex={true}>
-  <div class="pagina">
-    <PageHero title="Esta página não existe." lede="O endereço pode ter mudado, ou o link que trouxe você até aqui está desatualizado.">
+<Base title="Página não encontrada" noindex={true} capa={true}>
+  <div class="pagina pagina--metade">
+    <Abertura
+      src="/ensaio/ruffino-deposito.jpg"
+      alt="Depósito da Ruffino, com paletes empilhados"
+      title="Esta página não existe."
+      linha="O endereço pode ter mudado, ou o link está desatualizado."
+    >
       <a class="chamada" href="/">Voltar para a home <Seta /></a>
-    </PageHero>
+    </Abertura>
   </div>
 </Base>
+
+<style>
+  .chamada {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    color: inherit;
+  }
+</style>

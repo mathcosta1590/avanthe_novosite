@@ -3,7 +3,7 @@
 import Base from './Base.astro';
 import Abertura from '../components/Abertura.astro';
 import Fixo from '../components/Fixo.astro';
-import Seta from '../components/Seta.astro';
+import Palco from '../components/Palco.astro';
 import { services } from '../data/site.js';
 import { servicos } from '../data/services-content.js';
 import { projects } from '../data/projects.js';
@@ -12,30 +12,99 @@ const { slug } = Astro.props;
 const c = servicos[slug];
 const meta = services.find((s) => s.slug === slug);
 const outros = services.filter((s) => s.slug !== slug);
-const obra = projects.find((p) => p.slug === c.foto.obra);
+const daFoto = (f) => {
+  const o = projects.find((p) => p.slug === f.obra);
+  return { texto: `${o.name}, ${o.type.toLowerCase()}`, href: `/portfolio/${o.slug}` };
+};
+const itens = outros.map((o) => {
+  const { foto } = servicos[o.slug];
+  return { href: `/${o.slug}`, nome: o.title, foto: foto.src, linha: servicos[o.slug].linha, ficha: [['Na foto', daFoto(foto).texto]] };
+});
 ---
 
 <Base title={meta.title} description={meta.metaDescription} capa={true}>
   <div class="pagina">
-    <Abertura src={c.foto.src} alt={c.foto.alt} title={meta.title} linha={c.linha} obra={obra} />
+    <Abertura src={c.foto.src} alt={c.foto.alt} title={meta.title} linha={c.linha} ficha={[['Na foto', daFoto(c.foto).texto, daFoto(c.foto).href]]} />
 
-    <section class="dupla">
+    <section class="tese">
       <h2 data-reveal-item>{c.titulo[0]}<br />{c.titulo[1]}</h2>
       <div data-reveal-item>{c.texto.map((t) => <p>{t}</p>)}</div>
     </section>
 
-    <section class="dupla">
-      <h2 data-reveal-item>{c.lista.titulo}</h2>
-      <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
+    {/* A lista começa e termina na altura da foto. */}
+    <section class="itens">
+      <figure>
+        <img src={c.apoio.src} alt={c.apoio.alt} width="1800" height="1200" loading="lazy" />
+        <figcaption>{daFoto(c.apoio).texto}</figcaption>
+      </figure>
+      <div>
+        <h2>{c.lista.titulo}</h2>
+        <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
+      </div>
     </section>
 
-    <section class="dupla">
-      <h2 data-reveal-item>Outros serviços</h2>
-      <ul class="linhas linhas--grandes">
-        {outros.map((o) => <li><a href={`/${o.slug}`}>{o.title} <Seta /></a></li>)}
-      </ul>
-    </section>
+    <Palco titulo="Outros serviços" itens={itens} />
   </div>
 
   <Fixo mensagem={c.mensagem} />
 </Base>
+
+<style>
+  .itens {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) clamp(5rem, 9vw, 10rem);
+  }
+
+  figure {
+    grid-column: 1 / span 7;
+    margin: 0;
+  }
+
+  figure img {
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.5rem;
+    color: var(--legenda);
+  }
+
+  .itens > div {
+    grid-column: 9 / -1;
+    display: flex;
+    flex-direction: column;
+    /* A altura da legenda da foto. */
+    margin-bottom: 2.4rem;
+  }
+
+  h2 {
+    margin-bottom: 1.75rem;
+    text-box: trim-start cap alphabetic;
+  }
+
+  .linhas {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .linhas li {
+    display: flex;
+    align-items: center;
+    padding-block: 0.6rem;
+  }
+
+  @media (max-width: 860px) {
+    .itens {
+      display: block;
+    }
+
+    .itens > div {
+      margin: 3rem 0 0;
+    }
+  }
+</style>

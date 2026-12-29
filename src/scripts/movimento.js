@@ -121,7 +121,7 @@ function linhasQueSobem() {
    passa embaixo. O botão fixo segue a mesma leitura. */
 function tomDoCabecalho() {
   const flutuantes = document.querySelectorAll('[data-cabecalho], [data-fixo]');
-  const faixas = [...document.querySelectorAll('main > section, .pagina > section, .site-footer')];
+  const faixas = [...document.querySelectorAll('main > section, .pagina > section, .pf > section, .site-footer')];
   if (!flutuantes.length || !faixas.length) return;
 
   const escura = (el) => {
@@ -140,6 +140,7 @@ function tomDoCabecalho() {
       });
       if (faixa && escura(faixa)) el.setAttribute('data-tom', 'escuro');
       else el.removeAttribute('data-tom');
+      el.toggleAttribute('data-metade', !!faixa?.matches('[data-metade]'));
       el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .ordem, .abertura'));
     });
   };
@@ -258,7 +259,31 @@ function cronogramaPreenchendo() {
   }
 }
 
+/* -------------------------------------------------------------------------
+   7. Índice com fotos
+   -------------------------------------------------------------------------
+   A foto acompanha o item apontado e fica nele até outro ser apontado.
+   ------------------------------------------------------------------------- */
+
+function indicesComFotos() {
+  document.querySelectorAll('[data-indice]').forEach((indice) => {
+    const itens = [...indice.querySelectorAll('li')];
+    const fotos = [...indice.querySelectorAll('[data-fotos] img')];
+    itens.forEach((li, i) => {
+      const ativa = () => {
+        if (li.hasAttribute('data-ativo')) return;
+        // A anterior fica por baixo enquanto a nova entra.
+        fotos.forEach((f) => f.toggleAttribute('data-antes', f.hasAttribute('data-ativo')));
+        [itens, fotos].forEach((g) => g.forEach((e, j) => e.toggleAttribute('data-ativo', i === j)));
+      };
+      li.addEventListener('pointerenter', ativa);
+      li.addEventListener('focusin', ativa);
+    });
+  });
+}
+
 export function initMovimento() {
+  indicesComFotos();
   linhasQueSobem();
   tomDoCabecalho();
 cabecalhoQueRecolhe();

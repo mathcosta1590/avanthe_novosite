@@ -17,11 +17,11 @@ const updated = '29 de dezembro de 2026';
     lede={`Última atualização: ${updated}.`}
   />
 
-  <section class="section section--tall">
-    <div class="shell shell--narrow legal">
+  <section>
+    <div class="legal">
       <h2>Quem somos</h2>
       <p>
-        A {site.name} (razão social {site.legalName}), CNPJ {site.cnpj}, com sede em {site.address.street}, {site.address.district},
+        A {site.name} (razão social {site.legalName}), CNPJ {site.cnpj}, com sede em {site.address.street}, {site.address.district},{' '}
         {site.address.city} - {site.address.state}, é a controladora dos dados pessoais coletados
         neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).
       </p>
@@ -111,31 +111,69 @@ const updated = '29 de dezembro de 2026';
 </Base>
 
 <style>
-  .legal h2 {
-    margin-top: var(--space-xl);
-    font-size: var(--step-1);
-    font-weight: 600;
-    letter-spacing: -0.015em;
+  /* Assunto à esquerda, texto à direita. */
+  .legal {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(4rem, 6vw, 6rem) var(--gutter) 0;
   }
 
-  .legal h2:first-child {
-    margin-top: 0;
+  .legal h2 {
+    grid-column: 1 / span 5;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .legal h2 + p,
+  .legal h2 + ul {
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule-strong);
   }
 
   .legal p,
-  .legal li {
-    margin-top: var(--space-s);
-    line-height: 1.68;
+  .legal ul {
+    grid-column: 6 / -1;
+    margin: 0;
+    padding: 0 0 1.25rem 8.333%;
     color: var(--texto);
+    list-style: none;
   }
 
-  .legal ul {
-    margin: var(--space-s) 0 0;
-    padding-left: 1.15rem;
+  .legal p:has(+ h2),
+  .legal ul:has(+ h2),
+  .legal > :last-child {
+    padding-bottom: 3.5rem;
+  }
+
+  .legal p > *,
+  .legal li {
+    max-width: 68ch;
+  }
+
+  .legal li + li {
+    margin-top: 0.75rem;
   }
 
   .legal strong {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--carbono);
+  }
+
+  @media (max-width: 860px) {
+    .legal {
+      display: block;
+    }
+
+    .legal h2 + p,
+    .legal h2 + ul {
+      padding-top: 1rem;
+      border-top: 0;
+    }
+
+    .legal p,
+    .legal ul {
+      padding-left: 0;
+    }
   }
 </style>

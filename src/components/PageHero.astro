@@ -21,12 +21,16 @@ const { title, lede } = Astro.props;
   }
 
   h1 {
-    grid-column: 1 / span 6;
-    font-size: clamp(2.1rem, 3.6vw, 3.75rem);
+    grid-column: 1 / -1;
+    max-width: 14ch;
+    font-size: clamp(2.35rem, 6.6vw, 6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
   }
 
   div {
-    grid-column: 7 / -1;
+    grid-column: 1 / -1;
+    margin-top: 1.75rem;
   }
 
   p {

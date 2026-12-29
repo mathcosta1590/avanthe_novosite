@@ -1,0 +1,239 @@
+---
+/**
+ * Índice em tela cheia: a foto do item apontado ocupa a tela, os nomes ficam por
+ * cima e a ficha dele no pé. No celular, uma foto por item, todas do mesmo tamanho.
+ *
+ * itens: [{ href, nome, foto, linha, resumo, ficha: [[rótulo, valor]] }]. A linha é a
+ * frase de apoio; o resumo substitui a ficha no celular. O título é só para
+ * leitor de tela e busca. A troca de foto fica em movimento.js e global.css.
+ */
+import Seta from './Seta.astro';
+const { itens, titulo, nivel = 'h2' } = Astro.props;
+const Titulo = nivel;
+const Nome = nivel === 'h1' ? 'h2' : 'h3';
+---
+
+<section class="abertura palco" data-indice>
+  <Titulo class="palco__titulo">{titulo}</Titulo>
+  <div class="palco__fotos" data-fotos aria-hidden="true">
+    {itens.map((o, i) => <img src={o.foto} alt="" width="1800" height="1200" loading="lazy" data-ativo={i === 0 ? '' : undefined} />)}
+  </div>
+  <ol>
+    {
+      itens.map((o, i) => (
+        <li data-ativo={i === 0 ? '' : undefined}>
+          <a href={o.href}>
+            <img src={o.foto} alt="" width="1800" height="1200" loading="lazy" />
+            <div class="texto">
+              <Nome class="nome">{o.nome} <Seta /></Nome>
+              <p class="resumo">{o.resumo ?? o.linha}</p>
+              <div class="pe">
+                {o.linha && <p>{o.linha}</p>}
+                <dl>{o.ficha.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .palco {
+    position: relative;
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  .palco__titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  .nome {
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .nome :global(svg) {
+    margin-left: 0.22em;
+    width: 0.42em;
+    height: 0.42em;
+  }
+
+  dt {
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 861px) {
+    .palco {
+      --pe: 7.5rem;
+      height: 100svh;
+      min-height: 34rem;
+      overflow: hidden;
+    }
+
+    .palco__fotos img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* O menu em cima, os nomes à esquerda e a ficha no pé precisam de sombra. */
+    .palco__fotos::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 10rem),
+        linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.5) 32%, transparent 68%);
+    }
+
+    ol {
+      position: absolute;
+      z-index: 3;
+      inset: auto var(--gutter) var(--pe);
+      padding-bottom: clamp(1.25rem, 2vw, 2.25rem);
+      border-bottom: 1px solid rgb(255 255 255 / 0.4);
+    }
+
+    li a {
+      display: block;
+      width: fit-content;
+    }
+
+    li img {
+      display: none;
+    }
+
+    .nome {
+      font-size: min(4.7vw, 9.5svh, 6rem);
+      opacity: 0.7;
+      transition: opacity 0.4s var(--ease);
+    }
+
+    .nome :global(svg) {
+      opacity: 0;
+      transform: translate(-0.3em, 0.3em);
+      transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+    }
+
+    li[data-ativo] .nome,
+    li[data-ativo] .nome :global(svg) {
+      opacity: 1;
+      transform: none;
+    }
+
+    .resumo {
+      display: none;
+    }
+
+    /* A ficha do item ativo, no pé. O canto direito é do botão de orçamento. */
+    .pe {
+      position: absolute;
+      top: calc(100% + 1.5rem);
+      right: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--vao);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease), visibility 0.4s;
+    }
+
+    li[data-ativo] .pe {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pe p {
+      grid-column: 1 / span 5;
+      max-width: 34ch;
+      font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    dl {
+      grid-column: 1 / span 9;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--vao);
+    }
+
+    .pe p + dl {
+      grid-column: 7 / span 3;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .palco__fotos {
+      display: none;
+    }
+
+    li a {
+      position: relative;
+      display: block;
+    }
+
+    li img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    li a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 35%, transparent 45%, rgb(0 0 0 / 0.75));
+    }
+
+    .texto {
+      position: absolute;
+      z-index: 1;
+      inset: auto var(--gutter) 1.4rem;
+    }
+
+    .nome {
+      font-size: 2.35rem;
+    }
+
+    .resumo {
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    .pe {
+      display: none;
+    }
+  }
+</style>

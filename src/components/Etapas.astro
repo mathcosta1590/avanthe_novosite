@@ -1,0 +1,72 @@
+---
+/** Etapas em sequência, uma por linha: número, nome grande e o que acontece nela. */
+const { titulo, itens } = Astro.props;
+---
+
+<section class="etapas">
+  <h2 data-reveal-item>{titulo}</h2>
+  <ol>
+    {itens.map((m, i) => (
+      <li>
+        <span>{i + 1}</span>
+        <h3>{m.title.replace(/\.$/, '')}</h3>
+        <p>{m.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .etapas {
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
+  }
+
+  .etapas ol {
+    margin: clamp(2rem, 3vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .etapas li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: baseline;
+    padding-block: clamp(1.25rem, 1.8vw, 2rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .etapas li:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .etapas h3 {
+    grid-column: 2 / span 5;
+    font-size: clamp(1.6rem, 2.7vw, 2.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .etapas p {
+    grid-column: 7 / -1;
+    max-width: 46ch;
+    font-size: clamp(1.05rem, 1.2vw, 1.25rem);
+    color: var(--texto);
+    text-wrap: balance;
+  }
+
+  @media (max-width: 860px) {
+    .etapas li {
+      grid-template-columns: 2.25rem 1fr;
+      column-gap: 0;
+    }
+
+    .etapas h3,
+    .etapas p {
+      grid-column: 2;
+    }
+
+    .etapas p {
+      margin-top: 0.5rem;
+    }
+  }
+</style>

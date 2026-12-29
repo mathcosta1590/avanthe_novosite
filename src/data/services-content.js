@@ -1,14 +1,16 @@
 /**
  * Conteúdo das quatro páginas de serviço.
  *
- * As quatro têm a mesma estrutura, de propósito (layouts/Servico.astro): foto com
- * a obra identificada, título, dois parágrafos e quatro itens. Só o texto muda.
+ * As quatro têm a mesma estrutura, de propósito (layouts/Servico.astro): foto em
+ * tela cheia, frase com dois parágrafos, foto de apoio com quatro itens e os outros
+ * serviços. Toda foto diz de qual obra é. Só o conteúdo muda.
  */
 
 export const servicos = {
   'construcao-do-zero': {
     // Trocar pela foto de uma obra do zero quando houver uma concluída.
     foto: { src: '/ensaio/apto-varanda.jpg', alt: 'Varanda do Apartamento 301, com bancada clara e vista da cidade', obra: 'apartamento-301' },
+    apoio: { src: '/ensaio/apto-cozinha.jpg', alt: 'Cozinha do Apartamento 301, com ilha clara e marcenaria sob medida', obra: 'apartamento-301' },
     linha: 'Uma casa boa se mede anos depois da entrega.',
     titulo: ['Falha escondida', 'custa caro depois.'],
     texto: [
@@ -24,6 +26,7 @@ export const servicos = {
 
   'reforma-retrofit': {
     foto: { src: '/ensaio/apto-sala.jpg', alt: 'Sala do Apartamento 301 depois da reforma, com painel marmorizado, luz embutida e varanda envidraçada', obra: 'apartamento-301' },
+    apoio: { src: '/ensaio/cafe-mural.jpg', alt: 'Salão da The Best Coffee, com painel ilustrado e marcenaria', obra: 'the-best-coffee' },
     linha: 'Toda reforma começa por entender o que já existe.',
     titulo: ['Primeiro a visita,', 'depois o orçamento.'],
     texto: [
@@ -39,6 +42,7 @@ export const servicos = {
 
   'regularizacao-tecnica': {
     foto: { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada em arcos de um edifício no centro de Curitiba, com a cafeteria The Best Coffee', obra: 'the-best-coffee' },
+    apoio: { src: '/ensaio/ruffino-recepcao.jpg', alt: 'Escritório da Ruffino, com painel ripado e janela para o depósito', obra: 'reforma-comercial-ruffino' },
     linha: 'Cada obra irregular começa de um ponto diferente.',
     titulo: ['Primeiro, saber', 'em que pé está.'],
     texto: [
@@ -54,6 +58,7 @@ export const servicos = {
 
   'gestao-de-obras': {
     foto: { src: '/ensaio/ruffino-reuniao.jpg', alt: 'Sala de reunião da Ruffino, com painel ripado e parede vermelha', obra: 'reforma-comercial-ruffino' },
+    apoio: { src: '/ensaio/ruffino-salao.jpg', alt: 'Centro administrativo da Ruffino em uso', obra: 'reforma-comercial-ruffino' },
     linha: 'Você contrata quem executa. Nós coordenamos.',
     titulo: ['Você sabe onde', 'a obra está.'],
     texto: [

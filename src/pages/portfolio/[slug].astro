@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Abertura from '../../components/Abertura.astro';
 import Fixo from '../../components/Fixo.astro';
-import Seta from '../../components/Seta.astro';
+import Palco from '../../components/Palco.astro';
 import { site } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
 
@@ -47,13 +47,11 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
   }}
 >
   <div class="pagina">
-    <Abertura src={capa.src} alt={capa.alt} title={project.name} linha={project.positioning} />
+    <Abertura src={capa.src} alt={capa.alt} title={project.name} ficha={Object.entries(project.ficha)} />
 
-    <section class="ficha">
-      <dl>
-        {Object.entries(project.ficha).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-      <p>{project.texto}</p>
+    <section class="tese">
+      <h2 data-reveal-item>{project.positioning}</h2>
+      <div data-reveal-item><p>{project.texto}</p></div>
     </section>
 
     <section class="fotos">
@@ -69,70 +67,23 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
     </section>
 
     <section class="escopo">
-      <h2 data-reveal-item>O que foi feito</h2>
-      <ul>{project.scope.map((item) => <li data-reveal-item>{item}</li>)}</ul>
+      <h2>O que foi feito</h2>
+      <ul class="linhas">{project.scope.map((item) => <li>{item}</li>)}</ul>
     </section>
 
-    <section class="proxima">
-      <a href={`/portfolio/${proxima.slug}`}>
-        <div>
-          <span>Próxima obra</span>
-          <h2>{proxima.name} <Seta /></h2>
-        </div>
-        <img src={proxima.gallery[0].src} alt="" width="1800" height="1200" loading="lazy" />
-      </a>
-    </section>
+    <Palco
+      titulo="Próxima obra"
+      itens={[{ href: `/portfolio/${proxima.slug}`, nome: proxima.name, foto: proxima.gallery[0].src, ficha: [['Próxima obra', proxima.type]], resumo: `Próxima obra · ${proxima.type}` }]}
+    />
   </div>
   <Fixo />
 </Base>
 
 <style>
-  .ficha,
-  .escopo,
-  .proxima a {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-  }
-
-  .ficha {
-    padding: clamp(2.5rem, 4vw, 4rem) var(--gutter) 0;
-  }
-
-  dl {
-    grid-column: 1 / span 5;
-    margin: 0;
-  }
-
-  dl div {
-    display: grid;
-    grid-template-columns: 8rem 1fr;
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  dl div:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  dt {
-    color: var(--legenda);
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  .ficha > p {
-    grid-column: 7 / span 5;
-    padding-top: 0.7rem;
-    color: var(--texto);
-  }
-
   .fotos {
     display: grid;
     gap: var(--vao);
-    padding: clamp(4rem, 6vw, 6rem) var(--gutter) 0;
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
   .fotos > div {
@@ -148,7 +99,10 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
   }
 
   .escopo {
-    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter);
   }
 
   .escopo h2 {
@@ -157,60 +111,16 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
 
   .escopo ul {
     grid-column: 7 / -1;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .escopo li {
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .escopo li:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .proxima {
-    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
-  }
-
-  .proxima a {
-    align-items: end;
-    text-decoration: none;
-  }
-
-  .proxima a > div {
-    grid-column: 1 / span 5;
-  }
-
-  .proxima span {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--legenda);
-  }
-
-  .proxima img {
-    grid-column: 7 / -1;
-    width: 100%;
-  }
-
-  .proxima h2 :global(svg) {
-    display: inline-block;
-    margin-left: 0.3em;
   }
 
   @media (max-width: 860px) {
-    .ficha,
     .escopo,
-    .fotos > div,
-    .proxima a {
+    .fotos > div {
       display: block;
     }
 
-    .ficha > p,
     .escopo ul {
-      margin-top: 2rem;
+      margin-top: 1.75rem;
     }
 
     .fotos img + img {
@@ -219,10 +129,6 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
 
     .fotos img {
       width: 100%;
-    }
-
-    .proxima img {
-      margin-top: 1.5rem;
     }
   }
 </style>
