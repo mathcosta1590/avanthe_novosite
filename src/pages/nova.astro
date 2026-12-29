@@ -1,0 +1,423 @@
+---
+/** Versão a partir das referências de Matheus (Suna e Overlap): a foto manda. */
+import Base from '../layouts/Base.astro';
+import Seta from '../components/Seta.astro';
+import AntesDepois from '../components/AntesDepois.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import { METODO } from '../data/metodo.js';
+import { projects } from '../data/projects.js';
+import { home } from '../data/home.js';
+import { site, whatsapp, alvoDeConversao } from '../data/site.js';
+
+const obra = (slug) => projects.find((p) => p.slug === slug);
+const lista = ['apartamento-301', 'apartamento-bigorrilho', 'the-best-coffee', 'reforma-comercial-ruffino', 'apartamento-centro', 'apartamento-merces'].map(obra);
+const local = (o) => (o.facts.find((f) => f.label === 'Local')?.value ?? 'Curitiba').replace(', Curitiba', '');
+const a301 = obra('apartamento-301');
+const cafe = obra('the-best-coffee');
+const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', 'data-conversao': alvoDeConversao };
+---
+
+<Base
+  title={null}
+  fundo="branco"
+  capa={true}
+  noindex={true}
+  description="Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega, com relatório toda semana."
+>
+  <section class="capa">
+    <img src="/home/capa.jpg" alt={home.abertura.alt} width="1800" height="1200" fetchpriority="high" />
+    <div class="capa__texto">
+      <h1>{home.titulo}</h1>
+      <div>
+        <p>Construção, reforma e retrofit em Curitiba.</p>
+        <a class="capa__botao" {...wa} data-origem="home">Solicite um orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa manifesto">
+    <p>
+      Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega. O que se vê no fim só é
+      leve porque o que não se vê foi bem resolvido.
+    </p>
+  </section>
+
+  <section class="faixa indice">
+    <h2 class="visually-hidden">Obras</h2>
+    <ul>
+      {
+        lista.map((o) => (
+          <li>
+            <a href={`/portfolio/${o.slug}`}>
+              <span>{o.name}</span>
+              <span>{local(o)}</span>
+              <span>{o.stage === 'andamento' ? 'Em obra' : o.type}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="faixa obra">
+    <header>
+      <h2>{a301.name}</h2>
+      <div>
+        <p>{a301.positioning}</p>
+        <a class="link" href={`/portfolio/${a301.slug}`}>Ver a obra <Seta /></a>
+      </div>
+    </header>
+    <div class="dupla">
+      <img src={a301.gallery[3].src} alt={a301.gallery[3].alt} width="1400" height="935" loading="lazy" />
+      <img src={a301.gallery[2].src} alt={a301.gallery[2].alt} width="1400" height="934" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="faixa obra">
+    <header>
+      <h2>Apartamento Bigorrilho</h2>
+      <div>
+        <p>{home.entrega.texto}</p>
+        <a class="link" href={`/portfolio/${home.entrega.slug}`}>Ver a obra <Seta /></a>
+      </div>
+    </header>
+    <AntesDepois
+      antes={home.entrega.antes}
+      depois={home.entrega.depois}
+      altAntes={home.entrega.altAntes}
+      altDepois={home.entrega.altDepois}
+      rotulo="Comparar a sala em obra e entregue"
+    />
+  </section>
+
+  <section class="obra obra--cheia">
+    <img src={cafe.gallery[0].src} alt={cafe.gallery[0].alt} width="2000" height="1333" loading="lazy" />
+    <header class="faixa">
+      <h2>{cafe.name}</h2>
+      <div>
+        <p>{cafe.positioning}</p>
+        <a class="link" href={`/portfolio/${cafe.slug}`}>Ver a obra <Seta /></a>
+      </div>
+    </header>
+  </section>
+
+  <section class="faixa servicos">
+    <h2>{home.servicos.titulo}</h2>
+    <ServiceGrid />
+  </section>
+
+  <section class="faixa metodo">
+    <div>
+      <h2>{home.engenheiro.titulo}</h2>
+      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+      <p class="metodo__assina">
+        {site.responsible.name}<br />
+        Engenheiro Civil, {site.responsible.crea}
+      </p>
+    </div>
+    <ol>
+      {
+        METODO.map((m) => (
+          <li>
+            <h3>{m.title.replace(/\.$/, '')}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="capa fecho">
+    <img src="/obras/dns-02.jpg" alt="" width="1400" height="1050" loading="lazy" />
+    <div class="capa__texto">
+      <h2>{home.cta.titulo}</h2>
+      <div>
+        <p>Um engenheiro responde em até um dia útil.</p>
+        <a class="capa__botao" {...wa} data-origem="cta">Solicite um orçamento</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faixa {
+    width: 100%;
+    padding-inline: var(--lado);
+  }
+
+  .capa,
+  .faixa {
+    --lado: clamp(1.25rem, 4vw, 4.5rem);
+  }
+
+  h1,
+  h2,
+  .manifesto p {
+    font-family: var(--titulo);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.5vw, 3.6rem);
+  }
+
+  .capa {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    color: #ffffff;
+    background: #14100d;
+  }
+
+  .capa > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Sombra só onde há texto: em cima, o menu; embaixo, o título. */
+  .capa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(20 16 13 / 0.72), transparent 24%),
+      linear-gradient(to top, rgb(20 16 13 / 0.9), rgb(20 16 13 / 0.62) 28%, transparent 62%);
+  }
+
+  .capa__texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, auto);
+    gap: var(--space-l);
+    align-items: end;
+    width: 100%;
+    padding: var(--space-3xl) var(--lado) clamp(1.75rem, 4vw, 4rem);
+  }
+
+  .capa h1 {
+    max-width: 17ch;
+    font-size: clamp(2.3rem, 4.7vw, 5rem);
+    line-height: 1.06;
+  }
+
+  .capa p {
+    margin-bottom: var(--space-s);
+    font-size: var(--step-1);
+  }
+
+  .capa__botao {
+    display: inline-block;
+    padding: 1.05em 1.8em;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--carbono);
+    background: #ffffff;
+    transition: background 0.25s var(--ease);
+  }
+
+  .capa__botao:hover {
+    background: var(--concreto-claro);
+  }
+
+  .capa :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .fecho {
+    min-height: 78svh;
+    margin-top: var(--space-3xl);
+  }
+
+  .fecho img {
+    filter: grayscale(1);
+  }
+
+  .manifesto {
+    padding-block: var(--space-3xl);
+  }
+
+  .manifesto p {
+    max-width: 27ch;
+    font-size: clamp(1.7rem, 3.2vw, 3.3rem);
+    line-height: 1.25;
+  }
+
+  .indice ul,
+  .metodo ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .indice li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .indice ul {
+    border-top: 1px solid var(--carbono);
+  }
+
+  .indice a {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--space-m);
+    align-items: baseline;
+    padding-block: 1.25rem;
+    color: var(--legenda);
+    text-decoration: none;
+    transition: padding-left 0.4s var(--ease);
+  }
+
+  .indice a:hover {
+    padding-left: var(--space-s);
+  }
+
+  .indice span:first-child {
+    font-size: var(--step-1);
+    color: var(--carbono);
+  }
+
+  .obra {
+    padding-top: var(--space-3xl);
+  }
+
+  .obra header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m) var(--space-xl);
+    align-items: start;
+    margin-bottom: var(--space-l);
+  }
+
+  .obra header p {
+    max-width: 46ch;
+    margin-bottom: var(--space-m);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--texto);
+  }
+
+  .obra--cheia header {
+    margin: var(--space-l) 0 0;
+  }
+
+  .obra--cheia > img {
+    width: 100%;
+    height: min(100svh, 62vw);
+    object-fit: cover;
+  }
+
+  .dupla {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(0.5rem, 1.2vw, 1.25rem);
+    align-items: end;
+  }
+
+  .dupla img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .dupla img:first-child {
+    aspect-ratio: 5 / 4;
+  }
+
+  .dupla img:last-child {
+    aspect-ratio: 4 / 5;
+  }
+
+  .servicos {
+    padding-top: var(--space-3xl);
+  }
+
+  .servicos h2 {
+    margin-bottom: var(--space-l);
+  }
+
+  .metodo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    padding-top: var(--space-3xl);
+  }
+
+  .metodo > div p {
+    max-width: 44ch;
+    margin-top: var(--space-m);
+    color: var(--texto);
+  }
+
+  .metodo > div .metodo__assina {
+    margin-top: var(--space-l);
+    color: var(--carbono);
+  }
+
+  .metodo ol {
+    border-top: 1px solid var(--carbono);
+  }
+
+  .metodo li {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-m);
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .metodo h3 {
+    font-family: var(--font);
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .metodo li p {
+    color: var(--texto);
+  }
+
+  @media (max-width: 760px) {
+    .capa__texto,
+    .obra header,
+    .metodo,
+    .dupla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .capa > img {
+      object-position: 42% 50%;
+    }
+
+    .indice a {
+      grid-template-columns: 1fr auto;
+      gap: 0.1rem var(--space-m);
+    }
+
+    .indice span:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .dupla img:last-child {
+      margin-left: 22%;
+      width: 78%;
+    }
+
+    .obra--cheia > img {
+      height: 110vw;
+    }
+
+    .metodo li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

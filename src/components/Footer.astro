@@ -90,10 +90,10 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    background: var(--carbono);
-    color: var(--paper);
+    background: var(--campo);
+    color: var(--campo-texto);
     padding-block: var(--space-xl) var(--space-l);
-    border-top: 1px solid rgba(244, 244, 244, 0.16);
+    border-top: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
     margin-top: auto;
   }
 
@@ -105,14 +105,14 @@ const year = new Date().getFullYear();
     grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
     gap: var(--space-xl) var(--space-l);
     padding-bottom: var(--space-xl);
-    border-bottom: 1px solid rgba(244, 244, 244, 0.16);
+    border-bottom: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
   }
 
   .site-footer__tagline {
     margin-top: var(--space-l);
     font-size: var(--step-0);
     font-weight: 400;
-    color: var(--paper);
+    color: var(--campo-texto);
   }
 
   .site-footer__redes {
@@ -124,15 +124,15 @@ const year = new Date().getFullYear();
   .site-footer__social {
     display: inline-flex;
     padding: 0.55rem;
-    color: rgba(244, 244, 244, 0.7);
-    border: 1px solid rgba(244, 244, 244, 0.24);
+    color: color-mix(in srgb, var(--campo-texto) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--campo-texto) 24%, transparent);
     
     transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
   }
 
   .site-footer__social:hover {
-    color: var(--paper);
-    border-color: var(--paper);
+    color: var(--campo-texto);
+    border-color: var(--campo-texto);
   }
 
   .site-footer__title {
@@ -140,7 +140,7 @@ const year = new Date().getFullYear();
     font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--texto-claro);
+    color: var(--campo-suave);
     margin-bottom: var(--space-s);
   }
 
@@ -157,19 +157,19 @@ const year = new Date().getFullYear();
   .site-footer__group a {
     
     text-decoration: none;
-    color: rgba(244, 244, 244, 0.85);
+    color: color-mix(in srgb, var(--campo-texto) 85%, transparent);
     transition: color 0.2s var(--ease);
   }
 
   .site-footer__group a:hover {
-    color: var(--paper);
+    color: var(--campo-texto);
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 
   .site-footer__address {
     
-    color: var(--texto-claro);
+    color: var(--campo-suave);
     line-height: 1.5;
   }
 
@@ -180,7 +180,7 @@ const year = new Date().getFullYear();
     padding-top: var(--space-l);
     font-size: var(--step--1);
     
-    color: var(--texto-claro);
+    color: var(--campo-suave);
   }
 
   .site-footer__bottom p:last-child {

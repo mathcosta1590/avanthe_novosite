@@ -3,7 +3,7 @@ import { whatsapp, alvoDeConversao } from '../data/site.js';
 import Logo from './Logo.astro';
 import { nav } from '../data/site.js';
 
-const { bare = false } = Astro.props;
+const { bare = false, capa = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const isCurrent = (href) => path === href;
@@ -11,7 +11,7 @@ const isSection = (item) =>
   isCurrent(item.href) || (item.children ?? []).some((c) => isCurrent(c.href));
 ---
 
-<header class="site-header section--carbono" data-cabecalho data-bare={bare ? 'true' : 'false'}>
+<header class="site-header section--carbono" data-cabecalho data-capa={capa ? 'sim' : undefined} data-bare={bare ? 'true' : 'false'}>
   <div class="shell site-header__inner">
     {
       /* Na landing de campanha a marca não é link: a regra da página proíbe
@@ -133,8 +133,19 @@ const isSection = (item) =>
     position: sticky;
     top: 0;
     z-index: 20;
-    color: var(--paper);
-    background: var(--carbono);
+    color: var(--campo-texto);
+    background: var(--campo);
+  }
+
+  /* Sobre a foto de abertura o cabeçalho é transparente e fica branco. */
+  .site-header[data-capa] {
+    margin-bottom: -88px;
+  }
+
+  .site-header[data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden]))) {
+    --campo-texto: #ffffff;
+    background: transparent;
+    border-color: transparent;
   }
 
   .site-header__inner {
@@ -163,7 +174,7 @@ const isSection = (item) =>
     font-size: var(--step--1);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--texto-claro);
+    color: var(--campo-suave);
   }
 
   .site-nav__list {
@@ -258,7 +269,7 @@ const isSection = (item) =>
     align-items: center;
     justify-content: center;
     background: none;
-    border: 1px solid rgba(244, 244, 244, 0.35);
+    border: 1px solid color-mix(in srgb, var(--campo-texto) 35%, transparent);
   }
 
   .site-header__bars,
@@ -267,7 +278,7 @@ const isSection = (item) =>
     display: block;
     width: 18px;
     height: 1.5px;
-    background: var(--paper);
+    background: var(--campo-texto);
     transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
   }
 
@@ -299,9 +310,9 @@ const isSection = (item) =>
   }
 
   .menu-mobile {
-    border-top: 1px solid rgba(244, 244, 244, 0.16);
+    border-top: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
     padding-block: var(--space-m) var(--space-l);
-    background: var(--carbono);
+    background: var(--campo);
   }
 
   .menu-mobile__list {
@@ -313,7 +324,7 @@ const isSection = (item) =>
   .menu-mobile__list > li + li {
     margin-top: var(--space-s);
     padding-top: var(--space-s);
-    border-top: 1px solid rgba(244, 244, 244, 0.16);
+    border-top: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
   }
 
   .menu-mobile__list a {
@@ -327,12 +338,12 @@ const isSection = (item) =>
     list-style: none;
     margin: 0.35rem 0 0;
     padding: 0 0 0 var(--space-s);
-    border-left: 1px solid rgba(244, 244, 244, 0.16);
+    border-left: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
   }
 
   .menu-mobile__sub a {
     font-size: var(--step-0);
-    color: var(--texto-claro);
+    color: var(--campo-suave);
   }
 
   .menu-mobile__cta {

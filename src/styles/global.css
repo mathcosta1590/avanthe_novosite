@@ -28,6 +28,12 @@
   --apagado: #686e6b;
   --texto-claro: #b9c3c4;
   --concreto-claro: #e2e1e0;
+
+  /* Campo: fundo de cabeçalho, abertura, chamada final e rodapé. O tema troca
+     só estes valores. */
+  --campo: var(--carbono);
+  --campo-texto: var(--paper);
+  --campo-suave: #b9c3c4;
   --listra: #11353d;
   --rule: #d6d5d4;
   --rule-strong: #bdbcbc;
@@ -175,7 +181,7 @@ a {
 [data-theme='dark'] :focus-visible,
 .section--petreo :focus-visible,
 .section--carbono :focus-visible {
-  outline-color: var(--paper);
+  outline-color: var(--campo-texto);
 }
 
 /* --------------------------------------------------------------------------
@@ -207,18 +213,20 @@ a {
 
 /* Momentos de contraste real — no máximo 1-2 por página. */
 .section--petreo {
-  background: var(--petreo);
-  color: var(--paper);
+  --campo: var(--petreo);
+  --campo-texto: var(--paper);
+  --campo-suave: #ddd7d3;
 }
 
+.section--petreo,
 .section--carbono {
-  background: var(--carbono);
-  color: var(--paper);
+  background: var(--campo);
+  color: var(--campo-texto);
 }
 
 .section--petreo .lede,
 .section--carbono .lede {
-  color: rgba(244, 244, 244, 0.78);
+  color: var(--campo-suave);
 }
 
 main {
@@ -258,7 +266,7 @@ main {
 
 .section--petreo .eyebrow,
 .section--carbono .eyebrow {
-  color: var(--texto-claro);
+  color: var(--campo-suave);
 }
 
 .display,
@@ -331,12 +339,12 @@ main {
 
 .section--petreo .prose p,
 .section--carbono .prose p {
-  color: rgba(244, 244, 244, 0.8);
+  color: var(--campo-suave);
 }
 
 .section--petreo .prose strong,
 .section--carbono .prose strong {
-  color: var(--paper);
+  color: var(--campo-texto);
 }
 
 /* --------------------------------------------------------------------------
@@ -369,8 +377,8 @@ main {
 
 .section--petreo .btn:hover,
 .section--carbono .btn:hover {
-  color: var(--carbono);
-  background: var(--paper);
+  color: var(--campo);
+  background: var(--campo-texto);
 }
 
 .btn:active {
@@ -418,7 +426,7 @@ a:hover > .seta {
 
 .section--petreo .link,
 .section--carbono .link {
-  border-color: rgba(244, 244, 244, 0.35);
+  border-color: color-mix(in srgb, var(--campo-texto) 35%, transparent);
 }
 
 /* --------------------------------------------------------------------------
@@ -546,3 +554,68 @@ a:hover > .seta {
   .site-header[data-cabecalho] { transition: none; }
   .site-header[data-oculto] { transform: none; }
 }
+
+/* =========================================================================
+   Fundos em teste. Fica um só depois da escolha.
+   ========================================================================= */
+
+:root[data-fundo='claro'] {
+  --campo: #ffffff;
+  --campo-texto: var(--carbono);
+  --campo-suave: var(--texto);
+  --listra: #ececeb;
+}
+
+:root[data-fundo='claro'] .section--petreo {
+  --campo: var(--concreto-claro);
+  --campo-texto: var(--carbono);
+  --campo-suave: var(--texto);
+}
+
+/* Branco: a cor vem das fotos. Sem campos de cor nem listras, títulos leves e
+   Cerâmico só no símbolo. */
+:root[data-fundo='branco'],
+:root[data-fundo='branco'] .section--petreo {
+  --paper: #ffffff;
+  --campo: #ffffff;
+  --campo-texto: var(--carbono);
+  --campo-suave: var(--texto);
+}
+
+:root[data-fundo='branco'] {
+  /* Margem única, da borda da tela, igual à das fotos. */
+  --shell: none;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  background: #ffffff;
+}
+
+:root[data-fundo='branco'] .listras {
+  display: none;
+}
+
+:root[data-fundo='branco'] :is(.display, .headline, .title, .subtitle, h1, h2, h3) {
+  font-weight: 300;
+}
+
+:root[data-fundo='branco'] .btn {
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--carbono);
+}
+
+:root[data-fundo='branco'] .btn:hover {
+  color: var(--carbono);
+  background: var(--concreto-claro);
+}
+
+:root[data-fundo='branco'] .btn.site-header__cta {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+:root[data-fundo='branco'] .btn.site-header__cta:hover {
+  color: var(--campo);
+  background: var(--campo-texto);
+}
+

@@ -85,16 +85,16 @@ const { items, title } = Astro.props;
 
   :global(.section--petreo) .steps__item,
   :global(.section--carbono) .steps__item {
-    border-color: rgba(244, 244, 244, 0.22);
+    border-color: color-mix(in srgb, var(--campo-texto) 22%, transparent);
   }
 
   :global(.section--petreo) .steps__num,
   :global(.section--carbono) .steps__num {
-    color: rgba(244, 244, 244, 0.5);
+    color: color-mix(in srgb, var(--campo-texto) 50%, transparent);
   }
 
   :global(.section--petreo) .steps__text,
   :global(.section--carbono) .steps__text {
-    color: rgba(244, 244, 244, 0.78);
+    color: color-mix(in srgb, var(--campo-texto) 78%, transparent);
   }
 </style>

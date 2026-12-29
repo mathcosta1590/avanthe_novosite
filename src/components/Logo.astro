@@ -10,20 +10,47 @@ const { label = 'Construtora Rimani', variant = 'horizontal' } = Astro.props;
 const vertical = variant === 'vertical';
 ---
 
-<img
-  class="logo"
-  data-variant={variant}
-  src={vertical ? '/marca/rimani-vertical.webp' : '/marca/rimani-horizontal.webp'}
-  alt={label}
-  width={vertical ? 700 : 900}
-  height={vertical ? 393 : 145}
-/>
+{
+  ['', '-claro'].map((fundo) => (
+    <img
+      class="logo"
+      data-variant={variant}
+      data-para={fundo ? 'claro' : 'escuro'}
+      src={`/marca/rimani-${vertical ? 'vertical' : 'horizontal'}${fundo}.webp`}
+      alt={label}
+      width={vertical ? 700 : 900}
+      height={vertical ? 393 : 145}
+    />
+  ))
+}
 
 <style>
   .logo {
     display: block;
     width: 13rem;
     height: auto;
+  }
+
+  :global(:root:not([data-fundo='claro'])) .logo[data-para='claro'],
+  :global(:root[data-fundo='claro']) .logo[data-para='escuro'] {
+    display: none;
+  }
+
+  :global(:root[data-fundo='branco']) .logo[data-para='escuro'] {
+    display: none;
+  }
+
+  :global(:root[data-fundo='branco']) .logo[data-para='claro'] {
+    display: block;
+  }
+
+  /* Sobre a foto de abertura vale a versão para fundo escuro. */
+  :global(:root[data-fundo='branco']) :global([data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='escuro'] {
+    display: block;
+  }
+
+  :global(:root[data-fundo='branco']) :global([data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
+    display: none;
   }
 
   .logo[data-variant='vertical'] {
