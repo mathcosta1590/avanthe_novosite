@@ -19,7 +19,7 @@ Inter Tight em todo o site (escolha do Matheus em 28/12/2026; o guia de marca us
 
 ## Marca e grafismo
 - Logo sempre do arquivo da agência. Nunca redigitar, distorcer ou recolorir.
-- Listras diagonais (`Listras.astro`) sangram pela borda, tom sobre tom.
+- Sem listras de fundo: a página vive de foto, texto e fio fino.
 - O corte diagonal das fotos usa a mesma inclinação: metade da altura.
 - Seta diagonal (`Seta.astro`), nunca caractere Unicode.
 

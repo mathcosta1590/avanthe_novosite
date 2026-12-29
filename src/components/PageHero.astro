@@ -1,35 +1,53 @@
 ---
-import Listras from './Listras.astro';
-const { eyebrow, title, lede } = Astro.props;
+/** Abertura das páginas sem foto: título à esquerda, linha de apoio à direita. */
+const { title, lede } = Astro.props;
 ---
 
-<section class="page-hero section--carbono">
-  <Listras n={14} />
-  <div class="shell">
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1 class="headline page-hero__title" data-subir set:html={title} />
-    {lede && <p class="lede page-hero__lede" set:html={lede} />}
+<section class="topo">
+  <h1>{title}</h1>
+  <div>
+    {lede && <p>{lede}</p>}
     <slot />
   </div>
 </section>
 
 <style>
-  .page-hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  .topo {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: baseline;
+    padding: clamp(4rem, 8vw, 8rem) var(--gutter) 0;
   }
 
-  .page-hero .shell {
-    position: relative;
+  h1 {
+    grid-column: 1 / span 6;
+    font-size: clamp(2.1rem, 3.6vw, 3.75rem);
   }
 
-  .page-hero__title {
-    max-width: 20ch;
+  div {
+    grid-column: 7 / -1;
   }
 
-  .page-hero__lede {
-    margin-top: var(--space-m);
-    max-width: 56ch;
+  p {
+    max-width: 34ch;
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  p + :global(.chamada) {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .topo {
+      display: block;
+      padding-top: 2.5rem;
+    }
+
+    div {
+      margin-top: 1rem;
+    }
   }
 </style>

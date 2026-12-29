@@ -23,7 +23,6 @@ export const site = {
     display: '(41) 98446-8168',
   },
   instagram: 'https://www.instagram.com/construtorarimani',
-  tagline: 'Solidez que nasce antes da forma.',
   email: 'contato@construtorarimani.com.br',
   // ID de conversão do Google Ads. Preencher com os valores reais da conta
   // antes de publicar: o evento só dispara no envio do formulário de orçamento.

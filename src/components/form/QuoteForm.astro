@@ -31,7 +31,6 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
   name="orcamento"
   method="POST"
   action="/contato"
-  enctype="multipart/form-data"
   data-rimani-form
   data-netlify="true"
   netlify-honeypot="bot-field"
@@ -49,7 +48,7 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
     <Field
       idPrefix={idPrefix}
       name="telefone"
-      label="Telefone / WhatsApp"
+      label="WhatsApp"
       type="tel"
       required
       validate="phone"
@@ -67,44 +66,14 @@ const sendTo = `${site.ads.conversionId}/${site.ads.conversionLabel}`;
     />
   </div>
 
-  <div class="form__row">
-    <Field idPrefix={idPrefix} name="tipo_servico" label="Tipo de serviço" type="select" required options={serviceOptions} />
-    <Field
-      idPrefix={idPrefix}
-      name="tipo_imovel"
-      label="Tipo de imóvel"
-      type="select"
-      required
-      options={['Residencial', 'Comercial']}
-    />
-  </div>
-
-  <div class="field">
-    <span class="field__label">
-      Projeto ou planta<span class="field__optional"> (opcional)</span>
-    </span>
-    <div class="file">
-      <button type="button" class="file__button" data-file-trigger>Escolher arquivo</button>
-      <span class="file__name" data-file-name>Nenhum arquivo selecionado</span>
-      <input
-        class="file__input"
-        type="file"
-        id={`${idPrefix}-projeto`}
-        name="projeto"
-        accept=".pdf,.png,.jpg,.jpeg,.webp,image/*,application/pdf"
-        tabindex="-1"
-      />
-    </div>
-    <p class="field__hint">PDF ou imagem, até 8 MB. Acelera o diagnóstico, mas não é obrigatório.</p>
-    <p class="field__error" role="alert" aria-live="polite"></p>
-  </div>
+  <Field idPrefix={idPrefix} name="tipo_servico" label="Tipo de obra" type="select" required options={serviceOptions} />
 
   <Field
     idPrefix={idPrefix}
     name="mensagem"
     label="Mensagem"
     type="textarea"
-    placeholder="Conte um pouco mais, se quiser."
+    placeholder="O imóvel, o bairro e o que você quer fazer."
     misroute={true}
   />
 

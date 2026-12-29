@@ -7,7 +7,7 @@
  * o SVG, trocar os dois arquivos em public/marca/ e nada mais.
  */
 const { label = 'Construtora Rimani', variant = 'horizontal' } = Astro.props;
-const vertical = variant === 'vertical';
+const simbolo = variant === 'simbolo';
 ---
 
 {
@@ -16,10 +16,10 @@ const vertical = variant === 'vertical';
       class="logo"
       data-variant={variant}
       data-para={fundo ? 'claro' : 'escuro'}
-      src={`/marca/rimani-${vertical ? 'vertical' : 'horizontal'}${fundo}.webp`}
+      src={`/marca/rimani-${variant}${fundo}.webp`}
       alt={label}
-      width={vertical ? 700 : 900}
-      height={vertical ? 393 : 145}
+      width={simbolo ? 246 : 900}
+      height={simbolo ? 163 : 145}
     />
   ))
 }
@@ -57,8 +57,8 @@ const vertical = variant === 'vertical';
     display: none;
   }
 
-  .logo[data-variant='vertical'] {
-    width: 11rem;
+  .logo[data-variant='simbolo'] {
+    width: 6rem;
   }
 
   @media (max-width: 520px) {

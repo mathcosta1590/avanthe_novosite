@@ -12,8 +12,7 @@ const year = new Date().getFullYear();
       !bare && (
         <div class="site-footer__top">
           <div class="site-footer__brand">
-            <Logo variant="vertical" />
-            <p class="site-footer__tagline">{site.tagline}</p>
+            <Logo variant="simbolo" />
             <div class="site-footer__redes">
               <a
                 class="site-footer__social"
@@ -105,13 +104,6 @@ const year = new Date().getFullYear();
     gap: var(--space-xl) clamp(2rem, 5vw, 5.5rem);
     padding-bottom: var(--space-xl);
     border-bottom: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
-  }
-
-  .site-footer__tagline {
-    margin-top: var(--space-l);
-    font-size: var(--step-0);
-    font-weight: 400;
-    color: var(--campo-texto);
   }
 
   .site-footer__redes {

@@ -1,9 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Steps from '../components/Steps.astro';
 import Cronograma from '../components/Cronograma.astro';
-import { serviceContent } from '../data/services-content.js';
-import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import { cronograma } from '../data/services-content.js';
 import { whatsapp, alvoDeConversao, site } from '../data/site.js';
 
 /* Mensagem própria da landing: quem chega aqui veio de anúncio de reforma
@@ -43,12 +41,13 @@ const steps = [
   description="Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso. Diagnóstico técnico antes da obra, contrato com ART e seguro de obra."
   bare={true}
 >
+<div class="pagina">
   <!-- Hero: repete a intenção do anúncio na headline -->
   <section class="lp-hero section--carbono">
     <div class="shell lp-hero__inner">
       <div class="lp-hero__text">
         <h1 class="headline">
-          Reforma e retrofit comercial em Curitiba, <strong>sem imprevisto virar atraso</strong>.
+          Reforma e retrofit comercial em Curitiba, sem imprevisto virar atraso.
         </h1>
         <p class="lede lp-hero__lede">
           Diagnóstico técnico antes de qualquer obra, contrato com ART e seguro de
@@ -93,10 +92,9 @@ const steps = [
   <section class="section section--tall">
     <div class="shell lp-case">
       <div class="lp-case__media">
-        <MediaPlaceholder src="/ensaio/ruffino-salao.jpg" alt="Centro administrativo da Ruffino depois do retrofit" ratio="4 / 3" />
+        <img src="/ensaio/ruffino-salao.jpg" alt="Centro administrativo da Ruffino depois do retrofit" width="1800" height="1200" loading="lazy" />
       </div>
       <div class="lp-case__body">
-        <span class="eyebrow">Obra entregue</span>
         <h2 class="title">Comercial Ruffino</h2>
         <div class="prose lp-case__text">
           <p>
@@ -118,20 +116,20 @@ const steps = [
   <section class="section section--tall">
     <div class="shell">
       <Cronograma
-        titulo={serviceContent['reforma-retrofit'].cronograma.titulo}
-        etapas={serviceContent['reforma-retrofit'].cronograma.etapas}
-        semanas={serviceContent['reforma-retrofit'].cronograma.semanas}
-        nota={serviceContent['reforma-retrofit'].cronograma.nota}
+        titulo={cronograma.titulo}
+        etapas={cronograma.etapas}
+        semanas={cronograma.semanas}
+        nota={cronograma.nota}
       />
     </div>
   </section>
 
   <!-- Como funciona -->
-  <section class="section section--tall section--petreo">
+  <section class="section section--tall">
     <div class="shell">
       <h2 class="headline lp-steps__title">Três passos, nesta ordem.</h2>
       <div class="lp-steps">
-        <Steps items={steps} title="Como funciona" />
+        <ol>{steps.map((p, i) => <li><span>{i + 1}</span><h3>{p.title.replace(/\.$/, '')}</h3><p>{p.text}</p></li>)}</ol>
       </div>
     </div>
   </section>
@@ -163,7 +161,7 @@ const steps = [
       </div>
     </div>
   </section>
-
+</div>
 </Base>
 
 <style>
@@ -210,14 +208,11 @@ const steps = [
 
   .lp-hero__form {
     padding: var(--space-l);
-    background: var(--paper-pure);
-    color: var(--carbono);
-    
+    border: 1px solid var(--rule-strong);
   }
 
   .lp-form__title {
     font-size: var(--step-2);
-    font-weight: 600;
     letter-spacing: -0.025em;
   }
 
@@ -242,6 +237,34 @@ const steps = [
   .lp-steps__title {
     max-width: 14ch;
     margin-bottom: var(--space-xl);
+  }
+
+  .lp-steps ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .lp-steps li {
+    padding: 1.25rem var(--vao) 0;
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .lp-steps li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .lp-steps h3 {
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .lp-steps p {
+    color: var(--texto);
+    text-wrap: balance;
   }
 
   .lp-final {
@@ -276,6 +299,24 @@ const steps = [
 
     .lp-hero__form {
       display: none;
+    }
+
+    .lp-steps ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lp-steps li,
+    .lp-steps li:first-child {
+      padding: 1.25rem 0;
+      border-left: 0;
+    }
+
+    .lp-steps li + li {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .lp-steps h3 {
+      margin-top: 1rem;
     }
   }
 </style>

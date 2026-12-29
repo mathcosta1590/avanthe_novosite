@@ -1,0 +1,154 @@
+---
+/** Página de serviço no padrão da home. */
+import Base from './Base.astro';
+import Abertura from '../components/Abertura.astro';
+import PageHero from '../components/PageHero.astro';
+import Fixo from '../components/Fixo.astro';
+import Seta from '../components/Seta.astro';
+import { services } from '../data/site.js';
+import { servicos } from '../data/services-content.js';
+import { projects } from '../data/projects.js';
+
+const { slug } = Astro.props;
+const c = servicos[slug];
+const meta = services.find((s) => s.slug === slug);
+const outros = services.filter((s) => s.slug !== slug);
+const obra = (s) => projects.find((p) => p.slug === s);
+---
+
+<Base title={meta.title} description={meta.metaDescription} capa={!!c.foto}>
+  <div class="pagina">
+    {c.foto ? <Abertura src={c.foto.src} alt={c.foto.alt} title={meta.title} linha={c.linha} /> : <PageHero title={meta.title} lede={c.linha} />}
+
+    <section class="dupla">
+      <h2 data-reveal-item>{c.titulo[0]}<br />{c.titulo[1]}</h2>
+      <div data-reveal-item>{c.texto.map((t) => <p>{t}</p>)}</div>
+    </section>
+
+    {
+      c.frentes && (
+        <section class="frentes">
+          {c.frentes.map((f) => (
+            <article>
+              <img src={f.foto.src} alt={f.foto.alt} width="1800" height="1200" loading="lazy" />
+              <h3>{f.titulo}</h3>
+              <div>
+                <p>{f.texto}</p>
+                <a class="chamada" href={`/portfolio/${f.obra}`}>{obra(f.obra).name} <Seta /></a>
+              </div>
+            </article>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      c.lista && (
+        <section class="dupla">
+          <h2 data-reveal-item>{c.lista.titulo}</h2>
+          <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      )
+    }
+
+    {
+      c.relatorio && (
+        <section class="dupla">
+          <div class="dupla__titulo">
+            <h2 data-reveal-item>{c.relatorio.titulo}</h2>
+            <p>{c.relatorio.nota}</p>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Semana</th><th scope="col">Previsto</th><th scope="col">Realizado</th></tr></thead>
+            <tbody>
+              {c.relatorio.semanas.map(([p, r], i) => <tr><th scope="row">{i + 1}</th><td>{p}%</td><td>{r}%</td></tr>)}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
+
+    <section class="dupla">
+      <h2 data-reveal-item>Outros serviços</h2>
+      <ul class="linhas linhas--grandes">
+        {outros.map((o) => <li><a href={`/${o.slug}`}>{o.title} <Seta /></a></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <Fixo mensagem={c.mensagem} />
+</Base>
+
+<style>
+  .frentes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 4.5vw, 4.5rem) var(--vao);
+    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--vao);
+    align-content: start;
+  }
+
+  article img {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  article p {
+    margin-bottom: 1.25rem;
+    color: var(--texto);
+  }
+
+  .dupla__titulo p {
+    max-width: 34ch;
+    margin-top: 1.25rem;
+    color: var(--texto);
+    text-wrap: balance;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    width: 33.33%;
+    padding: 1.1rem 0;
+    font-weight: 300;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  thead th {
+    padding-top: 0.4rem;
+    color: var(--legenda);
+  }
+
+  td {
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 860px) {
+    .frentes,
+    article {
+      display: block;
+    }
+
+    article + article {
+      margin-top: 3rem;
+    }
+
+    article h3 {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>

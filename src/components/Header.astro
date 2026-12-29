@@ -75,8 +75,6 @@ const isSection = (item) =>
             </ul>
           </nav>
 
-          <a class="btn site-header__cta" href={whatsapp('Olá! Vim pelo site da Rimani e quero um orçamento para a minha obra.')} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="cabecalho">Solicite um orçamento</a>
-
           <button
             type="button"
             class="site-header__toggle"
@@ -148,11 +146,6 @@ const isSection = (item) =>
 
   .site-header[data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden]))) {
     background: transparent;
-  }
-
-  /* Só tipografia: o convite para orçamento fica no botão fixo da página. */
-  .site-header[data-capa] .site-header__cta {
-    display: none;
   }
 
   .site-header[data-capa] .site-nav__link {
@@ -267,12 +260,6 @@ const isSection = (item) =>
     opacity: 1;
   }
 
-  .site-header__cta {
-    min-height: 2.75rem;
-    padding: 0.6em 1.35em;
-    font-size: var(--step--1);
-  }
-
   .site-header__toggle {
     display: none;
     width: 44px;
@@ -363,8 +350,7 @@ const isSection = (item) =>
   }
 
   @media (max-width: 900px) {
-    .site-nav,
-    .site-header__cta {
+    .site-nav {
       display: none;
     }
 

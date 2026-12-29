@@ -1,102 +1,174 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Steps from '../components/Steps.astro';
-import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import Abertura from '../components/Abertura.astro';
+import Fixo from '../components/Fixo.astro';
 import { METODO } from '../data/metodo.js';
 import { site } from '../data/site.js';
+
+// Retrato do Matheus: quando a foto chegar, preencher src e alt em site.responsible.retrato.
+const { name, title, crea, retrato } = site.responsible;
 ---
 
 <Base
   title="Sobre"
+  capa={true}
   description="A Rimani é uma construtora de Curitiba com responsabilidade técnica direta: um engenheiro acompanha a obra do diagnóstico à entrega."
 >
-  <PageHero eyebrow="Sobre" title="Solidez que nasce antes da forma." />
+  <div class="pagina">
+    <Abertura
+      src="/ensaio/apto-jantar.jpg"
+      alt="Apartamento 301, com sala de jantar, estar e cozinha integrados"
+      title="Sobre a Rimani"
+      linha="Construímos e reformamos em Curitiba, com um engenheiro do diagnóstico à entrega."
+    />
 
-  <section class="section section--tall">
-    <div class="shell sobre">
-      <div class="prose">
-        <p>
-          A Rimani constrói, reforma e recupera imóveis em Curitiba. O trabalho começa antes da obra:
-          no diagnóstico em campo, na compatibilização dos projetos, no cronograma que diz o que
-          acontece em cada semana.
-        </p>
-        <p>
-          Uma obra dura décadas depois da entrega. É por isso que a estrutura, a impermeabilização e as
-          instalações recebem a mesma atenção que o acabamento, mesmo ficando fora de vista. O que se vê
-          no fim só é leve porque o que não se vê foi bem resolvido.
-        </p>
-        <p>
-          A complexidade da obra é assunto nosso. Para você chegam as decisões que importam, no momento
-          certo, com o custo e o prazo de cada uma.
-        </p>
-        <p>
-          A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras
-          do portfólio são os mesmos.
-        </p>
+    <section class="dupla">
+      <h2 data-reveal-item>O que você não vê<br />sustenta o que você vê.</h2>
+      <div data-reveal-item>
+        <p>O trabalho começa antes da obra: no diagnóstico em campo, na compatibilização dos projetos, no cronograma que diz o que acontece em cada semana.</p>
+        <p>Estrutura, impermeabilização e instalações recebem a mesma atenção que o acabamento, mesmo ficando fora de vista. A complexidade é assunto nosso. Para você chegam as decisões que importam, com o custo e o prazo de cada uma.</p>
       </div>
+    </section>
 
-      <aside>
-        <MediaPlaceholder
-          src="/ensaio/ruffino-reuniao.jpg"
-          alt="Sala de reunião da Ruffino, com painel ripado e parede vermelha"
-          ratio="3 / 2"
-        />
-        <div class="sobre__card">
-          <h2>{site.responsible.title}</h2>
-          <p class="sobre__name">{site.responsible.name}</p>
-          <p>Engenheiro Civil, UFPR</p>
-          <p>{site.responsible.crea}</p>
-        </div>
-      </aside>
-    </div>
-  </section>
+    <section class="etapas">
+      <h2 data-reveal-item>Toda obra segue a mesma ordem.</h2>
+      <ol>
+        {
+          METODO.map((m, i) => (
+            <li data-reveal-item>
+              <span>{i + 1}</span>
+              <h3>{m.title.replace(/\.$/, '')}</h3>
+              <p>{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
-  <section class="section">
-    <div class="shell">
-      <h2 class="headline sobre__metodo">Toda obra segue a mesma ordem.</h2>
-      <Steps title="Etapas da obra" items={METODO} />
-    </div>
-  </section>
+    <section class="quem">
+      <div>
+        <h2>{name}</h2>
+        <p>{title}<br />Engenheiro Civil, UFPR<br />{crea}</p>
+        <p>A Rimani é a nova marca da Avanthe Engenharia. A empresa, o responsável técnico e as obras do portfólio são os mesmos.</p>
+      </div>
+      {retrato ? <img src={retrato.src} alt={retrato.alt} loading="lazy" /> : <div class="quem__vago">Espaço do retrato</div>}
+    </section>
+  </div>
+
+  <Fixo />
 </Base>
 
 <style>
-  .sobre {
+  .etapas {
+    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
+  }
+
+  /* Número, título e texto dividem as mesmas três linhas nas cinco colunas. */
+  .etapas ol {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--space-2xl);
-    align-items: start;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    margin: clamp(2.5rem, 4vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
   }
 
-  .sobre__card {
-    margin-top: var(--space-m);
+  .etapas li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 1.25rem var(--vao) 0;
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .etapas li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .etapas li:last-child {
+    padding-right: 0;
+  }
+
+  .etapas h3 {
+    margin-top: 2.5rem;
+  }
+
+  .etapas p {
+    margin-top: 0.75rem;
     color: var(--texto);
+    text-wrap: balance;
   }
 
-  .sobre__card h2 {
-    font-family: var(--font);
-    font-size: var(--step-0);
-    font-weight: 500;
-    letter-spacing: 0;
+  .quem {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: center;
+    padding: clamp(5rem, 8vw, 8rem) var(--gutter) 0;
+  }
+
+  .quem > div:first-child {
+    grid-column: 1 / span 4;
+  }
+
+  .quem p {
+    max-width: 40ch;
+    margin-top: 1.25rem;
+    color: var(--texto);
+    text-wrap: balance;
+  }
+
+  .quem > img,
+  .quem__vago {
+    grid-column: 7 / span 4;
+    width: 100%;
+  }
+
+  .quem__vago {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
     color: var(--legenda);
-  }
-
-  .sobre__card .sobre__name {
-    margin-block: var(--space-3xs) var(--space-2xs);
-    font-family: var(--titulo);
-    font-size: var(--step-2);
-    color: var(--carbono);
-  }
-
-  .sobre__metodo {
-    max-width: 14ch;
-    margin-bottom: var(--space-xl);
+    background: var(--concreto-claro);
   }
 
   @media (max-width: 860px) {
-    .sobre {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
+    .etapas ol {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    .etapas li,
+    .etapas li:first-child {
+      grid-row: auto;
+      grid-template: auto auto / 2.5rem 1fr;
+      padding: 1.25rem 0 1.5rem;
+      border-left: 0;
+    }
+
+    .etapas li + li {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .etapas h3 {
+      margin-top: 0;
+    }
+
+    .etapas p {
+      grid-column: 2;
+      margin-top: 0.5rem;
+    }
+
+    .quem {
+      display: block;
+    }
+
+    .quem > img,
+    .quem__vago {
+      margin-top: 2.5rem;
     }
   }
 </style>
