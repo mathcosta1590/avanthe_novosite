@@ -55,11 +55,12 @@ export const projects = [
       'Comunicação visual e fachada no padrão da franquia',
     ],
     gallery: [
-      { src: '/obras/the-best-coffee-01.jpg', alt: 'Salão da cafeteria com painel verde, balcão e mesas' },
-      { src: '/obras/the-best-coffee-02.jpg', alt: 'Vista do salão a partir da entrada, com marcenaria sob medida' },
-      { src: '/obras/the-best-coffee-03.jpg', alt: 'Área de atendimento e balcão refrigerado' },
-      { src: '/obras/the-best-coffee-04.jpg', alt: 'Ambiente de mesas com comunicação visual de parede' },
-      { src: '/obras/the-best-coffee-05.jpg', alt: 'Fachada da cafeteria concluída' },
+      { src: '/ensaio/cafe-frente.jpg', alt: 'Salão da cafeteria com painel verde, letreiro luminoso e mesas de madeira' },
+      { src: '/ensaio/cafe-salao.jpg', alt: 'Vista do salão a partir da entrada, com balcão e marcenaria sob medida' },
+      { src: '/ensaio/cafe-mural.jpg', alt: 'Parede com ilustração de ramos de café e iluminação em trilho' },
+      { src: '/ensaio/cafe-cozinha.jpg', alt: 'Cozinha com marcenaria, bancada preta e revestimento em azulejo' },
+      { src: '/ensaio/cafe-canto.jpg', alt: 'Mesa junto ao painel verde e ao balcão refrigerado' },
+      { src: '/ensaio/cafe-fachada.jpg', alt: 'Fachada da cafeteria sob os arcos do edifício' },
     ],
   },
 
@@ -92,13 +93,12 @@ export const projects = [
       'Contrapiso, piso e pintura renovados por completo',
     ],
     gallery: [
-      { src: '/obras/ruffino-01.jpg', alt: 'Área administrativa concluída, com piso, forro modular e parede de destaque' },
-      { src: '/obras/ruffino-02.jpg', alt: 'Salão administrativo aberto, com iluminação embutida e climatização' },
-      { src: '/obras/ruffino-03.jpg', alt: 'Ambiente de trabalho após a reforma' },
-      { src: '/obras/ruffino-04.jpg', alt: 'Sala com parede de destaque e pontos elétricos novos' },
-      { src: '/obras/ruffino-05.jpg', alt: 'Bloco de sanitários executado na reforma' },
-      // A confirmar: piso e forro desta foto diferem do restante do conjunto.
-      { src: '/obras/ruffino-06.jpg', alt: 'Área ampla com piso cerâmico e iluminação nova' },
+      { src: '/ensaio/ruffino-salao.jpg', alt: 'Centro administrativo da Ruffino em uso, com piso de madeira e forro modular' },
+      { src: '/ensaio/ruffino-recepcao.jpg', alt: 'Escritório com painel ripado e janela para o depósito' },
+      { src: '/ensaio/ruffino-copa.jpg', alt: 'Copa e parede vermelha ao lado das janelas' },
+      { src: '/ensaio/ruffino-mesa.jpg', alt: 'Sala de reunião com painel ripado e parede vermelha' },
+      { src: '/ensaio/ruffino-refeitorio.jpg', alt: 'Refeitório com janelas nos dois lados' },
+      { src: '/ensaio/ruffino-vestiario.jpg', alt: 'Vestiário com linha de luz no teto e portas brancas' },
     ],
   },
 

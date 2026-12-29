@@ -1,9 +1,11 @@
 ---
 import { whatsapp, alvoDeConversao } from '../data/site.js';
 import Logo from './Logo.astro';
-import { nav } from '../data/site.js';
+import { nav as todos } from '../data/site.js';
 
 const { bare = false, capa = false } = Astro.props;
+/* Na abertura nova o portfólio espera as fotos do ensaio. */
+const nav = capa ? todos.filter((i) => i.href !== '/portfolio') : todos;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const isCurrent = (href) => path === href;
@@ -146,6 +148,15 @@ const isSection = (item) =>
     --campo-texto: #ffffff;
     background: transparent;
     border-color: transparent;
+  }
+
+  /* Só tipografia: o convite para orçamento fica no botão fixo da página. */
+  .site-header[data-capa] .site-header__cta {
+    display: none;
+  }
+
+  .site-header[data-capa] .site-nav__link {
+    opacity: 1;
   }
 
   .site-header__inner {

@@ -1,20 +1,17 @@
 ---
-/** Versão a partir das referências de Matheus (Suna, Overlap e Bauzeit): a foto manda. */
+/** Versão a partir das referências de Matheus: Bauzeit, Suna e Overlap. */
 import Base from '../layouts/Base.astro';
 import Seta from '../components/Seta.astro';
-import AntesDepois from '../components/AntesDepois.astro';
-import ServiceGrid from '../components/ServiceGrid.astro';
 import { METODO } from '../data/metodo.js';
-import { projects } from '../data/projects.js';
 import { home } from '../data/home.js';
-import { site, whatsapp, alvoDeConversao } from '../data/site.js';
+import { projects } from '../data/projects.js';
+import { services, site, whatsapp, alvoDeConversao } from '../data/site.js';
 
-const obra = (slug) => projects.find((p) => p.slug === slug);
-const lista = ['apartamento-301', 'apartamento-bigorrilho', 'the-best-coffee', 'reforma-comercial-ruffino', 'apartamento-centro', 'apartamento-merces'].map(obra);
-const local = (o) => (o.facts.find((f) => f.label === 'Local')?.value ?? 'Curitiba').replace(', Curitiba', '');
-const a301 = obra('apartamento-301');
-const cafe = obra('the-best-coffee');
 const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', 'data-conversao': alvoDeConversao };
+const obras = ['reforma-comercial-ruffino', 'the-best-coffee'].map((slug) => projects.find((p) => p.slug === slug));
+const capas = ['/ensaio/ruffino-copa.jpg', '/ensaio/cafe-frente.jpg'];
+const detalhes = ['ruffino-refeitorio', 'cafe-mural', 'ruffino-recepcao', 'cafe-cozinha', 'ruffino-mesa', 'cafe-fachada', 'ruffino-reuniao', 'cafe-canto', 'ruffino-deposito'];
+const palavras = home.titulo.split(' ');
 ---
 
 <Base
@@ -25,107 +22,74 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
   description="Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega, com relatório toda semana."
 >
   <section class="capa">
-    <img src="/home/capa.jpg" alt={home.abertura.alt} width="1800" height="1200" fetchpriority="high" />
-    <svg class="capa__linha" viewBox="0 0 170 340" aria-hidden="true">
-      <line x1="0" y1="340" x2="170" y2="0" vector-effect="non-scaling-stroke"></line>
+    <img
+      class="capa__foto"
+      src="/home/ruffino-capa.jpg"
+      srcset="/home/ruffino-capa-md.jpg 1400w, /home/ruffino-capa.jpg 2560w"
+      sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+      alt="Escritório da Ruffino em uso, com piso de madeira, parede vermelha e forro novo"
+      width="2560"
+      height="1707"
+      fetchpriority="high"
+    />
+    <span class="capa__fio" aria-hidden="true"></span>
+    <svg class="capa__diagonal" viewBox="0 0 53 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="0" x2="53" y2="100" vector-effect="non-scaling-stroke"></line>
     </svg>
     <div class="capa__texto">
-      <h1>{home.titulo}</h1>
       <div>
-        <p>Construção, reforma e retrofit em Curitiba.</p>
-        <a class="capa__botao" {...wa} data-origem="home">Solicite um orçamento</a>
+        <h1>{palavras.map((p, i) => <><span style={`--i:${i}`}>{p}</span>{' '}</>)}</h1>
+        <a class="seta" href="#rimani">Conheça a Rimani <Seta /></a>
       </div>
-    </div>
-  </section>
-
-  <section class="faixa manifesto">
-    <p>
-      Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega. O que se vê no fim só é
-      leve porque o que não se vê foi bem resolvido.
-    </p>
-  </section>
-
-  <section class="tira" aria-labelledby="obras-titulo">
-    <header class="faixa">
-      <h2 id="obras-titulo">Obras</h2>
-      <a class="link" href="/portfolio">Ver todas <Seta /></a>
-    </header>
-    <ul tabindex="0" aria-label="Obras, role para o lado">
-      {
-        lista.map((o) => (
-          <li>
-            <a href={`/portfolio/${o.slug}`}>
-              <img src={o.gallery[0].src} alt="" width="640" height="640" loading="lazy" />
-              <span>{o.name}</span>
-              <span>{o.stage === 'andamento' ? 'Em obra' : o.type}</span>
-              <span>{local(o)}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="faixa obra">
-    <header>
-      <h2>{a301.name}</h2>
-      <div>
-        <p>{a301.positioning}</p>
-        <a class="link" href={`/portfolio/${a301.slug}`}>Ver a obra <Seta /></a>
-      </div>
-    </header>
-    <div class="dupla">
-      <img src={a301.gallery[3].src} alt={a301.gallery[3].alt} width="1400" height="935" loading="lazy" />
-      <img src={a301.gallery[2].src} alt={a301.gallery[2].alt} width="1400" height="934" loading="lazy" />
-    </div>
-  </section>
-
-  <section class="faixa obra">
-    <header>
-      <h2>Apartamento Bigorrilho</h2>
-      <div>
-        <p>{home.entrega.texto}</p>
-        <a class="link" href={`/portfolio/${home.entrega.slug}`}>Ver a obra <Seta /></a>
-      </div>
-    </header>
-    <AntesDepois
-      antes={home.entrega.antes}
-      depois={home.entrega.depois}
-      altAntes={home.entrega.altAntes}
-      altDepois={home.entrega.altDepois}
-      rotulo="Comparar a sala em obra e entregue"
-    />
-  </section>
-
-  <section class="obra obra--cheia">
-    <img src={cafe.gallery[0].src} alt={cafe.gallery[0].alt} width="2000" height="1333" loading="lazy" />
-    <header class="faixa">
-      <h2>{cafe.name}</h2>
-      <div>
-        <p>{cafe.positioning}</p>
-        <a class="link" href={`/portfolio/${cafe.slug}`}>Ver a obra <Seta /></a>
-      </div>
-    </header>
-  </section>
-
-  <section class="faixa servicos">
-    <h2>{home.servicos.titulo}</h2>
-    <ServiceGrid />
-  </section>
-
-  <section class="faixa metodo">
-    <div>
-      <h2>{home.engenheiro.titulo}</h2>
-      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
-      <p class="metodo__assina">
-        {site.responsible.name}<br />
-        Engenheiro Civil, {site.responsible.crea}
+      <p>
+        Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do
+        diagnóstico em campo à entrega.
       </p>
     </div>
+  </section>
+
+  <section class="rimani" id="rimani">
+    <h2 data-reveal-item>Responsabilidade<br />não se terceiriza.</h2>
+    <div class="rimani__texto" data-reveal-item>
+      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+    </div>
+    <p class="rimani__assina" data-reveal-item>
+      {site.responsible.name}<br />
+      Engenheiro Civil, {site.responsible.crea}
+    </p>
+    <figure>
+      <img src="/ensaio/ruffino-entrada.jpg" alt="Escritório da Ruffino visto da entrada, com piso de madeira e parede vermelha" width="1200" height="1800" loading="lazy" />
+    </figure>
+  </section>
+
+  <section class="obras">
+    <h2 data-reveal-item>Obras</h2>
+    <div class="obras__par">
+      {
+        obras.map((o, i) => (
+          <a href={`/portfolio/${o.slug}`} data-reveal-item>
+            <div class="obras__foto">
+              <img src={capas[i]} alt={o.gallery[i ? 0 : 2].alt} width="1800" height="1200" loading="lazy" />
+            </div>
+            <h3>{o.name}</h3>
+            <span>{o.type}</span>
+            <p>{o.positioning}</p>
+          </a>
+        ))
+      }
+    </div>
+    <div class="obras__tira" aria-hidden="true">
+      {detalhes.map((d) => <img src={`/ensaio/q/${d}.jpg`} alt="" width="420" height="420" loading="lazy" />)}
+    </div>
+  </section>
+
+  <section class="ordem">
+    <img src="/ensaio/ruffino-refeitorio.jpg" alt="" width="2000" height="1333" loading="lazy" />
+    <h2 data-reveal-item>{home.metodo.titulo}</h2>
     <ol>
       {
         METODO.map((m, i) => (
-          <li>
+          <li data-reveal-item style={`--reveal-delay:${i * 90}ms`}>
             <span>{i + 1}</span>
             <h3>{m.title.replace(/\.$/, '')}</h3>
             <p>{m.text}</p>
@@ -135,44 +99,102 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     </ol>
   </section>
 
-  <section class="capa fecho">
-    <img src="/obras/dns-02.jpg" alt="" width="1400" height="1050" loading="lazy" />
-    <div class="capa__texto">
-      <h2>{home.cta.titulo}</h2>
-      <div>
-        <p>Um engenheiro responde em até um dia útil.</p>
-        <a class="capa__botao" {...wa} data-origem="cta">Solicite um orçamento</a>
-      </div>
+  <section class="faz">
+    <figure>
+      <img src="/ensaio/cafe-parede.jpg" alt="Painel verde com letreiro luminoso e mesas da The Best Coffee" width="1200" height="1800" loading="lazy" />
+    </figure>
+    <div>
+      <h2 data-reveal-item>{home.servicos.titulo}</h2>
+      <ul>
+        {
+          services.map((s) => (
+            <li data-reveal-item>
+              <a href={`/${s.slug}`}>
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+                <Seta />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
+
+  <section class="fim">
+    <h2 data-reveal-item>{home.cta.titulo}</h2>
+    <p data-reveal-item>Conte o que você precisa construir ou reformar. Um engenheiro responde em até um dia útil.</p>
+    <a class="fim__botao" {...wa} data-origem="cta">Solicite um orçamento <Seta /></a>
+  </section>
+
+  <a class="fixo" {...wa} data-origem="fixo" data-fixo>Solicite um orçamento <Seta /></a>
 </Base>
 
-<style>
-  .faixa {
-    width: 100%;
-    padding-inline: var(--lado);
+<script>
+  // O botão fixo sai de cena onde o convite já está na tela.
+  const fixo = document.querySelector('[data-fixo]') as HTMLElement | null;
+  const alvos = document.querySelectorAll('.fim, .site-footer, footer');
+  if (fixo && 'IntersectionObserver' in window) {
+    const visiveis = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+      fixo.toggleAttribute('data-fora', visiveis.size > 0);
+    });
+    alvos.forEach((a) => io.observe(a));
   }
+</script>
 
-  .capa,
-  .tira,
-  .faixa {
-    --lado: clamp(1.25rem, 4vw, 4.5rem);
-    --vao: clamp(1rem, 2vw, 2rem);
+<style>
+  section {
+    --lado: var(--gutter);
+    --vao: clamp(1rem, 1.6vw, 1.75rem);
+    color: var(--carbono);
   }
 
   h1,
   h2,
-  .manifesto p {
+  h3 {
     font-family: var(--titulo);
     font-weight: 300;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
   h2 {
-    font-size: clamp(1.6rem, 2.3vw, 2.5rem);
+    font-size: clamp(1.75rem, 2.45vw, 2.6rem);
   }
 
+  h3 {
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .seta {
+    display: inline-flex;
+    gap: 0.7em;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .seta :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .seta:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+
+  /* ---------- abertura ---------- */
   .capa {
     position: relative;
     display: flex;
@@ -180,322 +202,559 @@ const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', '
     min-height: 100svh;
     overflow: hidden;
     color: #ffffff;
-    background: #14100d;
+    background: #0b0b0b;
   }
 
-  .capa > img {
+  .capa__foto {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 62%;
+    animation: chega 2.4s var(--ease) both;
   }
 
-  /* Sombra só onde há texto: em cima, o menu; embaixo, o título. */
   .capa::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgb(20 16 13 / 0.72), transparent 24%),
-      linear-gradient(to top, rgb(20 16 13 / 0.9), rgb(20 16 13 / 0.62) 28%, transparent 62%);
+      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 22%),
+      rgb(0 0 0 / 0.5);
+  }
+
+  /* O fio na horizontal e a queda na inclinação do símbolo. */
+  .capa__fio,
+  .capa__diagonal {
+    --linha: 17.5rem;
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .capa__fio {
+    right: 0;
+    bottom: var(--linha);
+    left: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.4);
+    transform-origin: left;
+    animation: risca 1.6s 0.3s var(--ease) both;
+  }
+
+  .capa__diagonal {
+    bottom: 0;
+    left: 55%;
+    height: var(--linha);
+    width: calc(var(--linha) * 0.53);
+    stroke: rgb(255 255 255 / 0.4);
+    animation: surge 1.2s 1.2s both;
   }
 
   .capa__texto {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--vao);
-    align-items: end;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
     width: 100%;
-    padding: var(--space-3xl) var(--lado) clamp(1.75rem, 4vw, 4rem);
+    height: 17.5rem;
+    padding: 2rem var(--lado);
   }
 
-  .capa__texto > :first-child {
-    grid-column: span 3;
+  .capa__texto > div {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
   }
 
-  /* Uma linha só, na inclinação do símbolo da marca. */
-  .capa__linha {
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    left: 50%;
-    height: 100%;
-    width: auto;
-    stroke: rgb(255 255 255 / 0.5);
-    pointer-events: none;
-    /* Some antes do menu, para não cruzar os links. */
-    mask-image: linear-gradient(to bottom, transparent 90px, #000 200px);
+  .capa__texto > p {
+    grid-column: 10 / -1;
+    line-height: 1.4;
+    animation: surge 1.2s 1s both;
   }
 
   .capa h1 {
-    max-width: 19ch;
-    font-size: clamp(2rem, 3.1vw, 3.4rem);
-    line-height: 1.12;
+    max-width: 17ch;
+    font-size: clamp(1.9rem, 2.7vw, 3rem);
   }
 
-  .capa p {
-    margin-bottom: var(--space-s);
-    font-size: var(--step-0);
-  }
-
-  .capa__botao {
+  .capa h1 span {
     display: inline-block;
-    padding: 1.05em 1.8em;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-    color: var(--carbono);
-    background: #ffffff;
-    transition: background 0.25s var(--ease);
+    animation: palavra 0.9s calc(0.35s + var(--i) * 70ms) var(--ease) both;
   }
 
-  .capa__botao:hover {
-    background: var(--concreto-claro);
+  .capa .seta {
+    animation: surge 1.2s 1.3s both;
   }
 
   .capa :focus-visible {
     outline-color: #ffffff;
   }
 
-  .fecho {
-    min-height: 78svh;
-    margin-top: var(--space-3xl);
+  @keyframes chega {
+    from {
+      transform: scale(1.06);
+      opacity: 0;
+    }
   }
 
-  .fecho img {
-    filter: grayscale(1);
+  @keyframes risca {
+    from {
+      transform: scaleX(0);
+    }
   }
 
-  .manifesto {
-    padding-block: var(--space-3xl);
+  @keyframes surge {
+    from {
+      opacity: 0;
+    }
   }
 
-  .manifesto p {
-    max-width: 34ch;
-    margin-left: calc((100% + var(--vao)) / 2);
-    font-size: clamp(1.35rem, 1.9vw, 2rem);
-    line-height: 1.4;
+  @keyframes palavra {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(0.35em);
+    }
   }
 
-  .metodo ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Faixa de obras: sangra pela direita, para mostrar que continua. */
-  .tira header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: var(--space-l);
-  }
-
-  .tira ul {
+  /* ---------- quem responde ---------- */
+  .rimani {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(13rem, 21vw, 22rem);
-    gap: clamp(0.75rem, 1.4vw, 1.5rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--vao);
+    padding: var(--lado) 0 var(--lado) var(--lado);
+  }
+
+  .rimani h2,
+  .rimani__texto {
+    padding-top: clamp(3rem, 7vw, 7rem);
+  }
+
+  .rimani h2 {
+    grid-column: 1 / span 5;
+  }
+
+  .rimani__texto {
+    grid-column: 6 / span 3;
+    color: var(--texto);
+  }
+
+  .rimani__texto p + p {
+    margin-top: 1.5rem;
+  }
+
+  .rimani__assina {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    align-self: end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rimani figure {
+    grid-column: 10 / -1;
+    grid-row: 1 / span 2;
     margin: 0;
-    padding: 0 var(--lado) var(--space-s);
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-left: var(--lado);
-    scrollbar-width: thin;
-    scrollbar-color: var(--concreto) transparent;
   }
 
-  .tira li {
-    scroll-snap-align: start;
-  }
-
-  .tira a:not(.link) {
+  figure img {
     display: block;
-    font-size: var(--step--1);
-    line-height: 1.6;
-    color: var(--legenda);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rimani figure img {
+    aspect-ratio: 9 / 14;
+  }
+
+  /* ---------- obras ---------- */
+  .obras {
+    padding: clamp(5rem, 9vw, 9rem) 0 var(--lado);
+  }
+
+  .obras h2 {
+    padding-inline: var(--lado);
+    margin-bottom: 2.5rem;
+  }
+
+  .obras__par {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--vao);
+    padding-inline: var(--lado);
+  }
+
+  .obras__par a {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--vao);
+    color: inherit;
     text-decoration: none;
   }
 
-  .tira img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    margin-bottom: var(--space-s);
-    transition: opacity 0.4s var(--ease);
+  .obras__foto {
+    grid-column: 1 / -1;
+    margin-bottom: 1rem;
+    overflow: hidden;
   }
 
-  .tira a:hover img {
-    opacity: 0.82;
-  }
-
-  .tira li span {
+  .obras__foto img {
     display: block;
-  }
-
-  .tira li span:first-of-type {
-    font-size: var(--step-0);
-    color: var(--carbono);
-  }
-
-  .obra {
-    padding-top: var(--space-3xl);
-  }
-
-  .obra header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-m) var(--vao);
-    align-items: start;
-    margin-bottom: var(--space-l);
-  }
-
-  .obra header p {
-    max-width: 46ch;
-    margin-bottom: var(--space-s);
-    color: var(--texto);
-  }
-
-  .obra--cheia header {
-    margin: var(--space-l) 0 0;
-  }
-
-  .obra--cheia > img {
     width: 100%;
-    height: min(100svh, 62vw);
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    transition: transform 1.2s var(--ease);
   }
 
-  .dupla {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: clamp(0.5rem, 1.2vw, 1.25rem);
-    align-items: end;
+  .obras__par a:hover .obras__foto img {
+    transform: scale(1.03);
   }
 
-  .dupla img {
-    width: 100%;
-    object-fit: cover;
-  }
-
-  .dupla img:first-child {
-    aspect-ratio: 5 / 4;
-  }
-
-  .dupla img:last-child {
-    aspect-ratio: 4 / 5;
-  }
-
-  .servicos {
-    padding-top: var(--space-3xl);
-  }
-
-  .servicos h2 {
-    margin-bottom: var(--space-l);
-  }
-
-  .servicos :global(.services__title) {
-    font-size: var(--step-1);
-  }
-
-  .servicos :global(.services__linha) {
-    padding-block: var(--space-m);
-  }
-
-  .metodo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-l) var(--vao);
-    padding-top: var(--space-3xl);
-  }
-
-  .metodo > div p {
-    max-width: 44ch;
-    margin-top: var(--space-m);
-    color: var(--texto);
-  }
-
-  .metodo > div .metodo__assina {
-    margin-top: var(--space-l);
-    color: var(--carbono);
-  }
-
-  .metodo ol {
-    border-top: 1px solid var(--carbono);
-  }
-
-  .metodo li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr 1.5fr;
-    gap: var(--space-m);
-    padding-block: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .metodo h3 {
-    font-family: var(--font);
-    font-size: var(--step-0);
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: 0;
-  }
-
-  .metodo li span {
+  .obras__par span {
+    grid-row: 3;
+    font-weight: 300;
     color: var(--legenda);
   }
 
-  .metodo li p {
+  .obras__par p {
+    grid-column: 2;
+    grid-row: 2 / span 2;
     color: var(--texto);
   }
 
-  @media (max-width: 760px) {
-    .capa__texto,
-    .obra header,
-    .metodo,
-    .dupla {
-      grid-template-columns: minmax(0, 1fr);
+  .obras__tira {
+    display: flex;
+    gap: var(--lado);
+    margin-top: clamp(3rem, 5vw, 5rem);
+    overflow: hidden;
+  }
+
+  .obras__tira img {
+    flex: 0 0 calc((100% - 7.5 * var(--lado)) / 8);
+    width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  /* ---------- a ordem ---------- */
+  .ordem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: max(100svh, 46rem);
+    padding: clamp(3rem, 5vw, 5rem) var(--lado) 0;
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  .ordem > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ordem::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.62) 34%, rgb(0 0 0 / 0.12) 62%, rgb(0 0 0 / 0.3));
+  }
+
+  .ordem > :not(img) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ordem ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: auto calc(var(--lado) * -1) 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  .ordem li {
+    display: flex;
+    flex-direction: column;
+    min-height: 17.5rem;
+    padding: 1.25rem var(--vao) 3.5rem;
+    border-left: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  .ordem li:first-child {
+    padding-left: var(--lado);
+    border-left: 0;
+  }
+
+  .ordem h3 {
+    margin-top: 0.5rem;
+  }
+
+  .ordem li p {
+    max-width: 26ch;
+    margin-top: auto;
+  }
+
+  /* ---------- o que faz ---------- */
+  .faz {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(5rem, 9vw, 9rem) var(--lado) 0 0;
+  }
+
+  .faz figure {
+    grid-column: 1 / span 3;
+    margin: 0;
+  }
+
+  .faz figure img {
+    aspect-ratio: 9 / 14;
+  }
+
+  .faz > div {
+    grid-column: 6 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .faz ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faz li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .faz a {
+    display: grid;
+    grid-template-columns: 3fr 3.4fr auto;
+    gap: var(--vao);
+    padding-block: 1.4rem 2.2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .faz li p {
+    max-width: 40ch;
+    color: var(--texto);
+  }
+
+  .faz a :global(svg) {
+    margin-top: 0.3rem;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faz a:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+
+  /* ---------- convite ---------- */
+  .fim {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: start;
+    margin-top: clamp(5rem, 9vw, 9rem);
+    padding: 2rem var(--lado) clamp(5rem, 8vw, 8rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .fim h2 {
+    grid-column: 1 / span 5;
+  }
+
+  .fim p {
+    grid-column: 6 / span 3;
+    color: var(--texto);
+  }
+
+  .fim__botao,
+  .fixo {
+    display: inline-flex;
+    gap: 0.9em;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .fim__botao {
+    grid-column: 10 / -1;
+    justify-self: end;
+    color: #ffffff;
+    background: var(--carbono);
+  }
+
+  .fixo {
+    position: fixed;
+    z-index: 20;
+    right: var(--gutter);
+    bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+    color: var(--carbono);
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgb(9 37 43 / 0.08);
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .fixo[data-fora] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (max-width: 860px) {
+    .capa__texto {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      height: auto;
+      padding-bottom: 6.5rem;
     }
 
-    .capa > img {
-      object-position: 42% 50%;
+    .capa__texto > div {
+      gap: 0;
     }
 
-    .capa__texto > :first-child {
-      grid-column: auto;
-    }
-
-    .capa__linha {
+    .capa .seta,
+    .capa__fio,
+    .capa__diagonal {
       display: none;
     }
 
-    .manifesto p {
-      margin-left: 0;
+    .capa__foto {
+      object-position: 47% 50%;
     }
 
-    .tira ul {
-      grid-auto-columns: 62vw;
+    .capa::after {
+      background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.42) 55%, rgb(0 0 0 / 0.5));
     }
 
-    .dupla img:last-child {
-      margin-left: 22%;
-      width: 78%;
+    .rimani,
+    .faz,
+    .fim {
+      display: block;
     }
 
-    .obra--cheia > img {
-      height: 110vw;
+    .rimani {
+      padding: 0 var(--lado);
     }
 
-    .metodo li {
-      grid-template-columns: 1.25rem 1fr;
-      gap: 0.15rem var(--space-xs);
+    .rimani h2 {
+      padding-top: 5rem;
     }
 
-    .metodo li p {
-      grid-column: 2;
+    .rimani__texto {
+      padding-top: 1.5rem;
+    }
+
+    .rimani__assina {
+      margin: 2.5rem 0;
+    }
+
+    .rimani figure {
+      margin: 0 calc(var(--lado) * -1) 0 25%;
+    }
+
+    .obras__par {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 3rem;
+    }
+
+    .obras__par a {
+      display: block;
+    }
+
+    .obras__par p {
+      margin-top: 0.75rem;
+    }
+
+    .obras__tira img {
+      flex-basis: 34vw;
+    }
+
+    .ordem > img {
+      height: 62svh;
+      object-position: 50% 50%;
+    }
+
+    .ordem::after {
+      height: 62svh;
+      background: linear-gradient(to top, #0b0b0b, transparent 45%, rgb(0 0 0 / 0.35));
+    }
+
+    .ordem h2 {
+      min-height: 52svh;
+      padding-right: 4rem;
+    }
+
+    .ordem ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ordem li,
+    .ordem li:first-child {
+      min-height: 0;
+      padding: 1.25rem var(--lado) 1.75rem;
+      border-left: 0;
+    }
+
+    .ordem li + li {
+      border-top: 1px solid rgb(255 255 255 / 0.25);
+    }
+
+    .ordem li p {
+      max-width: none;
+      margin-top: 0.75rem;
+    }
+
+    .faz {
+      padding: 5rem var(--lado) 0;
+    }
+
+    .faz figure {
+      width: 75%;
+      margin: 0 0 3.5rem calc(var(--lado) * -1);
+    }
+
+    .faz h2 {
+      margin-bottom: 0;
+    }
+
+    .faz a {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.75rem;
+    }
+
+    .faz li p {
+      grid-row: 2;
+    }
+
+    .fim p {
+      margin: 1.25rem 0 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capa * {
+      animation: none !important;
     }
   }
 </style>

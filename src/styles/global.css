@@ -585,7 +585,7 @@ a:hover > .seta {
 :root[data-fundo='branco'] {
   /* Margem única, da borda da tela, igual à das fotos. */
   --shell: none;
-  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --gutter: clamp(1.25rem, 2.6vw, 3rem);
   background: #ffffff;
 }
 
