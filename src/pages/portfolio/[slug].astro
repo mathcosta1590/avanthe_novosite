@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Abertura from '../../components/Abertura.astro';
 import Fixo from '../../components/Fixo.astro';
-import Palco from '../../components/Palco.astro';
+import Seta from '../../components/Seta.astro';
 import { site } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
 
@@ -71,10 +71,10 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
       <ul class="linhas">{project.scope.map((item) => <li>{item}</li>)}</ul>
     </section>
 
-    <Palco
-      titulo="Próxima obra"
-      itens={[{ href: `/portfolio/${proxima.slug}`, nome: proxima.name, foto: proxima.gallery[0].src, ficha: [['Próxima obra', proxima.type]], resumo: `Próxima obra · ${proxima.type}` }]}
-    />
+    <a class="proxima" href={`/portfolio/${proxima.slug}`}>
+      <span>Próxima obra</span>
+      <strong>{proxima.name} <Seta /></strong>
+    </a>
   </div>
   <Fixo />
 </Base>
@@ -102,7 +102,7 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--vao);
-    padding: clamp(5rem, 9vw, 10rem) var(--gutter);
+    padding: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
   }
 
   .escopo h2 {
@@ -113,7 +113,52 @@ for (let i = 0; i < fotos.length; i += 2) linhas.push(fotos.slice(i, i + 2));
     grid-column: 7 / -1;
   }
 
-  @media (max-width: 860px) {
+  .proxima {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: baseline;
+    margin: clamp(5rem, 9vw, 10rem) var(--gutter) 0;
+    padding-top: 1.5rem;
+    text-decoration: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .proxima span {
+    grid-column: 1 / span 5;
+    color: var(--legenda);
+  }
+
+  .proxima strong {
+    grid-column: 7 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    font-weight: var(--peso);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .proxima strong :global(svg) {
+    width: 0.5em;
+    height: 0.5em;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .proxima:hover strong :global(svg) {
+    transform: translate(4px, -4px);
+  }
+
+  @media (max-width: 900px) {
+    .proxima {
+      display: block;
+    }
+
+    .proxima strong {
+      margin-top: 0.5rem;
+    }
+
     .escopo,
     .fotos > div {
       display: block;

@@ -13,7 +13,7 @@ import { site, whatsapp, alvoDeConversao } from '../data/site.js';
   capa={true}
 >
   <div class="pagina pagina--metade">
-    <PaginaFormulario foto="/ensaio/cafe-parede.jpg" alt="Mesas da The Best Coffee ao lado do painel verde" title="Contato" lede="Conte o que você quer fazer. Um engenheiro responde em até um dia útil.">
+    <PaginaFormulario foto="/ensaio/cafe-parede.jpg" alt="Mesas da The Best Coffee ao lado do painel verde" title="Contato" lede="Conte o que você quer fazer. Quem responde é um engenheiro.">
       <QuoteForm />
 
       <dl slot="apoio">
@@ -26,11 +26,7 @@ import { site, whatsapp, alvoDeConversao } from '../data/site.js';
           <dt>Endereço</dt>
           <dd>{site.address.street}<br />{site.address.district}, {site.address.city} - {site.address.state}</dd>
         </div>
-        <div>
-          <dt>Vagas</dt>
-          <dd><a href="/recrutamento">Trabalhe conosco</a></dd>
-        </div>
-        <div><dt>Compras</dt><dd><a href="/fornecedores">Fornecedor parceiro</a></dd></div>
+        <div><dt>Resposta</dt><dd>Em até um dia útil</dd></div>
       </dl>
     </PaginaFormulario>
   </div>

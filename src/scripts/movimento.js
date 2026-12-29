@@ -141,7 +141,7 @@ function tomDoCabecalho() {
       if (faixa && escura(faixa)) el.setAttribute('data-tom', 'escuro');
       else el.removeAttribute('data-tom');
       el.toggleAttribute('data-metade', !!faixa?.matches('[data-metade]'));
-      el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .ordem, .abertura'));
+      el.toggleAttribute('data-sobre-foto', !!faixa?.matches('.capa, .abertura'));
     });
   };
   const pedir = () => {

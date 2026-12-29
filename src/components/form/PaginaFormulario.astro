@@ -1,6 +1,6 @@
 ---
 /**
- * Página com formulário: metade foto, com o nome da página por cima, metade campos.
+ * Página com formulário: metade foto, com o nome da página e o apoio por cima, metade campos.
  * São duas seções irmãs para o cabeçalho saber o que passa por baixo dele.
  */
 const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
@@ -9,12 +9,14 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
 <div class="pf">
   <section class="abertura foto" data-metade>
     <img class="entra-na-faixa" src={foto} alt={alt} width="1200" height="1800" fetchpriority="high" style={`object-position:${foco}`} />
-    <h1>{title}</h1>
+    <div class="foto__pe">
+      <h1>{title}</h1>
+      <slot name="apoio" />
+    </div>
   </section>
   <section class="campos">
     <p class="lede-pf">{lede}</p>
     <slot />
-    <aside><slot name="apoio" /></aside>
   </section>
 </div>
 
@@ -42,15 +44,61 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
     inset: 0;
     background:
       linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 10rem),
-      linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 45%);
+      linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.5) 32%, transparent 62%);
+  }
+
+  .foto__pe {
+    position: relative;
+    z-index: 1;
+    width: 100%;
   }
 
   h1 {
-    position: relative;
-    z-index: 1;
+    padding-bottom: clamp(1.25rem, 2vw, 2.25rem);
     font-size: min(5.2vw, 6rem);
     letter-spacing: -0.04em;
     line-height: 1.04;
+  }
+
+  /* Apoio no pé da foto, como a ficha do Portfólio. */
+  .foto__pe :global(:is(dl, ul)) {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+    gap: 1rem var(--vao);
+    margin: 0;
+    padding: 1.5rem 0 0;
+    list-style: none;
+    font-size: clamp(0.9rem, 1.3vw, 1rem);
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  .foto__pe :global(ul) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .foto__pe :global(dt) {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  .foto__pe :global(dd) {
+    margin: 0;
+  }
+
+  .foto__pe :global(a) {
+    text-decoration: none;
+  }
+
+  .foto__pe :global(a:hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .foto__pe :global(:focus-visible) {
+    outline-color: #ffffff;
   }
 
   .lede-pf {
@@ -62,42 +110,7 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
     text-wrap: balance;
   }
 
-  aside {
-    margin-top: clamp(3rem, 4.5vw, 4.5rem);
-  }
-
-  aside :global(dl) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem var(--vao);
-    margin: 0;
-  }
-
-  aside :global(dt) {
-    font-size: 0.9rem;
-    color: var(--legenda);
-  }
-
-  aside :global(dd) {
-    margin: 0;
-  }
-
-  aside :global(ul) {
-    margin: 0 0 1.5rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  aside :global(li + li) {
-    margin-top: 0.5rem;
-  }
-
-  aside :global(a) {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-  }
-
-  @media (min-width: 861px) {
+  @media (min-width: 901px) {
     .pf {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -111,15 +124,19 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
       min-height: 34rem;
     }
 
+    /* A coluna ocupa a tela, e a última linha acompanha o pé da foto. */
     .campos {
-      padding: 7.75rem var(--gutter) clamp(3rem, 5vw, 5rem) clamp(2rem, 4.5vw, 5.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: max(100svh, 34rem);
+      padding: 7.5rem var(--gutter) clamp(1.5rem, 2.6vw, 2.75rem) clamp(2rem, 4.5vw, 5.5rem);
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .foto {
-      aspect-ratio: 4 / 5;
-      max-height: 70svh;
+      min-height: min(78svh, 38rem);
       width: 100%;
     }
 
@@ -130,9 +147,20 @@ const { title, lede, foto, alt, foco = '50% 50%' } = Astro.props;
     .campos {
       padding: 2.5rem var(--gutter) 0;
     }
+  }
 
-    aside :global(dl) {
+  /* No celular o apoio vira linhas: rótulo à esquerda, valor à direita. */
+  @media (max-width: 560px) {
+    .foto__pe :global(:is(dl, ul)) {
       grid-template-columns: 1fr;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .foto__pe :global(dl > div) {
+      display: grid;
+      grid-template-columns: 6rem 1fr;
+      align-items: baseline;
     }
   }
 </style>

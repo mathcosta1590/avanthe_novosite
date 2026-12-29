@@ -31,7 +31,7 @@ const { titulo, itens } = Astro.props;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--vao);
-    align-items: baseline;
+    align-items: center;
     padding-block: clamp(1.25rem, 1.8vw, 2rem);
     border-top: 1px solid var(--rule-strong);
   }
@@ -54,7 +54,7 @@ const { titulo, itens } = Astro.props;
     text-wrap: balance;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .etapas li {
       grid-template-columns: 2.25rem 1fr;
       column-gap: 0;

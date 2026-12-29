@@ -83,6 +83,8 @@
 }
 
 html {
+  /* 16px até 1440, crescendo até 20px em monitores grandes. */
+  font-size: clamp(100%, 0.5rem + 0.555vw, 125%);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /*
@@ -676,19 +678,22 @@ a:hover > .seta {
   padding-bottom: 0;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 901px) {
+  /* Nessas páginas o menu rola junto: fixo, passaria por cima dos campos. */
+  body:has(.pagina--metade) .site-header {
+    position: absolute;
+    right: 0;
+    left: 0;
+    transform: none;
+  }
+
   .site-header[data-tom='escuro'][data-metade] .site-nav {
     --campo-texto: var(--carbono);
     color: var(--carbono);
   }
-
-  /* Rolando, o menu tapa o formulário que passa por baixo. */
-  .site-header[data-compacto][data-tom='escuro'][data-metade][data-sobre-foto] {
-    background: linear-gradient(to right, transparent 50%, var(--paper) 50%);
-  }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .pagina--metade {
     padding-bottom: clamp(5rem, 8vw, 8rem);
   }
@@ -780,7 +785,7 @@ a:hover > .seta {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .tese {
     display: block;
   }

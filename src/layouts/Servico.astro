@@ -1,110 +1,235 @@
 ---
-/** Página de serviço. As quatro usam exatamente esta estrutura; só o conteúdo muda. */
+/**
+ * Página de serviço. As quatro usam exatamente esta estrutura; só o conteúdo muda.
+ *
+ * Funciona como um índice: os quatro serviços ficam à esquerda, sempre à vista, e o
+ * conteúdo do atual corre à direita. Trocar de serviço troca a foto na diagonal da marca.
+ */
 import Base from './Base.astro';
-import Abertura from '../components/Abertura.astro';
-import Fixo from '../components/Fixo.astro';
-import Palco from '../components/Palco.astro';
-import { services } from '../data/site.js';
+import Seta from '../components/Seta.astro';
+import { services, whatsapp, alvoDeConversao } from '../data/site.js';
 import { servicos } from '../data/services-content.js';
 import { projects } from '../data/projects.js';
 
 const { slug } = Astro.props;
 const c = servicos[slug];
 const meta = services.find((s) => s.slug === slug);
-const outros = services.filter((s) => s.slug !== slug);
-const daFoto = (f) => {
-  const o = projects.find((p) => p.slug === f.obra);
-  return { texto: `${o.name}, ${o.type.toLowerCase()}`, href: `/portfolio/${o.slug}` };
-};
-const itens = outros.map((o) => {
-  const { foto } = servicos[o.slug];
-  return { href: `/${o.slug}`, nome: o.title, foto: foto.src, linha: servicos[o.slug].linha, ficha: [['Na foto', daFoto(foto).texto]] };
-});
+const obra = projects.find((p) => p.slug === c.foto.obra);
 ---
 
-<Base title={meta.title} description={meta.metaDescription} capa={true}>
+<Base title={meta.title} description={meta.metaDescription}>
   <div class="pagina">
-    <Abertura src={c.foto.src} alt={c.foto.alt} title={meta.title} linha={c.linha} ficha={[['Na foto', daFoto(c.foto).texto, daFoto(c.foto).href]]} />
+    <section class="servico">
+      <div class="indice">
+        <ul>
+          {
+            services.map((s) =>
+              s.slug === slug ? (
+                <li><h1>{s.title}</h1></li>
+              ) : (
+                <li><a href={`/${s.slug}`}>{s.title}</a></li>
+              )
+            )
+          }
+        </ul>
+        <a class="pedir" href={whatsapp(c.mensagem)} target="_blank" rel="noopener" data-conversao={alvoDeConversao} data-origem="servico">Solicite um orçamento <Seta /></a>
+      </div>
 
-    <section class="tese">
-      <h2 data-reveal-item>{c.titulo[0]}<br />{c.titulo[1]}</h2>
-      <div data-reveal-item>{c.texto.map((t) => <p>{t}</p>)}</div>
-    </section>
+      <div class="conteudo">
+        <figure>
+          <img src={c.foto.src} alt={c.foto.alt} width="1800" height="1200" fetchpriority="high" />
+          <figcaption><a href={`/portfolio/${obra.slug}`}>{obra.name}</a></figcaption>
+        </figure>
 
-    {/* A lista começa e termina na altura da foto. */}
-    <section class="itens">
-      <figure>
-        <img src={c.apoio.src} alt={c.apoio.alt} width="1800" height="1200" loading="lazy" />
-        <figcaption>{daFoto(c.apoio).texto}</figcaption>
-      </figure>
-      <div>
-        <h2>{c.lista.titulo}</h2>
+        <h2>{c.titulo[0]}<br />{c.titulo[1]}</h2>
+        <div class="texto">{c.texto.map((t) => <p>{t}</p>)}</div>
+
+        <h3>{c.lista.titulo}</h3>
         <ul class="linhas">{c.lista.itens.map((i) => <li>{i}</li>)}</ul>
       </div>
     </section>
-
-    <Palco titulo="Outros serviços" itens={itens} />
   </div>
-
-  <Fixo mensagem={c.mensagem} />
 </Base>
 
 <style>
-  .itens {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--vao);
-    padding: clamp(5rem, 9vw, 10rem) var(--gutter) clamp(5rem, 9vw, 10rem);
+  @view-transition {
+    navigation: auto;
+  }
+
+  .servico {
+    padding: clamp(1.5rem, 3.4vw, 4rem) var(--gutter) 0;
+  }
+
+  .indice ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .indice :is(h1, li a) {
+    display: block;
+    width: fit-content;
+    font-size: clamp(1.9rem, 2.9vw, 3.4rem);
+    font-weight: var(--peso);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .indice li a {
+    color: color-mix(in srgb, var(--carbono) 58%, var(--paper));
+    transition: color 0.3s var(--ease);
+  }
+
+  .indice li a:hover {
+    color: var(--carbono);
+  }
+
+  .pedir {
+    display: inline-flex;
+    gap: 0.9em;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--fixo-texto);
+    background: var(--fixo);
   }
 
   figure {
-    grid-column: 1 / span 7;
     margin: 0;
   }
 
   figure img {
     width: 100%;
+    view-transition-name: foto-do-servico;
   }
 
   figcaption {
-    margin-top: 0.9rem;
+    margin-top: 0.75rem;
     font-size: 0.9rem;
-    line-height: 1.5rem;
     color: var(--legenda);
   }
 
-  .itens > div {
-    grid-column: 9 / -1;
-    display: flex;
-    flex-direction: column;
-    /* A altura da legenda da foto. */
-    margin-bottom: 2.4rem;
+  figcaption a {
+    text-decoration: none;
+  }
+
+  figcaption a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   h2 {
-    margin-bottom: 1.75rem;
-    text-box: trim-start cap alphabetic;
+    margin-top: clamp(3rem, 5vw, 5.5rem);
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
   }
 
-  .linhas {
-    flex: 1;
-    display: grid;
-    grid-auto-rows: 1fr;
+  .texto {
+    margin-top: clamp(1.5rem, 2.2vw, 2.5rem);
+    color: var(--texto);
   }
 
-  .linhas li {
-    display: flex;
-    align-items: center;
-    padding-block: 0.6rem;
+  .texto p {
+    max-width: 62ch;
   }
 
-  @media (max-width: 860px) {
-    .itens {
-      display: block;
+  h3 {
+    margin-top: clamp(3rem, 5vw, 5.5rem);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--legenda);
+  }
+
+  @media (min-width: 901px) {
+    .servico {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--vao);
+      align-items: start;
     }
 
-    .itens > div {
-      margin: 3rem 0 0;
+    /* O índice tem a altura da foto: começa e termina com ela. */
+    .indice {
+      --foto: calc((100vw - 2 * var(--gutter) - 11 * var(--vao)) / 12 * 7 + 6 * var(--vao));
+      position: sticky;
+      top: 6rem;
+      grid-column: 1 / span 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      height: min(calc(var(--foto) / 1.5), 100svh - 8rem);
+    }
+
+    .indice ul {
+      margin-top: -0.25em;
+    }
+
+    .conteudo {
+      grid-column: 6 / -1;
+    }
+
+    .texto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--vao) calc(2 * var(--vao));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .indice {
+      display: contents;
+    }
+
+    .servico {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .conteudo {
+      margin-top: 2rem;
+    }
+
+    .texto p + p {
+      margin-top: 1.25rem;
+    }
+
+    .pedir {
+      order: 3;
+      align-self: flex-start;
+      margin-top: 2.5rem;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Entre um serviço e outro só a foto se move, na inclinação do símbolo. */
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+
+  ::view-transition-group(foto-do-servico) {
+    overflow: hidden;
+  }
+
+  ::view-transition-old(foto-do-servico) {
+    animation: none;
+  }
+
+  ::view-transition-new(foto-do-servico) {
+    animation: faixa 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(foto-do-servico) {
+      animation: none;
     }
   }
 </style>

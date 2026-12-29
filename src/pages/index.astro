@@ -26,7 +26,7 @@ const palavras = home.titulo.split(' ');
   <section class="capa">
     <picture>
       {/* No celular entra uma foto vertical do mesmo escritório. */}
-      <source media="(max-width: 860px) and (orientation: portrait)" srcset="/home/ruffino-capa-celular.jpg" width="1440" height="2160" />
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset="/home/ruffino-capa-celular.jpg" width="1440" height="2160" />
       <img
       class="capa__foto"
       src="/home/ruffino-capa.jpg"
@@ -313,7 +313,7 @@ const palavras = home.titulo.split(' ');
   }
 
   /* Título e texto num bloco só, centralizado na altura da foto. */
-  @media (min-width: 861px) {
+  @media (min-width: 901px) {
     .rimani {
       grid-template-rows: 1fr auto auto 1fr;
     }
@@ -402,7 +402,7 @@ const palavras = home.titulo.split(' ');
     transform: translate(4px, -4px);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .capa__texto {
       display: flex;
       flex-direction: column;
@@ -505,15 +505,16 @@ const palavras = home.titulo.split(' ');
     border-bottom: 1px solid var(--rule);
   }
 
-  @media (min-width: 861px) {
+  @media (min-width: 901px) {
     .capa__fio,
     .capa__diagonal,
     .capa__texto {
-      --linha: 21rem;
+      --letra: min(4.7vw, 9.5svh, 5rem);
+      --linha: calc(3 * 1.04 * var(--letra) + 8.5rem);
     }
 
     .capa__texto {
-      height: 21rem;
+      height: var(--linha);
     }
 
     .capa__texto > div {
@@ -526,7 +527,7 @@ const palavras = home.titulo.split(' ');
 
     .capa h1 {
       max-width: 19ch;
-      font-size: min(4.7vw, 9.5svh, 5rem);
+      font-size: var(--letra);
       letter-spacing: -0.04em;
       line-height: 1.04;
     }
@@ -543,6 +544,14 @@ const palavras = home.titulo.split(' ');
 
     .indice-obras {
       margin-top: clamp(5rem, 9vw, 10rem);
+    }
+
+    .faz > div:last-child {
+      grid-column: 9 / -1;
+    }
+
+    .faz h2 {
+      margin-bottom: clamp(1.25rem, 2vw, 2.5rem);
     }
 
     .faz ul {
@@ -564,7 +573,7 @@ const palavras = home.titulo.split(' ');
 
     .faz li h3,
     .faz li p {
-      opacity: 0.55;
+      opacity: 0.7;
       transition: opacity 0.35s var(--ease);
     }
 
@@ -573,7 +582,7 @@ const palavras = home.titulo.split(' ');
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .indice-obras {
       margin-top: 4rem;
     }
