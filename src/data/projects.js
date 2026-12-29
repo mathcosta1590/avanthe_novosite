@@ -168,10 +168,11 @@ const todas = [
     ],
     gallery: [
       { src: '/ensaio/centro-sala.jpg', alt: 'Sala com piso de madeira, sofá azul e janela com vista da cidade' },
-      { src: '/ensaio/centro-cozinha.jpg', alt: 'Cozinha com marcenaria clara, bancada preta e luz embutida' },
-      { src: '/ensaio/centro-banheiro.jpg', alt: 'Banheiro com parede texturizada e nichos de madeira' },
-      { src: '/ensaio/centro-quarto.jpg', alt: 'Dormitório com porta de correr e iluminação embutida' },
+      { src: '/ensaio/centro-aparador.jpg', alt: 'Sala com sofá azul e aparador de madeira' },
       { src: '/ensaio/centro-estar.jpg', alt: 'Sala vista em direção à entrada do apartamento' },
+      { src: '/ensaio/centro-quarto.jpg', alt: 'Dormitório com porta de correr e iluminação embutida' },
+      { src: '/ensaio/centro-quarto-janela.jpg', alt: 'Dormitório com piso de madeira e janela ampla' },
+      { src: '/ensaio/centro-banheiro.jpg', alt: 'Banheiro com parede texturizada e nichos de madeira' },
     ],
   },
 
