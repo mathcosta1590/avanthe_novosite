@@ -31,11 +31,6 @@ const vertical = variant === 'vertical';
     height: auto;
   }
 
-  :global(:root:not([data-fundo='claro'])) .logo[data-para='claro'],
-  :global(:root[data-fundo='claro']) .logo[data-para='escuro'] {
-    display: none;
-  }
-
   :global(:root[data-fundo='branco']) .logo[data-para='escuro'] {
     display: none;
   }
@@ -50,6 +45,15 @@ const vertical = variant === 'vertical';
   }
 
   :global(:root[data-fundo='branco']) :global([data-capa]:not([data-compacto]):not(:has([data-nav-panel]:not([hidden])))) .logo[data-para='claro'] {
+    display: none;
+  }
+
+  /* Rodapé escuro nas opções areia e concreto. */
+  :global(:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer) .logo[data-para='escuro'] {
+    display: block;
+  }
+
+  :global(:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer) .logo[data-para='claro'] {
     display: none;
   }
 

@@ -1,150 +1,116 @@
 ---
+/** Página inicial. Referências: Bauzeit, Suna e Overlap. Fotos só dos ensaios em /ensaio. */
 import Base from '../layouts/Base.astro';
 import Seta from '../components/Seta.astro';
-import Listras from '../components/Listras.astro';
-import AntesDepois from '../components/AntesDepois.astro';
-import ServiceGrid from '../components/ServiceGrid.astro';
-import Steps from '../components/Steps.astro';
-import CtaSection from '../components/CtaSection.astro';
 import { METODO } from '../data/metodo.js';
-import { projects } from '../data/projects.js';
 import { home } from '../data/home.js';
-import { site, whatsapp, alvoDeConversao } from '../data/site.js';
+import { projects } from '../data/projects.js';
+import { services, site, whatsapp, alvoDeConversao } from '../data/site.js';
 
-const obras = ['the-best-coffee', 'reforma-comercial-ruffino', 'apartamento-centro', 'apartamento-merces'].map(
-  (slug) => projects.find((p) => p.slug === slug)
-);
+const wa = { href: whatsapp(home.whatsapp), target: '_blank', rel: 'noopener', 'data-conversao': alvoDeConversao };
+const obras = ['reforma-comercial-ruffino', 'the-best-coffee'].map((slug) => projects.find((p) => p.slug === slug));
+const capas = ['/ensaio/ruffino-copa.jpg', '/ensaio/cafe-frente.jpg'];
+const detalhes = ['ruffino-refeitorio', 'cafe-mural', 'ruffino-recepcao', 'cafe-cozinha', 'ruffino-mesa', 'cafe-fachada', 'ruffino-reuniao', 'cafe-canto', 'ruffino-deposito'];
+const palavras = home.titulo.split(' ');
 ---
 
 <Base
   title={null}
+  capa={true}
   description="Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega, com relatório toda semana."
 >
-  <link
-    slot="preload"
-    rel="preload"
-    as="image"
-    href="/home/abertura.jpg"
-    imagesrcset="/home/abertura-md.jpg 900w, /home/abertura.jpg 1600w"
-    imagesizes="(max-width: 860px) 100vw, 58vw"
-    fetchpriority="high"
-  />
-
-  <!--
-    A foto entra cortada na diagonal da marca. Ao carregar, ela passa de preto
-    e branco para cor pela mesma diagonal: é a regra da marca (a cor chega na
-    entrega) e o único movimento de abertura do site.
-  -->
-  <section class="hero section--carbono">
-    <Listras n={10} passo={24} />
-    <div class="shell hero__inner">
-      <div class="hero__texto">
-        <h1 class="display">{home.titulo}</h1>
-        <p class="lede hero__lede">{home.oferta}</p>
-        <div class="hero__acoes">
-          <a
-            class="btn"
-            href={whatsapp(home.whatsapp)}
-            target="_blank"
-            rel="noopener"
-            data-conversao={alvoDeConversao}
-            data-origem="home"
-          >
-            Solicite um orçamento
-            <Seta />
-          </a>
-          <a class="link" href="/portfolio">Ver obras</a>
-        </div>
+  <section class="capa">
+    <img
+      class="capa__foto"
+      src="/home/ruffino-capa.jpg"
+      srcset="/home/ruffino-capa-md.jpg 1400w, /home/ruffino-capa.jpg 2560w"
+      sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+      alt="Escritório da Ruffino em uso, com piso de madeira, parede vermelha e forro novo"
+      width="2560"
+      height="1707"
+      fetchpriority="high"
+    />
+    <span class="capa__fio" aria-hidden="true"></span>
+    <svg class="capa__diagonal" viewBox="0 0 53 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="0" x2="53" y2="100" vector-effect="non-scaling-stroke"></line>
+    </svg>
+    <div class="capa__texto">
+      <div>
+        <h1>{palavras.map((p, i) => <><span style={`--i:${i}`}>{p}</span>{' '}</>)}</h1>
+        <a class="seta" href="#rimani">Conheça a Rimani <Seta /></a>
       </div>
+      <p>
+        Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do
+        diagnóstico em campo à entrega.
+      </p>
     </div>
-    <div class="hero__foto">
+  </section>
+
+  <section class="rimani" id="rimani">
+    <h2 data-reveal-item>Responsabilidade<br />não se terceiriza.</h2>
+    <div class="rimani__texto" data-reveal-item>
+      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
+    </div>
+    <p class="rimani__assina" data-reveal-item>
+      {site.responsible.name}<br />
+      Engenheiro Civil, {site.responsible.crea}
+    </p>
+    <figure>
+      <img src="/ensaio/ruffino-entrada.jpg" alt="Escritório da Ruffino visto da entrada, com piso de madeira e parede vermelha" width="1200" height="1800" loading="lazy" />
+    </figure>
+  </section>
+
+  <section class="obras">
+    <h2 data-reveal-item>Obras</h2>
+    <div class="obras__par">
       {
-        ['', 'hero__pb'].map((classe) => (
-          <img
-            class={classe}
-            src="/home/abertura.jpg"
-            srcset="/home/abertura-md.jpg 900w, /home/abertura.jpg 1600w"
-            sizes="(max-width: 860px) 100vw, 58vw"
-            alt={classe ? '' : home.abertura.alt}
-            width="1600"
-            height="1067"
-            fetchpriority={classe ? undefined : 'high'}
-          />
+        obras.map((o, i) => (
+          <a href={`/portfolio/${o.slug}`} data-reveal-item>
+            <div class="obras__foto">
+              <img src={capas[i]} alt={o.gallery[i ? 0 : 2].alt} width="1800" height="1200" loading="lazy" />
+            </div>
+            <h3>{o.name}</h3>
+            <span>{o.type}</span>
+            <p>{o.positioning}</p>
+          </a>
         ))
       }
     </div>
-    <a class="hero__credito" href={`/portfolio/${home.abertura.obra.slug}`}>
-      {home.abertura.obra.nome}
-      <Seta />
-    </a>
-  </section>
-
-  <section class="section section--tall">
-    <div class="shell entrega">
-      <div class="entrega__texto">
-        <h2 class="headline">{home.entrega.titulo}</h2>
-        <p class="lede">{home.entrega.texto}</p>
-        <a class="link" href={`/portfolio/${home.entrega.slug}`}>
-          Ver esta obra
-          <Seta />
-        </a>
-      </div>
-      <AntesDepois
-        antes={home.entrega.antes}
-        depois={home.entrega.depois}
-        altAntes={home.entrega.altAntes}
-        altDepois={home.entrega.altDepois}
-        rotulo="Comparar a sala em obra e entregue"
-      />
+    <div class="obras__tira" aria-hidden="true">
+      {detalhes.map((d) => <img src={`/ensaio/q/${d}.jpg`} alt="" width="420" height="420" loading="lazy" />)}
     </div>
   </section>
 
-  <section class="section servicos">
-    <div class="shell">
-      <h2 class="headline">{home.servicos.titulo}</h2>
-      <ServiceGrid />
-    </div>
+  <section class="ordem">
+    <img src="/ensaio/ruffino-refeitorio.jpg" alt="" width="2000" height="1333" loading="lazy" />
+    <h2 data-reveal-item>{home.metodo.titulo}</h2>
+    <ol>
+      {
+        METODO.map((m, i) => (
+          <li data-reveal-item style={`--reveal-delay:${i * 90}ms`}>
+            <span>{i + 1}</span>
+            <h3>{m.title.replace(/\.$/, '')}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
-  <section class="section--petreo eng">
-    <img class="eng__foto" src={home.engenheiro.foto} alt={home.engenheiro.alt} width="1400" height="1867" loading="lazy" decoding="async" />
-    <div class="eng__texto">
-      <h2 class="headline">{home.engenheiro.titulo}</h2>
-      {home.engenheiro.texto.map((t) => <p>{t}</p>)}
-      <p class="eng__assina">
-        <strong>{site.responsible.name}</strong>
-        Engenheiro Civil, {site.responsible.crea}
-      </p>
-      <a class="link" href="/sobre">Conheça a Rimani <Seta /></a>
-    </div>
-  </section>
-
-  <section class="section section--tall">
-    <div class="shell">
-      <div class="metodo__topo">
-        <h2 class="headline">{home.metodo.titulo}</h2>
-        <p class="lede">{home.metodo.texto}</p>
-      </div>
-      <Steps title="Etapas da obra" items={METODO} />
-    </div>
-  </section>
-
-  <section class="section obras-secao">
-    <div class="shell">
-      <div class="obras__topo">
-        <h2 class="headline">{home.obras.titulo}</h2>
-        <a class="link" href="/portfolio">Ver todas <Seta /></a>
-      </div>
-      <ul class="obras">
+  <section class="faz">
+    <figure>
+      <img src="/ensaio/cafe-parede.jpg" alt="Painel verde com letreiro luminoso e mesas da The Best Coffee" width="1200" height="1800" loading="lazy" />
+    </figure>
+    <div>
+      <h2 data-reveal-item>{home.servicos.titulo}</h2>
+      <ul>
         {
-          obras.map((o) => (
-            <li>
-              <a href={`/portfolio/${o.slug}`}>
-                <div class="obras__foto" data-stage={o.stage ?? 'entregue'}>
-                  <img src={o.gallery[0].src} alt={o.gallery[0].alt} loading="lazy" decoding="async" />
-                </div>
-                <h3>{o.name}</h3>
-                <p>{o.stage === 'andamento' ? `${o.type}, em obra` : o.type}</p>
+          services.map((s) => (
+            <li data-reveal-item>
+              <a href={`/${s.slug}`}>
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+                <Seta />
               </a>
             </li>
           ))
@@ -153,281 +119,640 @@ const obras = ['the-best-coffee', 'reforma-comercial-ruffino', 'apartamento-cent
     </div>
   </section>
 
-  <CtaSection title={home.cta.titulo} />
+  <section class="fim">
+    <h2 data-reveal-item>{home.cta.titulo}</h2>
+    <p data-reveal-item>Conte o que você precisa construir ou reformar. Um engenheiro responde em até um dia útil.</p>
+    <a class="fim__botao" {...wa} data-origem="cta">Solicite um orçamento <Seta /></a>
+  </section>
+
+  <a class="fixo" {...wa} data-origem="fixo" data-fixo>Solicite um orçamento <Seta /></a>
 </Base>
 
+<script>
+  // O botão fixo sai de cena onde o convite já está na tela.
+  const fixo = document.querySelector('[data-fixo]') as HTMLElement | null;
+  const alvos = document.querySelectorAll('.fim, .site-footer, footer');
+  if (fixo && 'IntersectionObserver' in window) {
+    const visiveis = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+      fixo.toggleAttribute('data-fora', visiveis.size > 0);
+    });
+    alvos.forEach((a) => io.observe(a));
+  }
+</script>
+
 <style>
-  .hero {
-    --alto: clamp(34rem, calc(100svh - 5.5rem), 52rem);
+  section {
+    --lado: var(--gutter);
+    --vao: clamp(1rem, 1.6vw, 1.75rem);
+    color: var(--carbono);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--titulo);
+    font-weight: var(--peso);
+    letter-spacing: var(--aperto);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.45vw, 2.6rem);
+  }
+
+  h3 {
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .seta {
+    display: inline-flex;
+    gap: 0.7em;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .seta :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .seta:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+
+  /* ---------- abertura ---------- */
+  .capa {
     position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
     overflow: hidden;
-    min-height: var(--alto);
-    display: flex;
-    align-items: center;
+    color: #ffffff;
+    background: #0b0b0b;
   }
 
-  .hero__inner {
-    position: relative;
-    z-index: 2;
-    padding-block: var(--space-xl);
-  }
-
-  .hero__texto {
-    width: min(35rem, 46%);
-  }
-
-  .hero__texto h1 {
-    max-width: 12ch;
-    font-size: clamp(2.45rem, 1.2rem + 3.5vw, 4.6rem);
-  }
-
-  .hero__lede {
-    margin-top: var(--space-m);
-    max-width: 36ch;
-  }
-
-  .hero__acoes {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s) var(--space-l);
-    margin-top: var(--space-l);
-  }
-
-  .hero__foto {
-    --corte: calc(var(--alto) * 0.5);
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 60%;
-    clip-path: polygon(var(--corte) 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  .hero__foto img {
+  .capa__foto {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 45% 50%;
+    object-position: 50% 62%;
+    animation: chega 2.4s var(--ease) both;
   }
 
-  .hero__pb {
-    filter: grayscale(1) contrast(1.05);
-    clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%);
-    animation: cor 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.45s backwards;
+  .capa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 22%),
+      rgb(var(--veu) / 0.5);
   }
 
-  @keyframes cor {
+  /* O fio na horizontal e a queda na inclinação do símbolo. */
+  .capa__fio,
+  .capa__diagonal {
+    --linha: 17.5rem;
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .capa__fio {
+    right: 0;
+    bottom: var(--linha);
+    left: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.4);
+    transform-origin: left;
+    animation: risca 1.6s 0.3s var(--ease) both;
+  }
+
+  .capa__diagonal {
+    bottom: 0;
+    left: 55%;
+    height: var(--linha);
+    width: calc(var(--linha) * 0.53);
+    stroke: rgb(255 255 255 / 0.4);
+    animation: surge 1.2s 1.2s both;
+  }
+
+  .capa__texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    width: 100%;
+    height: 17.5rem;
+    padding: 2rem var(--lado);
+  }
+
+  .capa__texto > div {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .capa__texto > p {
+    grid-column: 10 / -1;
+    line-height: 1.4;
+    animation: surge 1.2s 1s both;
+  }
+
+  .capa h1 {
+    max-width: 17ch;
+    font-size: clamp(1.9rem, 2.7vw, 3rem);
+  }
+
+  .capa h1 span {
+    display: inline-block;
+    animation: palavra 0.9s calc(0.35s + var(--i) * 70ms) var(--ease) both;
+  }
+
+  .capa .seta {
+    animation: surge 1.2s 1.3s both;
+  }
+
+  .capa :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @keyframes chega {
     from {
-      clip-path: polygon(0 0, 130% 0, 100% 100%, -40% 100%);
+      transform: scale(1.06);
+      opacity: 0;
     }
   }
 
-  .hero__credito {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
-    padding: 0.8em 1.2em;
-    font-size: var(--step--1);
-    text-decoration: none;
-    background: var(--campo);
+  @keyframes risca {
+    from {
+      transform: scaleX(0);
+    }
   }
 
-  .hero__credito:hover {
-    color: var(--ceramico);
+  @keyframes surge {
+    from {
+      opacity: 0;
+    }
   }
 
-  .entrega {
+  @keyframes palavra {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(0.35em);
+    }
+  }
+
+  /* ---------- quem responde ---------- */
+  .rimani {
     display: grid;
-    grid-template-columns: 5fr 8fr;
-    gap: var(--space-xl);
-    align-items: end;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--vao);
+    padding: var(--lado) 0 var(--lado) var(--lado);
   }
 
-  .entrega__texto .lede {
-    margin-block: var(--space-m) var(--space-l);
+  .rimani h2,
+  .rimani__texto {
+    padding-top: clamp(3rem, 7vw, 7rem);
   }
 
-  .servicos {
-    padding-top: 0;
+  .rimani h2 {
+    grid-column: 1 / span 5;
   }
 
-  .servicos .headline {
-    margin-bottom: var(--space-l);
+  .rimani__texto {
+    grid-column: 6 / span 3;
+    color: var(--texto);
   }
 
-  .eng {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    align-items: stretch;
+  .rimani__texto p + p {
+    margin-top: 1.5rem;
   }
 
-  .eng__foto {
+  .rimani__assina {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    align-self: end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rimani figure {
+    grid-column: 10 / -1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  figure img {
+    display: block;
     width: 100%;
     height: 100%;
-    min-height: 34rem;
-    max-height: 48rem;
     object-fit: cover;
-    object-position: 50% 60%;
   }
 
-  .eng__texto {
-    align-self: center;
-    max-width: 44rem;
-    padding: var(--space-xl) var(--gutter) var(--space-xl) clamp(2rem, 6vw, 6rem);
+  .rimani figure img {
+    aspect-ratio: 9 / 14;
   }
 
-  .eng__texto p {
-    margin-top: var(--space-m);
-    max-width: 56ch;
-    font-size: var(--step-1);
-    color: var(--campo-suave);
-  }
-
-  .eng__texto .eng__assina {
-    margin-block: var(--space-l);
-    font-size: var(--step-0);
-  }
-
-  .eng__assina strong {
-    display: block;
-    color: var(--campo-texto);
-    font-size: var(--step-1);
-  }
-
-  .metodo__topo {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--space-m) var(--space-xl);
-    align-items: end;
-    margin-bottom: var(--space-xl);
-  }
-
-  .metodo__topo .headline {
-    max-width: 14ch;
-  }
-
-  .obras-secao {
-    padding-top: 0;
-  }
-
-  .obras__topo {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: var(--space-l);
-  }
-
+  /* ---------- obras ---------- */
   .obras {
+    padding: clamp(5rem, 9vw, 9rem) 0 var(--lado);
+  }
+
+  .obras h2 {
+    padding-inline: var(--lado);
+    margin-bottom: 2.5rem;
+  }
+
+  .obras__par {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: var(--space-xl) var(--space-m);
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--vao);
+    padding-inline: var(--lado);
   }
 
-  .obras li:nth-child(1),
-  .obras li:nth-child(4) {
-    grid-column: span 7;
-  }
-
-  .obras li:nth-child(2),
-  .obras li:nth-child(3) {
-    grid-column: span 5;
-  }
-
-  .obras a {
-    display: block;
+  .obras__par a {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--vao);
+    color: inherit;
     text-decoration: none;
   }
 
   .obras__foto {
+    grid-column: 1 / -1;
+    margin-bottom: 1rem;
     overflow: hidden;
-    height: clamp(15rem, 32vw, 27rem);
   }
 
   .obras__foto img {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 1.2s var(--ease);
   }
 
-  /* Obra em execução: preto e branco até a entrega. */
-  .obras__foto[data-stage='andamento'] img {
-    filter: grayscale(1);
-  }
-
-  .obras a:hover img {
+  .obras__par a:hover .obras__foto img {
     transform: scale(1.03);
   }
 
-  .obras h3 {
-    margin-top: var(--space-s);
-    font-size: var(--step-2);
-  }
-
-  .obras p {
+  .obras__par span {
+    grid-row: 3;
+    font-weight: 300;
     color: var(--legenda);
   }
 
+  .obras__par p {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    color: var(--texto);
+  }
+
+  .obras__tira {
+    display: flex;
+    gap: var(--lado);
+    margin-top: clamp(3rem, 5vw, 5rem);
+    overflow: hidden;
+  }
+
+  .obras__tira img {
+    flex: 0 0 calc((100% - 7.5 * var(--lado)) / 8);
+    width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  /* ---------- a ordem ---------- */
+  .ordem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: max(100svh, 46rem);
+    padding: clamp(3rem, 5vw, 5rem) var(--lado) 0;
+    color: #ffffff;
+    background: #0b0b0b;
+  }
+
+  .ordem > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ordem::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.62) 34%, rgb(0 0 0 / 0.12) 62%, rgb(0 0 0 / 0.3));
+  }
+
+  .ordem > :not(img) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ordem ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: auto calc(var(--lado) * -1) 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  .ordem li {
+    display: flex;
+    flex-direction: column;
+    min-height: 17.5rem;
+    padding: 1.25rem var(--vao) 3.5rem;
+    border-left: 1px solid rgb(255 255 255 / 0.4);
+  }
+
+  .ordem li:first-child {
+    padding-left: var(--lado);
+    border-left: 0;
+  }
+
+  .ordem h3 {
+    margin-top: 0.5rem;
+  }
+
+  .ordem li p {
+    max-width: 26ch;
+    margin-top: auto;
+  }
+
+  /* ---------- o que faz ---------- */
+  .faz {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    padding: clamp(5rem, 9vw, 9rem) var(--lado) 0 0;
+  }
+
+  .faz figure {
+    grid-column: 1 / span 3;
+    margin: 0;
+  }
+
+  .faz figure img {
+    aspect-ratio: 9 / 14;
+  }
+
+  .faz > div {
+    grid-column: 6 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .faz ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faz li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .faz a {
+    display: grid;
+    grid-template-columns: 3fr 3.4fr auto;
+    gap: var(--vao);
+    padding-block: 1.4rem 2.2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .faz li p {
+    max-width: 40ch;
+    color: var(--texto);
+  }
+
+  .faz a :global(svg) {
+    margin-top: 0.3rem;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faz a:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+
+  /* ---------- convite ---------- */
+  .fim {
+    color: var(--fim-texto);
+    background: var(--fim-fundo);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--vao);
+    align-items: start;
+    margin-top: clamp(5rem, 9vw, 9rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--lado) clamp(5rem, 8vw, 8rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .fim h2 {
+    grid-column: 1 / span 5;
+  }
+
+  .fim p {
+    grid-column: 6 / span 3;
+    color: inherit;
+  }
+
+  .fim__botao,
+  .fixo {
+    display: inline-flex;
+    gap: 0.9em;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .fim__botao {
+    grid-column: 10 / -1;
+    justify-self: end;
+    color: var(--fim-fundo);
+    background: var(--fim-texto);
+  }
+
+  .fixo {
+    position: fixed;
+    z-index: 20;
+    right: var(--gutter);
+    bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+    color: var(--fixo-texto, var(--carbono));
+    background: var(--fixo, #ffffff);
+    box-shadow: 0 0 0 1px rgb(9 37 43 / 0.08);
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .fixo[data-fora] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   @media (max-width: 860px) {
-    .hero {
+    .capa__texto {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      height: auto;
+      padding-bottom: 6.5rem;
+    }
+
+    .capa__texto > div {
+      gap: 0;
+    }
+
+    .capa .seta,
+    .capa__fio,
+    .capa__diagonal {
+      display: none;
+    }
+
+    .capa__foto {
+      object-position: 47% 50%;
+    }
+
+    .capa::after {
+      background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.42) 55%, rgb(0 0 0 / 0.5));
+    }
+
+    .rimani,
+    .faz,
+    .fim {
       display: block;
-      min-height: 0;
     }
 
-    .hero__inner {
-      padding-block: var(--space-xl) var(--space-l);
+    .rimani {
+      padding: 0 var(--lado);
     }
 
-    .hero__texto {
-      width: auto;
+    .rimani h2 {
+      padding-top: 5rem;
     }
 
-    .hero__foto {
-      --corte: 36vw;
-      position: relative;
-      inset: auto;
-      width: 100%;
-      height: 72vw;
+    .rimani__texto {
+      padding-top: 1.5rem;
     }
 
-    .entrega,
-    .eng,
-    .metodo__topo {
-      grid-template-columns: 1fr;
+    .rimani__assina {
+      margin: 2.5rem 0;
     }
 
-    .entrega {
-      gap: var(--space-l);
+    .rimani figure {
+      margin: 0 calc(var(--lado) * -1) 0 25%;
     }
 
-    .eng__foto {
-      min-height: 0;
-      height: 90vw;
-    }
-
-    .eng__texto {
-      padding-inline: var(--gutter);
-    }
-
-    .obras {
+    .obras__par {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-l);
+      row-gap: 3rem;
     }
 
-    .obras li:nth-child(n) {
-      grid-column: 1 / -1;
+    .obras__par a {
+      display: block;
     }
 
-    .obras__foto {
-      height: 62vw;
+    .obras__par p {
+      margin-top: 0.75rem;
+    }
+
+    .obras__tira img {
+      flex-basis: 34vw;
+    }
+
+    .ordem > img {
+      height: 62svh;
+      object-position: 50% 50%;
+    }
+
+    .ordem::after {
+      height: 62svh;
+      background: linear-gradient(to top, #0b0b0b, transparent 45%, rgb(0 0 0 / 0.35));
+    }
+
+    .ordem h2 {
+      min-height: 52svh;
+      padding-right: 4rem;
+    }
+
+    .ordem ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ordem li,
+    .ordem li:first-child {
+      min-height: 0;
+      padding: 1.25rem var(--lado) 1.75rem;
+      border-left: 0;
+    }
+
+    .ordem li + li {
+      border-top: 1px solid rgb(255 255 255 / 0.25);
+    }
+
+    .ordem li p {
+      max-width: none;
+      margin-top: 0.75rem;
+    }
+
+    .faz {
+      padding: 5rem var(--lado) 0;
+    }
+
+    .faz figure {
+      width: 75%;
+      margin: 0 0 3.5rem calc(var(--lado) * -1);
+    }
+
+    .faz h2 {
+      margin-bottom: 0;
+    }
+
+    .faz a {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.75rem;
+    }
+
+    .faz li p {
+      grid-row: 2;
+    }
+
+    .fim p {
+      margin: 1.25rem 0 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capa * {
+      animation: none !important;
     }
   }
 </style>

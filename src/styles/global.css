@@ -555,27 +555,9 @@ a:hover > .seta {
   .site-header[data-oculto] { transform: none; }
 }
 
-/* =========================================================================
-   Fundos em teste. Fica um só depois da escolha.
-   ========================================================================= */
-
-:root[data-fundo='claro'] {
-  --campo: #ffffff;
-  --campo-texto: var(--carbono);
-  --campo-suave: var(--texto);
-  --listra: #ececeb;
-}
-
-:root[data-fundo='claro'] .section--petreo {
-  --campo: var(--concreto-claro);
-  --campo-texto: var(--carbono);
-  --campo-suave: var(--texto);
-}
-
 /* Branco: a cor vem das fotos. Sem campos de cor nem listras, títulos leves e
    Cerâmico só no símbolo. */
-:root[data-fundo='branco'],
-:root[data-fundo='branco'] .section--petreo {
+:root[data-fundo='branco'] {
   --paper: #ffffff;
   --campo: #ffffff;
   --campo-texto: var(--carbono);
@@ -583,6 +565,7 @@ a:hover > .seta {
 }
 
 :root[data-fundo='branco'] {
+  --campo: #ffffff;
   /* Margem única, da borda da tela, igual à das fotos. */
   --shell: none;
   --gutter: clamp(1.25rem, 2.6vw, 3rem);
@@ -619,3 +602,88 @@ a:hover > .seta {
   background: var(--campo-texto);
 }
 
+
+/* Opções em teste: cor e fonte. A escolhida vira a raiz e as outras saem. */
+:root {
+  --veu: 0 0 0;
+  --peso: 300;
+  --aperto: -0.03em;
+}
+
+:root[data-cor='branco'] {
+  --carbono: #0e0f0f;
+  --texto: #3b3d3d;
+  --legenda: #676a69;
+  --rule: #dededd;
+  --fim-fundo: #ffffff;
+  --fim-texto: #0e0f0f;
+}
+
+:root[data-cor='areia'] {
+  --paper: #f2ede6;
+  --campo: #f2ede6;
+  --carbono: #2f2724;
+  --texto: #50443e;
+  --legenda: #6d6058;
+  --rule: #d8cec3;
+  --rule-strong: #c5b8ab;
+  --concreto-claro: #e4dbd0;
+  --veu: 24 15 10;
+  --fim-fundo: #413834;
+  --fim-texto: #f2ede6;
+  --fixo: #f2ede6;
+}
+
+:root[data-cor='ceramica'] {
+  --carbono: #2a211e;
+  --texto: #4b403b;
+  --legenda: #6d6058;
+  --rule: #e2dcd8;
+  --veu: 24 15 10;
+  --fim-fundo: #f1572b;
+  --fim-texto: #1f1613;
+  --fixo: #f1572b;
+  --fixo-texto: #1f1613;
+}
+
+:root[data-cor='concreto'] {
+  --paper: #e8e8e6;
+  --campo: #e8e8e6;
+  --carbono: #1a1d1d;
+  --texto: #3f4444;
+  --legenda: #575c5b;
+  --rule: #cbccca;
+  --rule-strong: #b7b9b7;
+  --concreto-claro: #d8d8d6;
+  --fim-fundo: #1d2121;
+  --fim-texto: #e8e8e6;
+}
+
+:root[data-cor='areia'],
+:root[data-cor='concreto'] {
+  background: var(--fim-fundo);
+}
+
+:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer {
+  --campo: var(--fim-fundo);
+  --campo-texto: var(--fim-texto);
+  --campo-suave: color-mix(in srgb, var(--fim-texto) 72%, transparent);
+}
+
+:root[data-fonte='inter'] {
+  --titulo: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --aperto: -0.015em;
+}
+
+
+:root[data-fonte='albert'] {
+  --titulo: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root[data-fonte='newsreader'] {
+  --titulo: 'Newsreader', Georgia, serif;
+  --font: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
+  --aperto: -0.025em;
+}

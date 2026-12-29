@@ -10,8 +10,6 @@ const {
   description = site.description,
   /** Landing de campanha: header reduzido, sem navegação, sem footer de links. */
   bare = false,
-  /** Fundo em teste. Ver o fim de global.css. */
-  fundo = undefined,
   /** Cabeçalho transparente sobre a foto de abertura. */
   capa = false,
   noindex = false,
@@ -80,7 +78,7 @@ const dados = schema ? [empresa, schema] : [empresa];
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-fundo={fundo}>
+<html lang="pt-BR" data-fundo="branco" data-cor="branco" data-fonte="inter">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
