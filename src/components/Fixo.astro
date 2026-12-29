@@ -14,7 +14,8 @@ const { mensagem = 'Olá! Vim pelo site da Rimani e quero um orçamento para a m
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
       fixo.toggleAttribute('data-fora', visiveis.size > 0);
-    });
+      // A margem evita sumir quando o rodapé só encosta na base da tela.
+    }, { rootMargin: '0px 0px -40px' });
     document.querySelectorAll('.ordem, .site-footer').forEach((a) => io.observe(a));
   }
 </script>
