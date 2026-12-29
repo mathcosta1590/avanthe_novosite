@@ -546,8 +546,13 @@ a:hover > .seta {
   backdrop-filter: blur(18px) saturate(1.3);
 }
 
+/* Sobre faixa escura, vidro na cor dela. */
+.site-header[data-compacto][data-tom='escuro']:not(:has([data-nav-panel]:not([hidden]))) {
+  background: color-mix(in srgb, var(--rodape) 78%, transparent);
+}
+
 /* Sobre foto, transparente de verdade. */
-.site-header[data-sobre-foto]:not(:has([data-nav-panel]:not([hidden]))) {
+.site-header[data-compacto][data-tom][data-sobre-foto]:not(:has([data-nav-panel]:not([hidden]))) {
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -577,7 +582,6 @@ a:hover > .seta {
   /* Margem única, da borda da tela, igual à das fotos. */
   --shell: none;
   --gutter: clamp(1.25rem, 2.6vw, 3rem);
-  background: #ffffff;
 }
 
 :root[data-fundo='branco'] .listras {
@@ -618,64 +622,74 @@ a:hover > .seta {
   --aperto: -0.015em;
 }
 
-:root[data-cor='branco'] {
-  --carbono: #0e0f0f;
-  --texto: #3b3d3d;
-  --legenda: #676a69;
-  --rule: #dededd;
-  --fim-fundo: #ffffff;
-  --fim-texto: #0e0f0f;
-}
-
-:root[data-cor='areia'] {
-  --paper: #f2ede6;
-  --campo: #f2ede6;
-  --carbono: #2f2724;
-  --texto: #50443e;
-  --legenda: #6d6058;
-  --rule: #d8cec3;
-  --rule-strong: #c5b8ab;
-  --concreto-claro: #e4dbd0;
-  --veu: 24 15 10;
-  --fim-fundo: #413834;
-  --fim-texto: #f2ede6;
-  --fixo: #f2ede6;
-}
-
-:root[data-cor='ceramica'] {
-  --carbono: #2a211e;
-  --texto: #4b403b;
-  --legenda: #6d6058;
-  --rule: #e2dcd8;
-  --veu: 24 15 10;
-  --fim-fundo: #f1572b;
-  --fim-texto: #1f1613;
-  --fixo: #f1572b;
-  --fixo-texto: #1f1613;
-}
-
+/* Página */
 :root[data-cor='concreto'] {
   --paper: #e8e8e6;
   --campo: #e8e8e6;
-  --carbono: #1a1d1d;
-  --texto: #3f4444;
-  --legenda: #575c5b;
   --rule: #cbccca;
   --rule-strong: #b7b9b7;
   --concreto-claro: #d8d8d6;
-  --fim-fundo: #1d2121;
-  --fim-texto: #e8e8e6;
-  --fixo: #1d2121;
-  --fixo-texto: #e8e8e6;
 }
 
-:root[data-cor='areia'],
-:root[data-cor='concreto'] {
-  background: var(--fim-fundo);
+:root[data-cor='caulim'] {
+  --paper: #f4f4f4;
+  --campo: #f4f4f4;
+  --rule: #d6d5d4;
+  --rule-strong: #bdbcbc;
+  --concreto-claro: #e2e1e0;
 }
 
-:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer {
-  --campo: var(--fim-fundo);
-  --campo-texto: var(--fim-texto);
-  --campo-suave: color-mix(in srgb, var(--fim-texto) 72%, transparent);
+/* Rodapé e faixa de convite, só com cores do guia de marca. O texto da página
+   acompanha: Carbono, ou Pétreo quando o rodapé é Pétreo. */
+:root {
+  --fixo: var(--ceramico);
+  --fixo-texto: #09252b;
+  background: var(--rodape);
+}
+
+:root[data-rodape='carbono'] {
+  --fim-fundo: var(--carbono);
+  --fim-texto: #f4f4f4;
+  --fim-botao: var(--ceramico);
+  --fim-botao-texto: #09252b;
+  --rodape: var(--carbono);
+  --rodape-texto: #f4f4f4;
+}
+
+:root[data-rodape='petreo'] {
+  --carbono: #2f2825;
+  --texto: #4a413d;
+  --legenda: #665c57;
+  --veu: 24 15 10;
+  --fixo-texto: #2f2825;
+  --fim-fundo: var(--petreo);
+  --fim-texto: #f4f4f4;
+  --fim-botao: var(--ceramico);
+  --fim-botao-texto: #2f2825;
+  --rodape: var(--petreo);
+  --rodape-texto: #f4f4f4;
+}
+
+:root[data-rodape='ceramico'] {
+  --fim-fundo: var(--ceramico);
+  --fim-texto: #09252b;
+  --fim-botao: #09252b;
+  --fim-botao-texto: #f4f4f4;
+  --rodape: var(--carbono);
+  --rodape-texto: #f4f4f4;
+}
+
+:root[data-rodape='concreto'] {
+  --fim-fundo: var(--concreto);
+  --fim-texto: #09252b;
+  --fim-botao: #09252b;
+  --fim-botao-texto: #f4f4f4;
+  --rodape: var(--concreto);
+  --rodape-texto: #09252b;
+}
+
+.site-footer {
+  --campo: var(--rodape) !important;
+  --campo-texto: var(--rodape-texto) !important;
+  --campo-suave: color-mix(in srgb, var(--rodape-texto) 78%, transparent) !important;
 }

@@ -99,11 +99,10 @@ const year = new Date().getFullYear();
 
   .site-footer__top {
     display: grid;
-    /* A última coluna leva o endereço, que é a linha mais longa do rodapé.
-       Com quatro colunas iguais faltavam 4px e o número da rua caía sozinho
-       numa terceira linha. */
-    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
-    gap: var(--space-xl) var(--space-l);
+    /* Colunas de link no tamanho do próprio texto: e-mail e endereço cabem
+       inteiros, sem cortar nem quebrar. */
+    grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+    gap: var(--space-xl) clamp(2rem, 5vw, 5.5rem);
     padding-bottom: var(--space-xl);
     border-bottom: 1px solid color-mix(in srgb, var(--campo-texto) 16%, transparent);
   }
@@ -150,6 +149,11 @@ const year = new Date().getFullYear();
     padding: 0;
   }
 
+  .site-footer__group li {
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
   .site-footer__group li + li {
     margin-top: 0.55rem;
   }
@@ -168,9 +172,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__address {
-    
-    color: var(--campo-suave);
-    line-height: 1.5;
+    color: color-mix(in srgb, var(--campo-texto) 85%, transparent);
   }
 
   .site-footer__bottom {
@@ -191,13 +193,18 @@ const year = new Date().getFullYear();
     color: inherit;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     .site-footer__top {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: space-between;
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 720px) {
     .site-footer__top {
       grid-template-columns: 1fr;
       gap: var(--space-l);

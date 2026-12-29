@@ -48,12 +48,12 @@ const vertical = variant === 'vertical';
     display: none;
   }
 
-  /* Rodapé escuro nas opções areia e concreto. */
-  :global(:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer) .logo[data-para='escuro'] {
+  /* Rodapé escuro. */
+  :global(:root:not([data-rodape='concreto']) .site-footer) .logo[data-para='escuro'] {
     display: block;
   }
 
-  :global(:root:is([data-cor='areia'], [data-cor='concreto']) .site-footer) .logo[data-para='claro'] {
+  :global(:root:not([data-rodape='concreto']) .site-footer) .logo[data-para='claro'] {
     display: none;
   }
 

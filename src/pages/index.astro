@@ -26,7 +26,10 @@ const palavras = home.titulo.split(' ');
   description="Construção, reforma e retrofit em Curitiba. Um engenheiro responde pela sua obra, do diagnóstico em campo à entrega, com relatório toda semana."
 >
   <section class="capa">
-    <img
+    <picture>
+      {/* No celular entra uma foto vertical do mesmo escritório. */}
+      <source media="(max-width: 860px) and (orientation: portrait)" srcset="/home/ruffino-capa-celular.jpg" width="1440" height="2160" />
+      <img
       class="capa__foto"
       src="/home/ruffino-capa.jpg"
       srcset="/home/ruffino-capa-md.jpg 1400w, /home/ruffino-capa.jpg 2560w"
@@ -35,7 +38,8 @@ const palavras = home.titulo.split(' ');
       width="2560"
       height="1707"
       fetchpriority="high"
-    />
+      />
+    </picture>
     <span class="capa__fio" aria-hidden="true"></span>
     <svg class="capa__diagonal" viewBox="0 0 53 100" preserveAspectRatio="none" aria-hidden="true">
       <line x1="0" y1="0" x2="53" y2="100" vector-effect="non-scaling-stroke"></line>
@@ -168,6 +172,7 @@ const palavras = home.titulo.split(' ');
   }
 
   p {
+    text-wrap: balance;
     font-size: 1rem;
     font-weight: 300;
     line-height: 1.5;
@@ -331,8 +336,9 @@ const palavras = home.titulo.split(' ');
     grid-column: 1 / span 4;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
+    gap: 1.75rem;
+    /* O topo da letra alinha com o topo da foto. */
+    margin-top: -0.35rem;
   }
 
   .rimani > img {
@@ -349,7 +355,7 @@ const palavras = home.titulo.split(' ');
   }
 
   .rimani__texto {
-    max-width: 38ch;
+    max-width: 40ch;
     color: var(--texto);
   }
 
@@ -548,11 +554,13 @@ const palavras = home.titulo.split(' ');
   }
 
   .fim h2 {
-    grid-column: 1 / span 5;
+    grid-column: 1 / span 6;
   }
 
   .fim p {
-    grid-column: 6 / span 3;
+    grid-column: 7 / span 3;
+    max-width: 30ch;
+    text-wrap: balance;
     color: inherit;
   }
 
@@ -570,8 +578,8 @@ const palavras = home.titulo.split(' ');
   .fim__botao {
     grid-column: 10 / -1;
     justify-self: end;
-    color: var(--fim-fundo);
-    background: var(--fim-texto);
+    color: var(--fim-botao-texto);
+    background: var(--fim-botao);
   }
 
   .fixo {
@@ -633,7 +641,7 @@ const palavras = home.titulo.split(' ');
     }
 
     .rimani__texto {
-      margin: 1.5rem 0 2.5rem;
+      margin: 1.25rem 0 2.5rem;
     }
 
     .obras__grade {
