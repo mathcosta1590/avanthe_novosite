@@ -1,6 +1,7 @@
 ---
 import Field from './Field.astro';
 import Honeypot from './Honeypot.astro';
+import Privacidade from './Privacidade.astro';
 import SuccessOverlay from './SuccessOverlay.astro';
 
 /**
@@ -93,6 +94,7 @@ import SuccessOverlay from './SuccessOverlay.astro';
 
   <button type="submit" class="btn form__submit">Enviar candidatura</button>
   <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+  <Privacidade />
 </form>
 
 <SuccessOverlay

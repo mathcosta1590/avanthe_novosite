@@ -12,6 +12,10 @@ import { site } from '../data/site.js';
  * O gtag.js só é baixado depois que a página termina de carregar, para não
  * atrasar a abertura. Evento disparado antes disso espera na fila do dataLayer.
  *
+ * Nada grava cookie antes do aceite: o consentimento começa negado e só o
+ * "Aceitar" do aviso (Cookies.astro) libera. Sem aceite, o Google recebe
+ * apenas sinais sem cookie, o que mantém a contagem do Ads estimada.
+ *
  * A conversão do Ads NÃO é disparada aqui: quem dispara é o clique no
  * WhatsApp, em src/scripts/whatsapp.js. Envio de formulário não conta.
  */
@@ -30,6 +34,9 @@ const principal = ads || ga4;
         set:html={`
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+var escolha = 'denied';
+try { if (localStorage.getItem('rimani:cookies') === 'granted') escolha = 'granted'; } catch (e) {}
+gtag('consent', 'default', { ad_storage: escolha, ad_user_data: escolha, ad_personalization: escolha, analytics_storage: escolha });
 gtag('js', new Date());
 ${ads ? `gtag('config', '${ads}');` : ''}
 ${ga4 ? `gtag('config', '${ga4}');` : ''}

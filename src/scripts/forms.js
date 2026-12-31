@@ -1,3 +1,4 @@
+import { site } from '../data/site.js';
 import { classificar, sinaisDeCliente } from '../data/triagem.js';
 import {
   digitos,
@@ -265,8 +266,18 @@ function wireFileInput(form) {
   });
 }
 
-/* Registro do envio, para quem quiser ler por Tag Manager. Não é conversão. */
+/*
+ * Registro do envio. Vai só para o Analytics (send_to), nunca para o Ads:
+ * formulário não conta como conversão de anúncio.
+ */
 function registrarEnvio() {
+  if (typeof window.gtag === 'function' && site.ga4) {
+    window.gtag('event', 'generate_lead', {
+      send_to: site.ga4,
+      event_category: 'formulario',
+      event_label: 'orcamento',
+    });
+  }
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'orcamento_enviado' });
 }

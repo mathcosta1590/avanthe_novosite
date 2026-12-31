@@ -86,6 +86,7 @@ const year = new Date().getFullYear();
       </p>
       <p>
         <a href="/politica-de-privacidade">Política de privacidade</a>
+        <button type="button" class="site-footer__cookies" data-cookies-abrir>Cookies</button>
       </p>
     </div>
   </div>
@@ -191,6 +192,17 @@ const year = new Date().getFullYear();
 
   .site-footer__bottom a {
     color: inherit;
+  }
+
+  .site-footer__cookies {
+    margin-left: var(--space-s);
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
 
   @media (max-width: 1080px) {
