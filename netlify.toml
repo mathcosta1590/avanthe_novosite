@@ -25,6 +25,14 @@
 # A Avanthe virou Construtora Rimani. Cada página vai direto para a equivalente
 # no site novo, já com a barra final, para não haver dois saltos.
 # Os parâmetros da visita (gclid, utm) seguem junto.
+# Arquivo que prova ao Google (Search Console) que este domínio é da empresa.
+# Precisa abrir aqui mesmo, sem redirecionar. Não apagar.
+[[redirects]]
+  from = "/google440dedf6b6628028.html"
+  to = "/google440dedf6b6628028.html"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/sobre"
   to = "https://construtorarimani.com.br/sobre/"
