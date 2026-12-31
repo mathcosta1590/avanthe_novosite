@@ -2,6 +2,7 @@
 import Field from './Field.astro';
 import HiddenContext from './HiddenContext.astro';
 import Honeypot from './Honeypot.astro';
+import Privacidade from './Privacidade.astro';
 import SuccessOverlay from './SuccessOverlay.astro';
 import { serviceOptions } from '../../data/site.js';
 
@@ -73,6 +74,7 @@ const {
 
   <button type="submit" class="btn form__submit">Solicitar orçamento</button>
   <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+  <Privacidade />
 </form>
 
 <SuccessOverlay

@@ -1,0 +1,91 @@
+---
+/**
+ * Aviso de cookies.
+ *
+ * Enquanto a pessoa não escolhe, e depois de "Rejeitar", as tags do Google
+ * rodam sem gravar cookie (modo de consentimento, em Analytics.astro). Só o
+ * "Aceitar" libera. Os dois botões têm o mesmo peso, de propósito.
+ *
+ * O link "Cookies" do rodapé ([data-cookies-abrir]) reabre o aviso.
+ */
+---
+
+<section class="cookies" aria-label="Aviso de cookies" data-cookies hidden>
+  <p>
+    Com o seu aceite, usamos cookies para medir as visitas e os contatos que vêm de anúncios.{' '}
+    <a href="/politica-de-privacidade/">Política de privacidade</a>
+  </p>
+  <div class="cookies__acoes">
+    <button type="button" data-cookies-escolha="denied">Rejeitar</button>
+    <button type="button" data-cookies-escolha="granted">Aceitar</button>
+  </div>
+</section>
+
+<script>
+  import { initCookies } from '../scripts/cookies.js';
+  initCookies();
+</script>
+
+<style>
+  /* Faixa fina no pé da tela. O que ficaria embaixo dela sobe junto (global). */
+  .cookies {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.75rem var(--gutter);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--carbono);
+    background: var(--paper-pure);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .cookies[hidden] {
+    display: none;
+  }
+
+  .cookies a {
+    text-underline-offset: 0.2em;
+  }
+
+  .cookies__acoes {
+    display: grid;
+    flex: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .cookies button {
+    min-height: 2.5rem;
+    padding: 0 1.5rem;
+    font: inherit;
+    font-weight: 500;
+    color: var(--carbono);
+    background: transparent;
+    border: 1px solid var(--carbono);
+    border-radius: 0;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .cookies button:hover {
+    color: var(--paper-pure);
+    background: var(--carbono);
+  }
+
+  @media (max-width: 760px) {
+    .cookies {
+      display: block;
+      padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .cookies__acoes {
+      margin-top: 0.85rem;
+    }
+  }
+</style>

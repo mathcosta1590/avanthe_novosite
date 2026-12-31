@@ -197,6 +197,18 @@ select.field__control:invalid {
   font-weight: 400;
 }
 
+.form__privacidade {
+  margin: 1rem 0 0 11.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--legenda);
+}
+
+.form__privacidade a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
 .form__status--error {
   color: #9b2c2c;
 }
@@ -297,7 +309,8 @@ select.field__control:invalid {
     margin-left: 0;
   }
 
-  .form__status {
+  .form__status,
+  .form__privacidade {
     margin-left: 0;
   }
 }

@@ -17,4 +17,4 @@ No ar desde 29/12/2026. O Netlify `construtorarimani` publica o branch `em-breve
 - [ ] Abrir no iPhone (Safari) e num Android: menu, animação das etapas, formulário e botão do WhatsApp.
 - [ ] Rodar o PageSpeed Insights e o teste de resultados avançados do Google no endereço publicado.
 - [ ] Atualizar o Perfil da Empresa no Google com o nome, o site e o telefone novos.
-- [ ] Aviso de cookies antes de ligar Google Ads e Analytics, se for usar medição com cookies.
+- [x] Aviso de cookies e Google Analytics (G-VM8081K6HB), desde 31/12/2026. Antes do aceite, as tags rodam sem cookie.
